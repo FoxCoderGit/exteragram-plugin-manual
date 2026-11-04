@@ -1,0 +1,30 @@
+args: ()
+consts: [None]
+171           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               2 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (provider)
+
+172          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createCopyBulletin)
+             18 LOAD_DEREF               1 (display_message)
+             20 LOAD_FAST                1 (provider)
+             22 CALL_METHOD              2
+             24 STORE_FAST               2 (b)
+
+173          26 LOAD_GLOBAL              2 (isinstance)
+             28 LOAD_FAST                2 (b)
+             30 LOAD_GLOBAL              3 (Bulletin)
+             32 LOAD_ATTR                4 (EmptyBulletin)
+             34 CALL_FUNCTION            2
+             36 POP_JUMP_IF_TRUE        46
+
+174          38 LOAD_FAST                2 (b)
+             40 LOAD_METHOD              5 (show)
+             42 CALL_METHOD              0
+             44 POP_TOP
+        >>   46 LOAD_CONST               0 (None)
+             48 RETURN_VALUE

@@ -1,0 +1,446 @@
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('dataclass', 'field'))
+              4 IMPORT_NAME              0 (dataclasses)
+              6 IMPORT_FROM              1 (dataclass)
+              8 STORE_NAME               1 (dataclass)
+             10 IMPORT_FROM              2 (field)
+             12 STORE_NAME               2 (field)
+             14 POP_TOP
+
+  2          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               2 (('List', 'Callable', 'Any'))
+             20 IMPORT_NAME              3 (typing)
+             22 IMPORT_FROM              4 (List)
+             24 STORE_NAME               4 (List)
+             26 IMPORT_FROM              5 (Callable)
+             28 STORE_NAME               5 (Callable)
+             30 IMPORT_FROM              6 (Any)
+             32 STORE_NAME               6 (Any)
+             34 POP_TOP
+
+  4          36 LOAD_CONST               0 (0)
+             38 LOAD_CONST               3 (('View',))
+             40 IMPORT_NAME              7 (android.view)
+             42 IMPORT_FROM              8 (View)
+             44 STORE_NAME               8 (View)
+             46 POP_TOP
+
+  5          48 LOAD_CONST               0 (0)
+             50 LOAD_CONST               4 (('PluginsConstants',))
+             52 IMPORT_NAME              9 (com.exteragram.messenger.plugins)
+             54 IMPORT_FROM             10 (PluginsConstants)
+             56 STORE_NAME              10 (PluginsConstants)
+             58 POP_TOP
+
+  8          60 LOAD_NAME                1 (dataclass)
+
+  9          62 LOAD_BUILD_CLASS
+             64 LOAD_CONST               5 (<code object Switch at 0x000001C8104C7660, file "settings.py", line 8>)
+             66 LOAD_CONST               6 ('Switch')
+             68 MAKE_FUNCTION            0
+             70 LOAD_CONST               6 ('Switch')
+             72 CALL_FUNCTION            2
+             74 CALL_FUNCTION            1
+             76 STORE_NAME              11 (Switch)
+
+ 19          78 LOAD_NAME                1 (dataclass)
+
+ 20          80 LOAD_BUILD_CLASS
+             82 LOAD_CONST               7 (<code object Selector at 0x000001C8104C7870, file "settings.py", line 19>)
+             84 LOAD_CONST               8 ('Selector')
+             86 MAKE_FUNCTION            0
+             88 LOAD_CONST               8 ('Selector')
+             90 CALL_FUNCTION            2
+             92 CALL_FUNCTION            1
+             94 STORE_NAME              12 (Selector)
+
+ 30          96 LOAD_NAME                1 (dataclass)
+
+ 31          98 LOAD_BUILD_CLASS
+            100 LOAD_CONST               9 (<code object Input at 0x000001C8104C7C90, file "settings.py", line 30>)
+            102 LOAD_CONST              10 ('Input')
+            104 MAKE_FUNCTION            0
+            106 LOAD_CONST              10 ('Input')
+            108 CALL_FUNCTION            2
+            110 CALL_FUNCTION            1
+            112 STORE_NAME              13 (Input)
+
+ 41         114 LOAD_NAME                1 (dataclass)
+
+ 42         116 LOAD_BUILD_CLASS
+            118 LOAD_CONST              11 (<code object Text at 0x000001C8104C7A80, file "settings.py", line 41>)
+            120 LOAD_CONST              12 ('Text')
+            122 MAKE_FUNCTION            0
+            124 LOAD_CONST              12 ('Text')
+            126 CALL_FUNCTION            2
+            128 CALL_FUNCTION            1
+            130 STORE_NAME              14 (Text)
+
+ 52         132 LOAD_NAME                1 (dataclass)
+
+ 53         134 LOAD_BUILD_CLASS
+            136 LOAD_CONST              13 (<code object Header at 0x000001C8104C7EA0, file "settings.py", line 52>)
+            138 LOAD_CONST              14 ('Header')
+            140 MAKE_FUNCTION            0
+            142 LOAD_CONST              14 ('Header')
+            144 CALL_FUNCTION            2
+            146 CALL_FUNCTION            1
+            148 STORE_NAME              15 (Header)
+
+ 58         150 LOAD_NAME                1 (dataclass)
+
+ 59         152 LOAD_BUILD_CLASS
+            154 LOAD_CONST              15 (<code object Divider at 0x000001C8104C7F50, file "settings.py", line 58>)
+            156 LOAD_CONST              16 ('Divider')
+            158 MAKE_FUNCTION            0
+            160 LOAD_CONST              16 ('Divider')
+            162 CALL_FUNCTION            2
+            164 CALL_FUNCTION            1
+            166 STORE_NAME              16 (Divider)
+            168 LOAD_CONST              17 (None)
+            170 RETURN_VALUE
+
+Disassembly of <code object Switch at 0x000001C8104C7660, file "settings.py", line 8>:
+  8           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Switch')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 10          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('key')
+             16 STORE_SUBSCR
+
+ 11          18 LOAD_NAME                3 (str)
+             20 LOAD_NAME                4 (__annotations__)
+             22 LOAD_CONST               2 ('text')
+             24 STORE_SUBSCR
+
+ 12          26 LOAD_NAME                5 (bool)
+             28 LOAD_NAME                4 (__annotations__)
+             30 LOAD_CONST               3 ('default')
+             32 STORE_SUBSCR
+
+ 13          34 LOAD_CONST               4 (None)
+             36 STORE_NAME               6 (subtext)
+             38 LOAD_NAME                3 (str)
+             40 LOAD_NAME                4 (__annotations__)
+             42 LOAD_CONST               5 ('subtext')
+             44 STORE_SUBSCR
+
+ 14          46 LOAD_CONST               4 (None)
+             48 STORE_NAME               7 (icon)
+             50 LOAD_NAME                3 (str)
+             52 LOAD_NAME                4 (__annotations__)
+             54 LOAD_CONST               6 ('icon')
+             56 STORE_SUBSCR
+
+ 15          58 LOAD_NAME                8 (field)
+             60 LOAD_CONST               4 (None)
+             62 LOAD_CONST               7 (False)
+             64 LOAD_CONST               7 (False)
+             66 LOAD_CONST               8 (('default', 'compare', 'repr'))
+             68 CALL_FUNCTION_KW         3
+             70 STORE_NAME               9 (on_change)
+             72 LOAD_NAME               10 (Callable)
+             74 LOAD_NAME                5 (bool)
+             76 BUILD_LIST               1
+             78 LOAD_CONST               4 (None)
+             80 BUILD_TUPLE              2
+             82 BINARY_SUBSCR
+             84 LOAD_NAME                4 (__annotations__)
+             86 LOAD_CONST               9 ('on_change')
+             88 STORE_SUBSCR
+
+ 16          90 LOAD_NAME                8 (field)
+             92 LOAD_NAME               11 (PluginsConstants)
+             94 LOAD_ATTR               12 (Settings)
+             96 LOAD_ATTR               13 (TYPE_SWITCH)
+             98 LOAD_CONST               7 (False)
+            100 LOAD_CONST              10 (('default', 'init'))
+            102 CALL_FUNCTION_KW         2
+            104 STORE_NAME              14 (type)
+            106 LOAD_NAME                3 (str)
+            108 LOAD_NAME                4 (__annotations__)
+            110 LOAD_CONST              11 ('type')
+            112 STORE_SUBSCR
+            114 LOAD_CONST               4 (None)
+            116 RETURN_VALUE
+
+Disassembly of <code object Selector at 0x000001C8104C7870, file "settings.py", line 19>:
+ 19           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Selector')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 21          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('key')
+             16 STORE_SUBSCR
+
+ 22          18 LOAD_NAME                3 (str)
+             20 LOAD_NAME                4 (__annotations__)
+             22 LOAD_CONST               2 ('text')
+             24 STORE_SUBSCR
+
+ 23          26 LOAD_NAME                5 (int)
+             28 LOAD_NAME                4 (__annotations__)
+             30 LOAD_CONST               3 ('default')
+             32 STORE_SUBSCR
+
+ 24          34 LOAD_NAME                6 (List)
+             36 LOAD_NAME                3 (str)
+             38 BINARY_SUBSCR
+             40 LOAD_NAME                4 (__annotations__)
+             42 LOAD_CONST               4 ('items')
+             44 STORE_SUBSCR
+
+ 25          46 LOAD_CONST               5 (None)
+             48 STORE_NAME               7 (icon)
+             50 LOAD_NAME                3 (str)
+             52 LOAD_NAME                4 (__annotations__)
+             54 LOAD_CONST               6 ('icon')
+             56 STORE_SUBSCR
+
+ 26          58 LOAD_NAME                8 (field)
+             60 LOAD_CONST               5 (None)
+             62 LOAD_CONST               7 (False)
+             64 LOAD_CONST               7 (False)
+             66 LOAD_CONST               8 (('default', 'compare', 'repr'))
+             68 CALL_FUNCTION_KW         3
+             70 STORE_NAME               9 (on_change)
+             72 LOAD_NAME               10 (Callable)
+             74 LOAD_NAME                5 (int)
+             76 BUILD_LIST               1
+             78 LOAD_CONST               5 (None)
+             80 BUILD_TUPLE              2
+             82 BINARY_SUBSCR
+             84 LOAD_NAME                4 (__annotations__)
+             86 LOAD_CONST               9 ('on_change')
+             88 STORE_SUBSCR
+
+ 27          90 LOAD_NAME                8 (field)
+             92 LOAD_NAME               11 (PluginsConstants)
+             94 LOAD_ATTR               12 (Settings)
+             96 LOAD_ATTR               13 (TYPE_SELECTOR)
+             98 LOAD_CONST               7 (False)
+            100 LOAD_CONST              10 (('default', 'init'))
+            102 CALL_FUNCTION_KW         2
+            104 STORE_NAME              14 (type)
+            106 LOAD_NAME                3 (str)
+            108 LOAD_NAME                4 (__annotations__)
+            110 LOAD_CONST              11 ('type')
+            112 STORE_SUBSCR
+            114 LOAD_CONST               5 (None)
+            116 RETURN_VALUE
+
+Disassembly of <code object Input at 0x000001C8104C7C90, file "settings.py", line 30>:
+ 30           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Input')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 32          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('key')
+             16 STORE_SUBSCR
+
+ 33          18 LOAD_NAME                3 (str)
+             20 LOAD_NAME                4 (__annotations__)
+             22 LOAD_CONST               2 ('text')
+             24 STORE_SUBSCR
+
+ 34          26 LOAD_CONST               3 ('')
+             28 STORE_NAME               5 (default)
+             30 LOAD_NAME                3 (str)
+             32 LOAD_NAME                4 (__annotations__)
+             34 LOAD_CONST               4 ('default')
+             36 STORE_SUBSCR
+
+ 35          38 LOAD_CONST               5 (None)
+             40 STORE_NAME               6 (subtext)
+             42 LOAD_NAME                3 (str)
+             44 LOAD_NAME                4 (__annotations__)
+             46 LOAD_CONST               6 ('subtext')
+             48 STORE_SUBSCR
+
+ 36          50 LOAD_CONST               5 (None)
+             52 STORE_NAME               7 (icon)
+             54 LOAD_NAME                3 (str)
+             56 LOAD_NAME                4 (__annotations__)
+             58 LOAD_CONST               7 ('icon')
+             60 STORE_SUBSCR
+
+ 37          62 LOAD_NAME                8 (field)
+             64 LOAD_CONST               5 (None)
+             66 LOAD_CONST               8 (False)
+             68 LOAD_CONST               8 (False)
+             70 LOAD_CONST               9 (('default', 'compare', 'repr'))
+             72 CALL_FUNCTION_KW         3
+             74 STORE_NAME               9 (on_change)
+             76 LOAD_NAME               10 (Callable)
+             78 LOAD_NAME                3 (str)
+             80 BUILD_LIST               1
+             82 LOAD_CONST               5 (None)
+             84 BUILD_TUPLE              2
+             86 BINARY_SUBSCR
+             88 LOAD_NAME                4 (__annotations__)
+             90 LOAD_CONST              10 ('on_change')
+             92 STORE_SUBSCR
+
+ 38          94 LOAD_NAME                8 (field)
+             96 LOAD_NAME               11 (PluginsConstants)
+             98 LOAD_ATTR               12 (Settings)
+            100 LOAD_ATTR               13 (TYPE_INPUT)
+            102 LOAD_CONST               8 (False)
+            104 LOAD_CONST              11 (('default', 'init'))
+            106 CALL_FUNCTION_KW         2
+            108 STORE_NAME              14 (type)
+            110 LOAD_NAME                3 (str)
+            112 LOAD_NAME                4 (__annotations__)
+            114 LOAD_CONST              12 ('type')
+            116 STORE_SUBSCR
+            118 LOAD_CONST               5 (None)
+            120 RETURN_VALUE
+
+Disassembly of <code object Text at 0x000001C8104C7A80, file "settings.py", line 41>:
+ 41           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Text')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 43          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('text')
+             16 STORE_SUBSCR
+
+ 44          18 LOAD_CONST               2 (None)
+             20 STORE_NAME               5 (icon)
+             22 LOAD_NAME                3 (str)
+             24 LOAD_NAME                4 (__annotations__)
+             26 LOAD_CONST               3 ('icon')
+             28 STORE_SUBSCR
+
+ 45          30 LOAD_CONST               4 (False)
+             32 STORE_NAME               6 (accent)
+             34 LOAD_NAME                7 (bool)
+             36 LOAD_NAME                4 (__annotations__)
+             38 LOAD_CONST               5 ('accent')
+             40 STORE_SUBSCR
+
+ 46          42 LOAD_CONST               4 (False)
+             44 STORE_NAME               8 (red)
+             46 LOAD_NAME                7 (bool)
+             48 LOAD_NAME                4 (__annotations__)
+             50 LOAD_CONST               6 ('red')
+             52 STORE_SUBSCR
+
+ 47          54 LOAD_NAME                9 (field)
+             56 LOAD_CONST               2 (None)
+             58 LOAD_CONST               4 (False)
+             60 LOAD_CONST               4 (False)
+             62 LOAD_CONST               7 (('default', 'compare', 'repr'))
+             64 CALL_FUNCTION_KW         3
+             66 STORE_NAME              10 (on_click)
+             68 LOAD_NAME               11 (Callable)
+             70 LOAD_NAME               12 (View)
+             72 BUILD_LIST               1
+             74 LOAD_CONST               2 (None)
+             76 BUILD_TUPLE              2
+             78 BINARY_SUBSCR
+             80 LOAD_NAME                4 (__annotations__)
+             82 LOAD_CONST               8 ('on_click')
+             84 STORE_SUBSCR
+
+ 48          86 LOAD_NAME                9 (field)
+             88 LOAD_CONST               2 (None)
+             90 LOAD_CONST               4 (False)
+             92 LOAD_CONST               4 (False)
+             94 LOAD_CONST               7 (('default', 'compare', 'repr'))
+             96 CALL_FUNCTION_KW         3
+             98 STORE_NAME              13 (create_sub_fragment)
+            100 LOAD_NAME               11 (Callable)
+            102 BUILD_LIST               0
+            104 LOAD_NAME               14 (List)
+            106 LOAD_NAME               15 (Any)
+            108 BINARY_SUBSCR
+            110 BUILD_TUPLE              2
+            112 BINARY_SUBSCR
+            114 LOAD_NAME                4 (__annotations__)
+            116 LOAD_CONST               9 ('create_sub_fragment')
+            118 STORE_SUBSCR
+
+ 49         120 LOAD_NAME                9 (field)
+            122 LOAD_NAME               16 (PluginsConstants)
+            124 LOAD_ATTR               17 (Settings)
+            126 LOAD_ATTR               18 (TYPE_TEXT)
+            128 LOAD_CONST               4 (False)
+            130 LOAD_CONST              10 (('default', 'init'))
+            132 CALL_FUNCTION_KW         2
+            134 STORE_NAME              19 (type)
+            136 LOAD_NAME                3 (str)
+            138 LOAD_NAME                4 (__annotations__)
+            140 LOAD_CONST              11 ('type')
+            142 STORE_SUBSCR
+            144 LOAD_CONST               2 (None)
+            146 RETURN_VALUE
+
+Disassembly of <code object Header at 0x000001C8104C7EA0, file "settings.py", line 52>:
+ 52           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Header')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 54          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('text')
+             16 STORE_SUBSCR
+
+ 55          18 LOAD_NAME                5 (field)
+             20 LOAD_NAME                6 (PluginsConstants)
+             22 LOAD_ATTR                7 (Settings)
+             24 LOAD_ATTR                8 (TYPE_HEADER)
+             26 LOAD_CONST               2 (False)
+             28 LOAD_CONST               3 (('default', 'init'))
+             30 CALL_FUNCTION_KW         2
+             32 STORE_NAME               9 (type)
+             34 LOAD_NAME                3 (str)
+             36 LOAD_NAME                4 (__annotations__)
+             38 LOAD_CONST               4 ('type')
+             40 STORE_SUBSCR
+             42 LOAD_CONST               5 (None)
+             44 RETURN_VALUE
+
+Disassembly of <code object Divider at 0x000001C8104C7F50, file "settings.py", line 58>:
+ 58           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Divider')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 60          10 LOAD_CONST               1 (None)
+             12 STORE_NAME               3 (text)
+             14 LOAD_NAME                4 (str)
+             16 LOAD_NAME                5 (__annotations__)
+             18 LOAD_CONST               2 ('text')
+             20 STORE_SUBSCR
+
+ 61          22 LOAD_NAME                6 (field)
+             24 LOAD_NAME                7 (PluginsConstants)
+             26 LOAD_ATTR                8 (Settings)
+             28 LOAD_ATTR                9 (TYPE_DIVIDER)
+             30 LOAD_CONST               3 (False)
+             32 LOAD_CONST               4 (('default', 'init'))
+             34 CALL_FUNCTION_KW         2
+             36 STORE_NAME              10 (type)
+             38 LOAD_NAME                4 (str)
+             40 LOAD_NAME                5 (__annotations__)
+             42 LOAD_CONST               5 ('type')
+             44 STORE_SUBSCR
+             46 LOAD_CONST               1 (None)
+             48 RETURN_VALUE

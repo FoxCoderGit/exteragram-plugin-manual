@@ -1,0 +1,7 @@
+args: ()
+consts: [None]
+209           0 LOAD_DEREF               1 (send_messages_helper)
+              2 LOAD_METHOD              0 (sendMessage)
+              4 LOAD_DEREF               0 (message_params)
+              6 CALL_METHOD              1
+              8 RETURN_VALUE

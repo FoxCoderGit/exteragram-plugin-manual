@@ -1,0 +1,15 @@
+args: ('self', 'button_type')
+consts: ['\n        Gets a button view from the dialog.\n        Call this after create() or show().\n        Use `AlertDialogBuilder.BUTTON_POSITIVE`, etc.\n        ', None]
+255           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_alert_dialog)
+              4 POP_JUMP_IF_FALSE       18
+
+256           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (_alert_dialog)
+             10 LOAD_METHOD              1 (getButton)
+             12 LOAD_FAST                1 (button_type)
+             14 CALL_METHOD              1
+             16 RETURN_VALUE
+
+257     >>   18 LOAD_CONST               1 (None)
+             20 RETURN_VALUE

@@ -1,0 +1,8 @@
+args: ('key', 'default')
+consts: [None]
+139           0 LOAD_DEREF               0 (params)
+              2 LOAD_METHOD              0 (get)
+              4 LOAD_FAST                0 (key)
+              6 LOAD_FAST                1 (default)
+              8 CALL_METHOD              2
+             10 RETURN_VALUE

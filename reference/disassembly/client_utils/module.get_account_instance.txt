@@ -1,0 +1,8 @@
+args: ()
+consts: [None]
+ 72           0 LOAD_GLOBAL              0 (AccountInstance)
+              2 LOAD_METHOD              1 (getInstance)
+              4 LOAD_GLOBAL              2 (UserConfig)
+              6 LOAD_ATTR                3 (selectedAccount)
+              8 CALL_METHOD              1
+             10 RETURN_VALUE

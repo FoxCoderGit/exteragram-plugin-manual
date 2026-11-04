@@ -1,0 +1,114 @@
+args: ('cls', 'plugin_id_from_command')
+consts: [None, '.py', "Plugin from file '", ".py' processed.", 'DevServer._reload_plugin.<locals>.<lambda>', 'plugin_id', "Error during _reload_plugin '", ".py': "]
+411           0 SETUP_FINALLY           84 (to 86)
+
+412           2 LOAD_GLOBAL              0 (PluginsManager)
+              4 LOAD_METHOD              1 (load_plugin)
+
+413           6 LOAD_FAST                1 (plugin_id_from_command)
+              8 FORMAT_VALUE             0
+             10 LOAD_CONST               1 ('.py')
+             12 BUILD_STRING             2
+
+412          14 CALL_METHOD              1
+             16 STORE_DEREF              0 (actual_plugin_id_loaded)
+
+416          18 LOAD_DEREF               0 (actual_plugin_id_loaded)
+             20 POP_JUMP_IF_FALSE       82
+
+417          22 LOAD_GLOBAL              2 (log)
+             24 LOAD_CONST               2 ("Plugin from file '")
+             26 LOAD_FAST                1 (plugin_id_from_command)
+             28 FORMAT_VALUE             0
+             30 LOAD_CONST               3 (".py' processed.")
+             32 BUILD_STRING             3
+             34 CALL_FUNCTION            1
+             36 POP_TOP
+
+419          38 LOAD_GLOBAL              0 (PluginsManager)
+             40 LOAD_ATTR                3 (_plugins)
+             42 LOAD_METHOD              4 (get)
+
+420          44 LOAD_DEREF               0 (actual_plugin_id_loaded)
+
+419          46 CALL_METHOD              1
+             48 STORE_FAST               2 (final_plugin_instance)
+
+424          50 LOAD_FAST                2 (final_plugin_instance)
+
+423          52 POP_JUMP_IF_FALSE       82
+
+425          54 LOAD_FAST                2 (final_plugin_instance)
+             56 LOAD_ATTR                5 (error_message)
+
+423          58 POP_JUMP_IF_TRUE        82
+
+426          60 LOAD_FAST                2 (final_plugin_instance)
+             62 LOAD_ATTR                6 (enabled)
+
+423          64 POP_JUMP_IF_FALSE       82
+
+428          66 LOAD_GLOBAL              7 (run_on_ui_thread)
+
+429          68 LOAD_CLOSURE             0 (actual_plugin_id_loaded)
+             70 BUILD_TUPLE              1
+             72 LOAD_CONST               4 (<code object <lambda> at 0x000001C8104D5BE0, file "dev_server.py", line 429>)
+             74 LOAD_CONST               5 ('DevServer._reload_plugin.<locals>.<lambda>')
+             76 MAKE_FUNCTION            8 (closure)
+
+428          78 CALL_FUNCTION            1
+             80 POP_TOP
+        >>   82 POP_BLOCK
+             84 JUMP_FORWARD            86 (to 172)
+
+434     >>   86 DUP_TOP
+             88 LOAD_GLOBAL              8 (Exception)
+             90 COMPARE_OP              10 (exception match)
+             92 POP_JUMP_IF_FALSE      170
+             94 POP_TOP
+             96 STORE_FAST               3 (e)
+             98 POP_TOP
+            100 SETUP_FINALLY           56 (to 158)
+
+435         102 LOAD_GLOBAL              9 (getattr)
+            104 LOAD_FAST                3 (e)
+            106 LOAD_CONST               6 ('plugin_id')
+            108 LOAD_FAST                1 (plugin_id_from_command)
+            110 CALL_FUNCTION            3
+            112 STORE_DEREF              1 (error_plugin_id_guess)
+
+436         114 LOAD_GLOBAL              2 (log)
+            116 LOAD_CONST               7 ("Error during _reload_plugin '")
+            118 LOAD_FAST                1 (plugin_id_from_command)
+            120 FORMAT_VALUE             0
+            122 LOAD_CONST               8 (".py': ")
+            124 LOAD_FAST                3 (e)
+            126 FORMAT_VALUE             0
+            128 BUILD_STRING             4
+            130 CALL_FUNCTION            1
+            132 POP_TOP
+
+437         134 LOAD_DEREF               1 (error_plugin_id_guess)
+            136 POP_JUMP_IF_FALSE      154
+
+438         138 LOAD_GLOBAL              7 (run_on_ui_thread)
+
+439         140 LOAD_CLOSURE             1 (error_plugin_id_guess)
+            142 BUILD_TUPLE              1
+            144 LOAD_CONST               9 (<code object <lambda> at 0x000001C8104D5C90, file "dev_server.py", line 439>)
+            146 LOAD_CONST               5 ('DevServer._reload_plugin.<locals>.<lambda>')
+            148 MAKE_FUNCTION            8 (closure)
+
+438         150 CALL_FUNCTION            1
+            152 POP_TOP
+        >>  154 POP_BLOCK
+            156 BEGIN_FINALLY
+        >>  158 LOAD_CONST               0 (None)
+            160 STORE_FAST               3 (e)
+            162 DELETE_FAST              3 (e)
+            164 END_FINALLY
+            166 POP_EXCEPT
+            168 JUMP_FORWARD             2 (to 172)
+        >>  170 END_FINALLY
+        >>  172 LOAD_CONST               0 (None)
+            174 RETURN_VALUE

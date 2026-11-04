@@ -1,0 +1,192 @@
+args: ('cls', 'host', 'port')
+consts: [None, 1, False, 'Server thread terminated', 'Server listening on ', ':', 0.5, 'Accepted connection from ', 'Accept error: ', 'Server error: ']
+113           0 LOAD_GLOBAL              0 (socket)
+              2 LOAD_METHOD              0 (socket)
+              4 LOAD_GLOBAL              0 (socket)
+              6 LOAD_ATTR                1 (AF_INET)
+              8 LOAD_GLOBAL              0 (socket)
+             10 LOAD_ATTR                2 (SOCK_STREAM)
+             12 CALL_METHOD              2
+             14 LOAD_FAST                0 (cls)
+             16 STORE_ATTR               3 (_server_socket)
+
+114          18 LOAD_FAST                0 (cls)
+             20 LOAD_ATTR                3 (_server_socket)
+             22 LOAD_METHOD              4 (setsockopt)
+             24 LOAD_GLOBAL              0 (socket)
+             26 LOAD_ATTR                5 (SOL_SOCKET)
+             28 LOAD_GLOBAL              0 (socket)
+             30 LOAD_ATTR                6 (SO_REUSEADDR)
+             32 LOAD_CONST               1 (1)
+             34 CALL_METHOD              3
+             36 POP_TOP
+
+116          38 SETUP_FINALLY          250 (to 290)
+             40 SETUP_FINALLY          194 (to 236)
+
+117          42 LOAD_FAST                0 (cls)
+             44 LOAD_ATTR                3 (_server_socket)
+             46 LOAD_METHOD             10 (bind)
+             48 LOAD_FAST                1 (host)
+             50 LOAD_FAST                2 (port)
+             52 BUILD_TUPLE              2
+             54 CALL_METHOD              1
+             56 POP_TOP
+
+118          58 LOAD_FAST                0 (cls)
+             60 LOAD_ATTR                3 (_server_socket)
+             62 LOAD_METHOD             11 (listen)
+             64 LOAD_CONST               1 (1)
+             66 CALL_METHOD              1
+             68 POP_TOP
+
+119          70 LOAD_GLOBAL              9 (log)
+             72 LOAD_CONST               4 ('Server listening on ')
+             74 LOAD_FAST                1 (host)
+             76 FORMAT_VALUE             0
+             78 LOAD_CONST               5 (':')
+             80 LOAD_FAST                2 (port)
+             82 FORMAT_VALUE             0
+             84 BUILD_STRING             4
+             86 CALL_FUNCTION            1
+             88 POP_TOP
+
+121     >>   90 LOAD_FAST                0 (cls)
+             92 LOAD_ATTR                8 (_is_running)
+             94 POP_JUMP_IF_FALSE      232
+
+122          96 SETUP_FINALLY           54 (to 152)
+
+123          98 LOAD_FAST                0 (cls)
+            100 LOAD_ATTR                3 (_server_socket)
+            102 LOAD_METHOD             12 (settimeout)
+            104 LOAD_CONST               6 (0.5)
+            106 CALL_METHOD              1
+            108 POP_TOP
+
+124         110 LOAD_FAST                0 (cls)
+            112 LOAD_ATTR                3 (_server_socket)
+            114 LOAD_METHOD             13 (accept)
+            116 CALL_METHOD              0
+            118 UNPACK_SEQUENCE          2
+            120 STORE_FAST               3 (client_socket)
+            122 STORE_FAST               4 (client_address)
+
+125         124 LOAD_GLOBAL              9 (log)
+            126 LOAD_CONST               7 ('Accepted connection from ')
+            128 LOAD_FAST                4 (client_address)
+            130 FORMAT_VALUE             0
+            132 BUILD_STRING             2
+            134 CALL_FUNCTION            1
+            136 POP_TOP
+
+126         138 LOAD_FAST                0 (cls)
+            140 LOAD_METHOD             14 (_handle_client)
+            142 LOAD_FAST                3 (client_socket)
+            144 CALL_METHOD              1
+            146 POP_TOP
+            148 POP_BLOCK
+            150 JUMP_ABSOLUTE           90
+
+127     >>  152 DUP_TOP
+            154 LOAD_GLOBAL              0 (socket)
+            156 LOAD_ATTR               15 (timeout)
+            158 COMPARE_OP              10 (exception match)
+            160 POP_JUMP_IF_FALSE      176
+            162 POP_TOP
+            164 POP_TOP
+            166 POP_TOP
+
+128         168 POP_EXCEPT
+            170 JUMP_ABSOLUTE           90
+            172 POP_EXCEPT
+            174 JUMP_ABSOLUTE           90
+
+129     >>  176 DUP_TOP
+            178 LOAD_GLOBAL             16 (Exception)
+            180 COMPARE_OP              10 (exception match)
+            182 POP_JUMP_IF_FALSE      228
+            184 POP_TOP
+            186 STORE_FAST               5 (e)
+            188 POP_TOP
+            190 SETUP_FINALLY           24 (to 216)
+
+130         192 LOAD_FAST                0 (cls)
+            194 LOAD_ATTR                8 (_is_running)
+            196 POP_JUMP_IF_FALSE      212
+
+131         198 LOAD_GLOBAL              9 (log)
+            200 LOAD_CONST               8 ('Accept error: ')
+            202 LOAD_FAST                5 (e)
+            204 FORMAT_VALUE             0
+            206 BUILD_STRING             2
+            208 CALL_FUNCTION            1
+            210 POP_TOP
+        >>  212 POP_BLOCK
+            214 BEGIN_FINALLY
+        >>  216 LOAD_CONST               0 (None)
+            218 STORE_FAST               5 (e)
+            220 DELETE_FAST              5 (e)
+            222 END_FINALLY
+            224 POP_EXCEPT
+            226 JUMP_ABSOLUTE           90
+        >>  228 END_FINALLY
+            230 JUMP_ABSOLUTE           90
+        >>  232 POP_BLOCK
+            234 JUMP_FORWARD            50 (to 286)
+
+133     >>  236 DUP_TOP
+            238 LOAD_GLOBAL             16 (Exception)
+            240 COMPARE_OP              10 (exception match)
+            242 EXTENDED_ARG             1
+            244 POP_JUMP_IF_FALSE      284
+            246 POP_TOP
+            248 STORE_FAST               5 (e)
+            250 POP_TOP
+            252 SETUP_FINALLY           18 (to 272)
+
+134         254 LOAD_GLOBAL              9 (log)
+            256 LOAD_CONST               9 ('Server error: ')
+            258 LOAD_FAST                5 (e)
+            260 FORMAT_VALUE             0
+            262 BUILD_STRING             2
+            264 CALL_FUNCTION            1
+            266 POP_TOP
+            268 POP_BLOCK
+            270 BEGIN_FINALLY
+        >>  272 LOAD_CONST               0 (None)
+            274 STORE_FAST               5 (e)
+            276 DELETE_FAST              5 (e)
+            278 END_FINALLY
+            280 POP_EXCEPT
+            282 JUMP_FORWARD             2 (to 286)
+        >>  284 END_FINALLY
+        >>  286 POP_BLOCK
+            288 BEGIN_FINALLY
+
+136     >>  290 LOAD_FAST                0 (cls)
+            292 LOAD_ATTR                3 (_server_socket)
+            294 EXTENDED_ARG             1
+            296 POP_JUMP_IF_FALSE      314
+
+137         298 LOAD_FAST                0 (cls)
+            300 LOAD_ATTR                3 (_server_socket)
+            302 LOAD_METHOD              7 (close)
+            304 CALL_METHOD              0
+            306 POP_TOP
+
+138         308 LOAD_CONST               0 (None)
+            310 LOAD_FAST                0 (cls)
+            312 STORE_ATTR               3 (_server_socket)
+
+140     >>  314 LOAD_CONST               2 (False)
+            316 LOAD_FAST                0 (cls)
+            318 STORE_ATTR               8 (_is_running)
+
+141         320 LOAD_GLOBAL              9 (log)
+            322 LOAD_CONST               3 ('Server thread terminated')
+            324 CALL_FUNCTION            1
+            326 POP_TOP
+            328 END_FINALLY
+            330 LOAD_CONST               0 (None)
+            332 RETURN_VALUE

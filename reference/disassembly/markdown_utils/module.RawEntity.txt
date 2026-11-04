@@ -1,0 +1,59 @@
+args: ()
+consts: ['RawEntity', '\n    An object representing the TLRPC message entity. Contains offset, length, and\n    other optional parameters. Must be converted to a TLRPC object using\n    ``RawEntity.to_tlrpc_object()`` before sending.\n    ', 'type', 'offset', 'length', None, 'language', 'url', 'document_id', 'RawEntity.to_tlrpc_object']
+ 23           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('RawEntity')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 25          10 LOAD_CONST               1 ('\n    An object representing the TLRPC message entity. Contains offset, length, and\n    other optional parameters. Must be converted to a TLRPC object using\n    ``RawEntity.to_tlrpc_object()`` before sending.\n    ')
+             12 STORE_NAME               3 (__doc__)
+
+ 30          14 LOAD_NAME                4 (TLEntityType)
+             16 LOAD_NAME                5 (__annotations__)
+             18 LOAD_CONST               2 ('type')
+             20 STORE_SUBSCR
+
+ 31          22 LOAD_NAME                6 (int)
+             24 LOAD_NAME                5 (__annotations__)
+             26 LOAD_CONST               3 ('offset')
+             28 STORE_SUBSCR
+
+ 32          30 LOAD_NAME                6 (int)
+             32 LOAD_NAME                5 (__annotations__)
+             34 LOAD_CONST               4 ('length')
+             36 STORE_SUBSCR
+
+ 33          38 LOAD_CONST               5 (None)
+             40 STORE_NAME               7 (language)
+             42 LOAD_NAME                8 (Optional)
+             44 LOAD_NAME                9 (str)
+             46 BINARY_SUBSCR
+             48 LOAD_NAME                5 (__annotations__)
+             50 LOAD_CONST               6 ('language')
+             52 STORE_SUBSCR
+
+ 34          54 LOAD_CONST               5 (None)
+             56 STORE_NAME              10 (url)
+             58 LOAD_NAME                8 (Optional)
+             60 LOAD_NAME                9 (str)
+             62 BINARY_SUBSCR
+             64 LOAD_NAME                5 (__annotations__)
+             66 LOAD_CONST               7 ('url')
+             68 STORE_SUBSCR
+
+ 35          70 LOAD_CONST               5 (None)
+             72 STORE_NAME              11 (document_id)
+             74 LOAD_NAME                8 (Optional)
+             76 LOAD_NAME                6 (int)
+             78 BINARY_SUBSCR
+             80 LOAD_NAME                5 (__annotations__)
+             82 LOAD_CONST               8 ('document_id')
+             84 STORE_SUBSCR
+
+ 37          86 LOAD_CONST               9 (<code object to_tlrpc_object at 0x000001C8104C7B30, file "markdown_utils.py", line 37>)
+             88 LOAD_CONST              10 ('RawEntity.to_tlrpc_object')
+             90 MAKE_FUNCTION            0
+             92 STORE_NAME              12 (to_tlrpc_object)
+             94 LOAD_CONST               5 (None)
+             96 RETURN_VALUE

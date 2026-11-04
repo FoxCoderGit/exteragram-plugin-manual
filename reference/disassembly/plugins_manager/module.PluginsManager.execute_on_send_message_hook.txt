@@ -1,0 +1,156 @@
+args: ('cls', 'interested_plugin_ids', 'account', 'params')
+consts: [None, 'Plugin ', ' cancelled sending message', ('strategy',), ' modified message send params', 'Error in on_send_message_hook for plugin ', ':\n', ('strategy', 'params')]
+816           0 LOAD_FAST                3 (params)
+              2 STORE_FAST               4 (modified_params)
+
+818           4 LOAD_FAST                1 (interested_plugin_ids)
+              6 GET_ITER
+        >>    8 FOR_ITER               234 (to 244)
+             10 STORE_FAST               5 (plugin_id)
+
+819          12 LOAD_FAST                0 (cls)
+             14 LOAD_ATTR                0 (_plugins)
+             16 LOAD_METHOD              1 (get)
+             18 LOAD_FAST                5 (plugin_id)
+             20 CALL_METHOD              1
+             22 STORE_FAST               6 (plugin_instance)
+
+820          24 LOAD_FAST                6 (plugin_instance)
+             26 POP_JUMP_IF_FALSE        8
+             28 LOAD_FAST                6 (plugin_instance)
+             30 LOAD_ATTR                2 (enabled)
+             32 POP_JUMP_IF_FALSE        8
+             34 LOAD_FAST                6 (plugin_instance)
+             36 LOAD_ATTR                3 (error_message)
+             38 POP_JUMP_IF_TRUE         8
+
+821          40 SETUP_FINALLY          148 (to 190)
+
+822          42 LOAD_FAST                6 (plugin_instance)
+             44 LOAD_METHOD              4 (on_send_message_hook)
+             46 LOAD_FAST                2 (account)
+             48 LOAD_FAST                4 (modified_params)
+             50 CALL_METHOD              2
+             52 STORE_FAST               7 (hook_result)
+
+824          54 LOAD_FAST                7 (hook_result)
+             56 POP_JUMP_IF_FALSE      186
+
+825          58 LOAD_FAST                7 (hook_result)
+             60 LOAD_ATTR                5 (strategy)
+             62 LOAD_GLOBAL              6 (HookStrategy)
+             64 LOAD_ATTR                7 (CANCEL)
+             66 COMPARE_OP               2 (==)
+             68 POP_JUMP_IF_FALSE      108
+
+826          70 LOAD_GLOBAL              8 (android_utils)
+             72 LOAD_METHOD              9 (log)
+             74 LOAD_CONST               1 ('Plugin ')
+             76 LOAD_FAST                6 (plugin_instance)
+             78 LOAD_ATTR               10 (id)
+             80 FORMAT_VALUE             0
+             82 LOAD_CONST               2 (' cancelled sending message')
+             84 BUILD_STRING             3
+             86 CALL_METHOD              1
+             88 POP_TOP
+
+827          90 LOAD_GLOBAL             11 (HookResult)
+             92 LOAD_GLOBAL              6 (HookStrategy)
+             94 LOAD_ATTR                7 (CANCEL)
+             96 LOAD_CONST               3 (('strategy',))
+             98 CALL_FUNCTION_KW         1
+            100 POP_BLOCK
+            102 ROT_TWO
+            104 POP_TOP
+            106 RETURN_VALUE
+
+829     >>  108 LOAD_FAST                7 (hook_result)
+            110 LOAD_ATTR                5 (strategy)
+            112 LOAD_GLOBAL              6 (HookStrategy)
+            114 LOAD_ATTR               12 (MODIFY)
+            116 COMPARE_OP               2 (==)
+
+828         118 POP_JUMP_IF_TRUE       132
+
+829         120 LOAD_FAST                7 (hook_result)
+            122 LOAD_ATTR                5 (strategy)
+            124 LOAD_GLOBAL              6 (HookStrategy)
+            126 LOAD_ATTR               13 (MODIFY_FINAL)
+            128 COMPARE_OP               2 (==)
+
+828         130 POP_JUMP_IF_FALSE      186
+
+829     >>  132 LOAD_FAST                7 (hook_result)
+            134 LOAD_ATTR               14 (params)
+            136 LOAD_CONST               0 (None)
+            138 COMPARE_OP               9 (is not)
+
+828         140 POP_JUMP_IF_FALSE      186
+
+830         142 LOAD_GLOBAL              8 (android_utils)
+            144 LOAD_METHOD              9 (log)
+            146 LOAD_CONST               1 ('Plugin ')
+            148 LOAD_FAST                6 (plugin_instance)
+            150 LOAD_ATTR               10 (id)
+            152 FORMAT_VALUE             0
+            154 LOAD_CONST               4 (' modified message send params')
+            156 BUILD_STRING             3
+            158 CALL_METHOD              1
+            160 POP_TOP
+
+831         162 LOAD_FAST                7 (hook_result)
+            164 LOAD_ATTR               14 (params)
+            166 STORE_FAST               4 (modified_params)
+
+832         168 LOAD_FAST                7 (hook_result)
+            170 LOAD_ATTR                5 (strategy)
+            172 LOAD_GLOBAL              6 (HookStrategy)
+            174 LOAD_ATTR               13 (MODIFY_FINAL)
+            176 COMPARE_OP               2 (==)
+            178 POP_JUMP_IF_FALSE      186
+
+833         180 POP_BLOCK
+            182 POP_TOP
+            184 JUMP_ABSOLUTE          244
+        >>  186 POP_BLOCK
+            188 JUMP_ABSOLUTE            8
+
+834     >>  190 DUP_TOP
+            192 LOAD_GLOBAL             15 (Exception)
+            194 COMPARE_OP              10 (exception match)
+            196 POP_JUMP_IF_FALSE      240
+            198 POP_TOP
+            200 POP_TOP
+            202 POP_TOP
+
+835         204 LOAD_GLOBAL             16 (traceback)
+            206 LOAD_METHOD             17 (format_exc)
+            208 CALL_METHOD              0
+            210 STORE_FAST               8 (tb_str)
+
+836         212 LOAD_GLOBAL              8 (android_utils)
+            214 LOAD_METHOD              9 (log)
+
+837         216 LOAD_CONST               5 ('Error in on_send_message_hook for plugin ')
+            218 LOAD_FAST                6 (plugin_instance)
+            220 LOAD_ATTR               10 (id)
+            222 FORMAT_VALUE             0
+            224 LOAD_CONST               6 (':\n')
+            226 LOAD_FAST                8 (tb_str)
+            228 FORMAT_VALUE             0
+            230 BUILD_STRING             4
+
+836         232 CALL_METHOD              1
+            234 POP_TOP
+            236 POP_EXCEPT
+            238 JUMP_ABSOLUTE            8
+        >>  240 END_FINALLY
+            242 JUMP_ABSOLUTE            8
+
+839     >>  244 LOAD_GLOBAL             11 (HookResult)
+            246 LOAD_GLOBAL              6 (HookStrategy)
+            248 LOAD_ATTR               12 (MODIFY)
+            250 LOAD_FAST                4 (modified_params)
+            252 LOAD_CONST               7 (('strategy', 'params'))
+            254 CALL_FUNCTION_KW         2
+            256 RETURN_VALUE

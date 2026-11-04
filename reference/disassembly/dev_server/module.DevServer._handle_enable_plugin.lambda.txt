@@ -1,0 +1,13 @@
+args: ()
+consts: [None, True]
+249           0 LOAD_GLOBAL              0 (PluginsController)
+              2 LOAD_METHOD              1 (getInstance)
+              4 CALL_METHOD              0
+              6 LOAD_METHOD              2 (setPluginEnabled)
+
+250           8 LOAD_DEREF               0 (plugin_id)
+             10 LOAD_CONST               1 (True)
+             12 LOAD_CONST               0 (None)
+
+249          14 CALL_METHOD              3
+             16 RETURN_VALUE

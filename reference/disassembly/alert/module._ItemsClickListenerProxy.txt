@@ -1,0 +1,38 @@
+args: ()
+consts: ['_ItemsClickListenerProxy', 'AlertDialogBuilder', None, ('py_callable', 'builder_instance'), '_ItemsClickListenerProxy.__init__', ('dialog_java_instance', 'which'), '_ItemsClickListenerProxy.onClick']
+ 28           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('_ItemsClickListenerProxy')
+              6 STORE_NAME               2 (__qualname__)
+
+ 29           8 LOAD_NAME                3 (Callable)
+             10 LOAD_CONST               1 ('AlertDialogBuilder')
+             12 LOAD_NAME                4 (int)
+             14 BUILD_LIST               2
+             16 LOAD_CONST               2 (None)
+             18 BUILD_TUPLE              2
+             20 BINARY_SUBSCR
+
+ 30          22 LOAD_CONST               1 ('AlertDialogBuilder')
+
+ 29          24 LOAD_CONST               3 (('py_callable', 'builder_instance'))
+             26 BUILD_CONST_KEY_MAP      2
+             28 LOAD_CLOSURE             0 (__class__)
+             30 BUILD_TUPLE              1
+             32 LOAD_CONST               4 (<code object __init__ at 0x000001C8104C7EA0, file "alert.py", line 29>)
+             34 LOAD_CONST               5 ('_ItemsClickListenerProxy.__init__')
+             36 MAKE_FUNCTION           12 (annotations, closure)
+             38 STORE_NAME               5 (__init__)
+
+ 35          40 LOAD_NAME                6 (DialogInterface)
+             42 LOAD_NAME                4 (int)
+             44 LOAD_CONST               6 (('dialog_java_instance', 'which'))
+             46 BUILD_CONST_KEY_MAP      2
+             48 LOAD_CONST               7 (<code object onClick at 0x000001C8104C7A80, file "alert.py", line 35>)
+             50 LOAD_CONST               8 ('_ItemsClickListenerProxy.onClick')
+             52 MAKE_FUNCTION            4 (annotations)
+             54 STORE_NAME               7 (onClick)
+             56 LOAD_CLOSURE             0 (__class__)
+             58 DUP_TOP
+             60 STORE_NAME               8 (__classcell__)
+             62 RETURN_VALUE

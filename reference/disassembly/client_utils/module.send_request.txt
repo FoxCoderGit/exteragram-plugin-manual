@@ -1,0 +1,11 @@
+args: ('request', 'fn')
+consts: [None]
+ 64           0 LOAD_GLOBAL              0 (get_connections_manager)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (sendRequest)
+              6 LOAD_FAST                0 (request)
+              8 LOAD_GLOBAL              2 (RequestCallback)
+             10 LOAD_FAST                1 (fn)
+             12 CALL_FUNCTION            1
+             14 CALL_METHOD              2
+             16 RETURN_VALUE

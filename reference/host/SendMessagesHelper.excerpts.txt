@@ -1,0 +1,51 @@
+JADX source: org/telegram/messenger/SendMessagesHelper.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+25: import android.webkit.MimeTypeMap;
+26: import android.widget.ImageView;
+27: import android.widget.LinearLayout;
+28: import android.widget.TextView;
+29: import android.widget.Toast;
+30: import androidx.collection.LongSparseArray;
+31: import androidx.core.view.inputmethod.InputContentInfoCompat;
+32: import com.exteragram.messenger.plugins.PluginsController;
+33: import com.exteragram.messenger.plugins.hooks.PluginsHooks;
+34: import com.exteragram.messenger.utils.MetadataCleaner;
+35: import java.io.File;
+36: import java.io.FileInputStream;
+37: import java.io.FileOutputStream;
+38: import java.io.IOException;
+39: import java.io.InputStream;
+40: import java.io.RandomAccessFile;
+41: import java.util.ArrayList;
+42: import java.util.Arrays;
+43: import java.util.Collections;
+44: import java.util.HashMap;
+45: import java.util.HashSet;
+46: import java.util.Iterator;
+
+[...]
+1096: 
+1097:             @Override // org.telegram.messenger.SendMessagesHelper.LocationProvider.LocationProviderDelegate
+1098:             public void onUnableLocationAcquire() {
+1099:                 SendMessagesHelper.this.getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.wasUnableToFindCurrentLocation, new HashMap(SendMessagesHelper.this.waitingForLocation));
+1100:                 SendMessagesHelper.this.waitingForLocation.clear();
+1101:             }
+1102:         });
+1103:         this.hooks = PluginsController.getInstance();
+1104:         AndroidUtilities.runOnUIThread(new Runnable() { // from class: org.telegram.messenger.SendMessagesHelper$$ExternalSyntheticLambda15
+1105:             /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+1106:             @Override // java.lang.Runnable
+1107:             public final void run() {
+1108:                 this.f$0.lambda$new$0();
+1109:             }
+1110:         });
+1111:     }
+1112: 
+1113:     /* JADX INFO: Access modifiers changed from: private */
+1114:     public /* synthetic */ void lambda$new$0() {
+1115:         getNotificationCenter().addObserver(this, NotificationCenter.fileUploaded);
+1116:         getNotificationCenter().addObserver(this, NotificationCenter.fileUploadProgressChanged);
+1117:         getNotificationCenter().addObserver(this, NotificationCenter.fileUploadFailed);

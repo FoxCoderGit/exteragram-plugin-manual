@@ -1,0 +1,154 @@
+args: ()
+consts: [0, None, ('dataclass',), ('Enum',), ('List', 'Tuple', 'Optional'), ('TLRPC',), 'parse_markdown', 'TLEntityType', 'RawEntity', 'ParsedMessage', ('string', 'stop_chars', 'start_index', 'return'), 'count_chars_until', ('text', 'python_char_index', 'return'), 'get_utf16_code_unit_offset', ('markdown', 'return'), (0,)]
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (None)
+              4 IMPORT_NAME              0 (re)
+              6 STORE_NAME               0 (re)
+
+  2           8 LOAD_CONST               0 (0)
+             10 LOAD_CONST               2 (('dataclass',))
+             12 IMPORT_NAME              1 (dataclasses)
+             14 IMPORT_FROM              2 (dataclass)
+             16 STORE_NAME               2 (dataclass)
+             18 POP_TOP
+
+  3          20 LOAD_CONST               0 (0)
+             22 LOAD_CONST               3 (('Enum',))
+             24 IMPORT_NAME              3 (enum)
+             26 IMPORT_FROM              4 (Enum)
+             28 STORE_NAME               4 (Enum)
+             30 POP_TOP
+
+  4          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               4 (('List', 'Tuple', 'Optional'))
+             36 IMPORT_NAME              5 (typing)
+             38 IMPORT_FROM              6 (List)
+             40 STORE_NAME               6 (List)
+             42 IMPORT_FROM              7 (Tuple)
+             44 STORE_NAME               7 (Tuple)
+             46 IMPORT_FROM              8 (Optional)
+             48 STORE_NAME               8 (Optional)
+             50 POP_TOP
+
+  6          52 LOAD_CONST               0 (0)
+             54 LOAD_CONST               5 (('TLRPC',))
+             56 IMPORT_NAME              9 (org.telegram.tgnet)
+             58 IMPORT_FROM             10 (TLRPC)
+             60 STORE_NAME              10 (TLRPC)
+             62 POP_TOP
+
+  8          64 LOAD_CONST               6 ('parse_markdown')
+             66 BUILD_LIST               1
+             68 STORE_NAME              11 (__all__)
+
+ 11          70 LOAD_BUILD_CLASS
+             72 LOAD_CONST               7 (<code object TLEntityType at 0x000001C80EC9BC90, file "markdown_utils.py", line 11>)
+             74 LOAD_CONST               8 ('TLEntityType')
+             76 MAKE_FUNCTION            0
+             78 LOAD_CONST               8 ('TLEntityType')
+             80 LOAD_NAME                4 (Enum)
+             82 CALL_FUNCTION            3
+             84 STORE_NAME              12 (TLEntityType)
+
+ 23          86 LOAD_NAME                2 (dataclass)
+
+ 24          88 LOAD_BUILD_CLASS
+             90 LOAD_CONST               9 (<code object RawEntity at 0x000001C8104C7660, file "markdown_utils.py", line 23>)
+             92 LOAD_CONST              10 ('RawEntity')
+             94 MAKE_FUNCTION            0
+             96 LOAD_CONST              10 ('RawEntity')
+             98 CALL_FUNCTION            2
+            100 CALL_FUNCTION            1
+            102 STORE_NAME              13 (RawEntity)
+
+ 47         104 LOAD_NAME                2 (dataclass)
+
+ 48         106 LOAD_BUILD_CLASS
+            108 LOAD_CONST              11 (<code object ParsedMessage at 0x000001C8104C7870, file "markdown_utils.py", line 47>)
+            110 LOAD_CONST              12 ('ParsedMessage')
+            112 MAKE_FUNCTION            0
+            114 LOAD_CONST              12 ('ParsedMessage')
+            116 CALL_FUNCTION            2
+            118 CALL_FUNCTION            1
+            120 STORE_NAME              14 (ParsedMessage)
+
+ 56         122 LOAD_CONST              21 ((0,))
+            124 LOAD_NAME               15 (str)
+            126 LOAD_NAME               15 (str)
+            128 LOAD_NAME               16 (int)
+            130 LOAD_NAME               16 (int)
+            132 LOAD_CONST              13 (('string', 'stop_chars', 'start_index', 'return'))
+            134 BUILD_CONST_KEY_MAP      4
+            136 LOAD_CONST              14 (<code object count_chars_until at 0x000001C8104C7A80, file "markdown_utils.py", line 56>)
+            138 LOAD_CONST              15 ('count_chars_until')
+            140 MAKE_FUNCTION            5 (defaults, annotations)
+            142 STORE_NAME              17 (count_chars_until)
+
+ 67         144 LOAD_NAME               15 (str)
+            146 LOAD_NAME               16 (int)
+            148 LOAD_NAME               16 (int)
+            150 LOAD_CONST              16 (('text', 'python_char_index', 'return'))
+            152 BUILD_CONST_KEY_MAP      3
+            154 LOAD_CONST              17 (<code object get_utf16_code_unit_offset at 0x000001C8104C7BE0, file "markdown_utils.py", line 67>)
+            156 LOAD_CONST              18 ('get_utf16_code_unit_offset')
+            158 MAKE_FUNCTION            4 (annotations)
+            160 STORE_NAME              18 (get_utf16_code_unit_offset)
+
+ 78         162 LOAD_NAME               15 (str)
+            164 LOAD_NAME               14 (ParsedMessage)
+            166 LOAD_CONST              19 (('markdown', 'return'))
+            168 BUILD_CONST_KEY_MAP      2
+            170 LOAD_CONST              20 (<code object parse_markdown at 0x000001C8104C7DF0, file "markdown_utils.py", line 78>)
+            172 LOAD_CONST               6 ('parse_markdown')
+            174 MAKE_FUNCTION            4 (annotations)
+            176 STORE_NAME              19 (parse_markdown)
+
+287         178 LOAD_NAME               12 (TLEntityType)
+            180 LOAD_ATTR               20 (CODE)
+            182 LOAD_NAME               10 (TLRPC)
+            184 LOAD_ATTR               21 (TL_messageEntityCode)
+
+288         186 LOAD_NAME               12 (TLEntityType)
+            188 LOAD_ATTR               22 (PRE)
+            190 LOAD_NAME               10 (TLRPC)
+            192 LOAD_ATTR               23 (TL_messageEntityPre)
+
+289         194 LOAD_NAME               12 (TLEntityType)
+            196 LOAD_ATTR               24 (STRIKETHROUGH)
+            198 LOAD_NAME               10 (TLRPC)
+            200 LOAD_ATTR               25 (TL_messageEntityStrike)
+
+290         202 LOAD_NAME               12 (TLEntityType)
+            204 LOAD_ATTR               26 (TEXT_LINK)
+            206 LOAD_NAME               10 (TLRPC)
+            208 LOAD_ATTR               27 (TL_messageEntityTextUrl)
+
+291         210 LOAD_NAME               12 (TLEntityType)
+            212 LOAD_ATTR               28 (BOLD)
+            214 LOAD_NAME               10 (TLRPC)
+            216 LOAD_ATTR               29 (TL_messageEntityBold)
+
+292         218 LOAD_NAME               12 (TLEntityType)
+            220 LOAD_ATTR               30 (ITALIC)
+            222 LOAD_NAME               10 (TLRPC)
+            224 LOAD_ATTR               31 (TL_messageEntityItalic)
+
+293         226 LOAD_NAME               12 (TLEntityType)
+            228 LOAD_ATTR               32 (UNDERLINE)
+            230 LOAD_NAME               10 (TLRPC)
+            232 LOAD_ATTR               33 (TL_messageEntityUnderline)
+
+294         234 LOAD_NAME               12 (TLEntityType)
+            236 LOAD_ATTR               34 (SPOILER)
+            238 LOAD_NAME               10 (TLRPC)
+            240 LOAD_ATTR               35 (TL_messageEntitySpoiler)
+
+295         242 LOAD_NAME               12 (TLEntityType)
+            244 LOAD_ATTR               36 (CUSTOM_EMOJI)
+            246 LOAD_NAME               10 (TLRPC)
+            248 LOAD_ATTR               37 (TL_messageEntityCustomEmoji)
+
+286         250 BUILD_MAP                9
+            252 STORE_NAME              38 (TLRPC_ENTITIES_MAP)
+            254 LOAD_CONST               1 (None)
+            256 RETURN_VALUE

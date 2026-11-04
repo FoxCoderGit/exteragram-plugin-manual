@@ -1,0 +1,137 @@
+args: ('cls', 'command')
+consts: [None, 'debugger_event_listener', 'Debugger event listener already initialized', 'status', 'Already running', 'host', 'port', 'platform', 'Missing host, port, or platform in start_debugger command', 'error', 'Missing required parameters', 'Invalid platform: ', 'Starting remote debugger on ', ':', ', platform: ', 'DevServer._handle_start_debugger.<locals>.<lambda>', True]
+349           0 LOAD_CONST               1 ('debugger_event_listener')
+              2 LOAD_GLOBAL              0 (PluginsManager)
+              4 LOAD_ATTR                1 (_plugins)
+              6 COMPARE_OP               6 (in)
+              8 POP_JUMP_IF_FALSE       26
+
+350          10 LOAD_GLOBAL              2 (log)
+             12 LOAD_CONST               2 ('Debugger event listener already initialized')
+             14 CALL_FUNCTION            1
+             16 POP_TOP
+
+351          18 LOAD_CONST               3 ('status')
+             20 LOAD_CONST               4 ('Already running')
+             22 BUILD_MAP                1
+             24 RETURN_VALUE
+
+353     >>   26 LOAD_FAST                1 (command)
+             28 LOAD_METHOD              3 (get)
+             30 LOAD_CONST               5 ('host')
+             32 CALL_METHOD              1
+             34 STORE_DEREF              1 (host)
+
+354          36 LOAD_FAST                1 (command)
+             38 LOAD_METHOD              3 (get)
+             40 LOAD_CONST               6 ('port')
+             42 CALL_METHOD              1
+             44 STORE_DEREF              3 (port)
+
+355          46 LOAD_FAST                1 (command)
+             48 LOAD_METHOD              3 (get)
+             50 LOAD_CONST               7 ('platform')
+             52 CALL_METHOD              1
+             54 STORE_FAST               2 (platform_str)
+
+357          56 LOAD_DEREF               1 (host)
+             58 POP_JUMP_IF_FALSE       68
+             60 LOAD_DEREF               3 (port)
+             62 POP_JUMP_IF_FALSE       68
+             64 LOAD_FAST                2 (platform_str)
+             66 POP_JUMP_IF_TRUE        84
+
+358     >>   68 LOAD_GLOBAL              2 (log)
+             70 LOAD_CONST               8 ('Missing host, port, or platform in start_debugger command')
+             72 CALL_FUNCTION            1
+             74 POP_TOP
+
+359          76 LOAD_CONST               9 ('error')
+             78 LOAD_CONST              10 ('Missing required parameters')
+             80 BUILD_MAP                1
+             82 RETURN_VALUE
+
+361     >>   84 SETUP_FINALLY           12 (to 98)
+
+362          86 LOAD_GLOBAL              4 (DebuggerPlatform)
+             88 LOAD_FAST                2 (platform_str)
+             90 CALL_FUNCTION            1
+             92 STORE_DEREF              2 (platform)
+             94 POP_BLOCK
+             96 JUMP_FORWARD            48 (to 146)
+
+363     >>   98 DUP_TOP
+            100 LOAD_GLOBAL              5 (ValueError)
+            102 COMPARE_OP              10 (exception match)
+            104 POP_JUMP_IF_FALSE      144
+            106 POP_TOP
+            108 POP_TOP
+            110 POP_TOP
+
+364         112 LOAD_GLOBAL              2 (log)
+            114 LOAD_CONST              11 ('Invalid platform: ')
+            116 LOAD_FAST                2 (platform_str)
+            118 FORMAT_VALUE             0
+            120 BUILD_STRING             2
+            122 CALL_FUNCTION            1
+            124 POP_TOP
+
+365         126 LOAD_CONST               9 ('error')
+            128 LOAD_CONST              11 ('Invalid platform: ')
+            130 LOAD_FAST                2 (platform_str)
+            132 FORMAT_VALUE             0
+            134 BUILD_STRING             2
+            136 BUILD_MAP                1
+            138 ROT_FOUR
+            140 POP_EXCEPT
+            142 RETURN_VALUE
+        >>  144 END_FINALLY
+
+367     >>  146 LOAD_GLOBAL              2 (log)
+            148 LOAD_CONST              12 ('Starting remote debugger on ')
+            150 LOAD_DEREF               1 (host)
+            152 FORMAT_VALUE             0
+            154 LOAD_CONST              13 (':')
+            156 LOAD_DEREF               3 (port)
+            158 FORMAT_VALUE             0
+            160 LOAD_CONST              14 (', platform: ')
+            162 LOAD_DEREF               2 (platform)
+            164 FORMAT_VALUE             0
+            166 BUILD_STRING             6
+            168 CALL_FUNCTION            1
+            170 POP_TOP
+
+368         172 LOAD_GLOBAL              6 (run_on_ui_thread)
+            174 LOAD_CLOSURE             0 (cls)
+            176 LOAD_CLOSURE             1 (host)
+            178 LOAD_CLOSURE             2 (platform)
+            180 LOAD_CLOSURE             3 (port)
+            182 BUILD_TUPLE              4
+            184 LOAD_CONST              15 (<code object <lambda> at 0x000001C8104D5870, file "dev_server.py", line 368>)
+            186 LOAD_CONST              16 ('DevServer._handle_start_debugger.<locals>.<lambda>')
+            188 MAKE_FUNCTION            8 (closure)
+            190 CALL_FUNCTION            1
+            192 POP_TOP
+
+370         194 LOAD_GLOBAL              7 (DebuggerEventListener)
+
+371         196 LOAD_DEREF               1 (host)
+            198 LOAD_DEREF               3 (port)
+            200 LOAD_DEREF               2 (platform)
+
+370         202 CALL_FUNCTION            3
+            204 LOAD_GLOBAL              0 (PluginsManager)
+            206 LOAD_ATTR                1 (_plugins)
+            208 LOAD_CONST               1 ('debugger_event_listener')
+            210 STORE_SUBSCR
+
+374         212 LOAD_CONST              17 (True)
+            214 LOAD_DEREF               0 (cls)
+            216 STORE_ATTR               8 (_active_debugging)
+
+375         218 LOAD_DEREF               2 (platform)
+            220 LOAD_DEREF               0 (cls)
+            222 STORE_ATTR               9 (_active_platform)
+
+377         224 LOAD_CONST               0 (None)
+            226 RETURN_VALUE

@@ -1,0 +1,101 @@
+args: ('cls', 'plugin_id')
+consts: [None, 'Plugin ', ': create_settings() did not return a list or None.', 'Error executing create_settings for plugin ', ':\n']
+642           0 LOAD_FAST                1 (plugin_id)
+              2 LOAD_FAST                0 (cls)
+              4 LOAD_ATTR                0 (_plugins)
+              6 COMPARE_OP               7 (not in)
+              8 POP_JUMP_IF_FALSE       14
+
+643          10 LOAD_CONST               0 (None)
+             12 RETURN_VALUE
+
+645     >>   14 LOAD_FAST                0 (cls)
+             16 LOAD_ATTR                0 (_plugins)
+             18 LOAD_METHOD              1 (get)
+             20 LOAD_FAST                1 (plugin_id)
+             22 CALL_METHOD              1
+             24 STORE_FAST               2 (plugin_instance)
+
+647          26 LOAD_FAST                2 (plugin_instance)
+             28 POP_JUMP_IF_FALSE       42
+             30 LOAD_FAST                2 (plugin_instance)
+             32 LOAD_ATTR                2 (enabled)
+             34 POP_JUMP_IF_FALSE       42
+             36 LOAD_FAST                2 (plugin_instance)
+             38 LOAD_ATTR                3 (error_message)
+             40 POP_JUMP_IF_FALSE       46
+
+648     >>   42 LOAD_CONST               0 (None)
+             44 RETURN_VALUE
+
+650     >>   46 SETUP_FINALLY           66 (to 114)
+
+651          48 LOAD_FAST                0 (cls)
+             50 LOAD_METHOD              4 (_safe_execute)
+             52 LOAD_FAST                2 (plugin_instance)
+             54 LOAD_GLOBAL              5 (PluginsConstants)
+             56 LOAD_ATTR                6 (CREATE_SETTINGS)
+             58 CALL_METHOD              2
+             60 STORE_FAST               3 (settings_definitions)
+
+652          62 LOAD_FAST                3 (settings_definitions)
+             64 LOAD_CONST               0 (None)
+             66 COMPARE_OP               9 (is not)
+             68 POP_JUMP_IF_FALSE       86
+             70 LOAD_GLOBAL              7 (isinstance)
+             72 LOAD_FAST                3 (settings_definitions)
+             74 LOAD_GLOBAL              8 (list)
+             76 CALL_FUNCTION            2
+             78 POP_JUMP_IF_FALSE       86
+
+653          80 LOAD_FAST                3 (settings_definitions)
+             82 POP_BLOCK
+             84 RETURN_VALUE
+
+655     >>   86 LOAD_GLOBAL              9 (android_utils)
+             88 LOAD_METHOD             10 (log)
+             90 LOAD_CONST               1 ('Plugin ')
+             92 LOAD_FAST                1 (plugin_id)
+             94 FORMAT_VALUE             0
+             96 LOAD_CONST               2 (': create_settings() did not return a list or None.')
+             98 BUILD_STRING             3
+            100 CALL_METHOD              1
+            102 POP_TOP
+
+656         104 POP_BLOCK
+            106 LOAD_CONST               0 (None)
+            108 RETURN_VALUE
+            110 POP_BLOCK
+            112 JUMP_FORWARD            52 (to 166)
+
+657     >>  114 DUP_TOP
+            116 LOAD_GLOBAL             11 (Exception)
+            118 COMPARE_OP              10 (exception match)
+            120 POP_JUMP_IF_FALSE      164
+            122 POP_TOP
+            124 POP_TOP
+            126 POP_TOP
+
+658         128 LOAD_GLOBAL             12 (traceback)
+            130 LOAD_METHOD             13 (format_exc)
+            132 CALL_METHOD              0
+            134 STORE_FAST               4 (tb_str)
+
+659         136 LOAD_GLOBAL              9 (android_utils)
+            138 LOAD_METHOD             10 (log)
+            140 LOAD_CONST               3 ('Error executing create_settings for plugin ')
+            142 LOAD_FAST                1 (plugin_id)
+            144 FORMAT_VALUE             0
+            146 LOAD_CONST               4 (':\n')
+            148 LOAD_FAST                4 (tb_str)
+            150 FORMAT_VALUE             0
+            152 BUILD_STRING             4
+            154 CALL_METHOD              1
+            156 POP_TOP
+
+660         158 POP_EXCEPT
+            160 LOAD_CONST               0 (None)
+            162 RETURN_VALUE
+        >>  164 END_FINALLY
+        >>  166 LOAD_CONST               0 (None)
+            168 RETURN_VALUE

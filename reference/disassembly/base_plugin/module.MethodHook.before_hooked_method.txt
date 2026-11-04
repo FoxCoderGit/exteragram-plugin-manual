@@ -1,0 +1,4 @@
+args: ('self', 'param')
+consts: [None]
+ 64           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE

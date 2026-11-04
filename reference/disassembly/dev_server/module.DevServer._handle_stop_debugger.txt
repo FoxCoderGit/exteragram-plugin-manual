@@ -1,0 +1,93 @@
+args: ('cls', 'command')
+consts: [None, 'Stopping remote debugger', 'platform', 'Missing platform in stop_debugger command', 'error', 'Missing platform', 'Invalid platform: ', 'DevServer._handle_stop_debugger.<locals>.<lambda>', 'debugger_event_listener', False]
+381           0 LOAD_GLOBAL              0 (log)
+              2 LOAD_CONST               1 ('Stopping remote debugger')
+              4 CALL_FUNCTION            1
+              6 POP_TOP
+
+383           8 LOAD_FAST                1 (command)
+             10 LOAD_METHOD              1 (get)
+             12 LOAD_CONST               2 ('platform')
+             14 CALL_METHOD              1
+             16 STORE_FAST               2 (platform_str)
+
+384          18 LOAD_FAST                2 (platform_str)
+             20 POP_JUMP_IF_TRUE        38
+
+385          22 LOAD_GLOBAL              0 (log)
+             24 LOAD_CONST               3 ('Missing platform in stop_debugger command')
+             26 CALL_FUNCTION            1
+             28 POP_TOP
+
+386          30 LOAD_CONST               4 ('error')
+             32 LOAD_CONST               5 ('Missing platform')
+             34 BUILD_MAP                1
+             36 RETURN_VALUE
+
+388     >>   38 SETUP_FINALLY           12 (to 52)
+
+389          40 LOAD_GLOBAL              2 (DebuggerPlatform)
+             42 LOAD_FAST                2 (platform_str)
+             44 CALL_FUNCTION            1
+             46 STORE_DEREF              1 (platform)
+             48 POP_BLOCK
+             50 JUMP_FORWARD            48 (to 100)
+
+390     >>   52 DUP_TOP
+             54 LOAD_GLOBAL              3 (ValueError)
+             56 COMPARE_OP              10 (exception match)
+             58 POP_JUMP_IF_FALSE       98
+             60 POP_TOP
+             62 POP_TOP
+             64 POP_TOP
+
+391          66 LOAD_GLOBAL              0 (log)
+             68 LOAD_CONST               6 ('Invalid platform: ')
+             70 LOAD_FAST                2 (platform_str)
+             72 FORMAT_VALUE             0
+             74 BUILD_STRING             2
+             76 CALL_FUNCTION            1
+             78 POP_TOP
+
+392          80 LOAD_CONST               4 ('error')
+             82 LOAD_CONST               6 ('Invalid platform: ')
+             84 LOAD_FAST                2 (platform_str)
+             86 FORMAT_VALUE             0
+             88 BUILD_STRING             2
+             90 BUILD_MAP                1
+             92 ROT_FOUR
+             94 POP_EXCEPT
+             96 RETURN_VALUE
+        >>   98 END_FINALLY
+
+394     >>  100 LOAD_GLOBAL              4 (run_on_ui_thread)
+            102 LOAD_CLOSURE             0 (cls)
+            104 LOAD_CLOSURE             1 (platform)
+            106 BUILD_TUPLE              2
+            108 LOAD_CONST               7 (<code object <lambda> at 0x000001C8104D59D0, file "dev_server.py", line 394>)
+            110 LOAD_CONST               8 ('DevServer._handle_stop_debugger.<locals>.<lambda>')
+            112 MAKE_FUNCTION            8 (closure)
+            114 CALL_FUNCTION            1
+            116 POP_TOP
+
+396         118 LOAD_CONST               9 ('debugger_event_listener')
+            120 LOAD_GLOBAL              5 (PluginsManager)
+            122 LOAD_ATTR                6 (_plugins)
+            124 COMPARE_OP               6 (in)
+            126 POP_JUMP_IF_FALSE      136
+
+397         128 LOAD_GLOBAL              5 (PluginsManager)
+            130 LOAD_ATTR                6 (_plugins)
+            132 LOAD_CONST               9 ('debugger_event_listener')
+            134 DELETE_SUBSCR
+
+399     >>  136 LOAD_CONST              10 (False)
+            138 LOAD_DEREF               0 (cls)
+            140 STORE_ATTR               7 (_active_debugging)
+
+400         142 LOAD_CONST               0 (None)
+            144 LOAD_DEREF               0 (cls)
+            146 STORE_ATTR               8 (_active_platform)
+
+402         148 LOAD_CONST               0 (None)
+            150 RETURN_VALUE

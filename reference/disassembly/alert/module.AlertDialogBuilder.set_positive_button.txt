@@ -1,0 +1,22 @@
+args: ('self', 'text', 'listener')
+consts: ['Sets the positive button text and its click listener.', None]
+110           0 LOAD_FAST                2 (listener)
+              2 POP_JUMP_IF_FALSE       14
+              4 LOAD_GLOBAL              0 (_ButtonClickListenerProxy)
+              6 LOAD_FAST                2 (listener)
+              8 LOAD_FAST                0 (self)
+             10 CALL_FUNCTION            2
+             12 JUMP_FORWARD             2 (to 16)
+        >>   14 LOAD_CONST               1 (None)
+        >>   16 STORE_FAST               3 (java_listener)
+
+111          18 LOAD_FAST                0 (self)
+             20 LOAD_ATTR                1 (_java_builder)
+             22 LOAD_METHOD              2 (setPositiveButton)
+             24 LOAD_FAST                1 (text)
+             26 LOAD_FAST                3 (java_listener)
+             28 CALL_METHOD              2
+             30 POP_TOP
+
+112          32 LOAD_FAST                0 (self)
+             34 RETURN_VALUE

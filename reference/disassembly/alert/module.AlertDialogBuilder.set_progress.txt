@@ -1,0 +1,30 @@
+args: ('self', 'progress')
+consts: ['Sets the progress for ALERT_TYPE_LOADING style dialogs.', 'AlertDialogBuilder: set_progress called before dialog is created.', None]
+261           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_alert_dialog)
+              4 POP_JUMP_IF_FALSE       32
+              6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                1 (_progress_style)
+             10 LOAD_GLOBAL              2 (AlertDialogBuilder)
+             12 LOAD_ATTR                3 (ALERT_TYPE_LOADING)
+             14 COMPARE_OP               2 (==)
+             16 POP_JUMP_IF_FALSE       32
+
+262          18 LOAD_FAST                0 (self)
+             20 LOAD_ATTR                0 (_alert_dialog)
+             22 LOAD_METHOD              4 (setProgress)
+             24 LOAD_FAST                1 (progress)
+             26 CALL_METHOD              1
+             28 POP_TOP
+             30 JUMP_FORWARD            14 (to 46)
+
+263     >>   32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                0 (_alert_dialog)
+             36 POP_JUMP_IF_TRUE        46
+
+264          38 LOAD_GLOBAL              5 (log)
+             40 LOAD_CONST               1 ('AlertDialogBuilder: set_progress called before dialog is created.')
+             42 CALL_FUNCTION            1
+             44 POP_TOP
+        >>   46 LOAD_CONST               2 (None)
+             48 RETURN_VALUE

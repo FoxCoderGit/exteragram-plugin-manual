@@ -1,0 +1,64 @@
+args: ('class_name',)
+consts: [None, 'Successfully found class: ', "Error finding class '", "': "]
+ 12           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (class_name)
+              4 LOAD_GLOBAL              1 (str)
+              6 CALL_FUNCTION            2
+              8 POP_JUMP_IF_TRUE        14
+
+ 13          10 LOAD_CONST               0 (None)
+             12 RETURN_VALUE
+
+ 14     >>   14 SETUP_FINALLY           28 (to 44)
+
+ 15          16 LOAD_GLOBAL              2 (jclass)
+             18 LOAD_FAST                0 (class_name)
+             20 CALL_FUNCTION            1
+             22 STORE_FAST               1 (clazz)
+
+ 16          24 LOAD_GLOBAL              3 (log)
+             26 LOAD_CONST               1 ('Successfully found class: ')
+             28 LOAD_FAST                0 (class_name)
+             30 FORMAT_VALUE             0
+             32 BUILD_STRING             2
+             34 CALL_FUNCTION            1
+             36 POP_TOP
+
+ 17          38 LOAD_FAST                1 (clazz)
+             40 POP_BLOCK
+             42 RETURN_VALUE
+
+ 18     >>   44 DUP_TOP
+             46 LOAD_GLOBAL              4 (Exception)
+             48 COMPARE_OP              10 (exception match)
+             50 POP_JUMP_IF_FALSE      102
+             52 POP_TOP
+             54 STORE_FAST               2 (e)
+             56 POP_TOP
+             58 SETUP_FINALLY           30 (to 90)
+
+ 19          60 LOAD_GLOBAL              3 (log)
+             62 LOAD_CONST               2 ("Error finding class '")
+             64 LOAD_FAST                0 (class_name)
+             66 FORMAT_VALUE             0
+             68 LOAD_CONST               3 ("': ")
+             70 LOAD_FAST                2 (e)
+             72 FORMAT_VALUE             0
+             74 BUILD_STRING             4
+             76 CALL_FUNCTION            1
+             78 POP_TOP
+
+ 20          80 POP_BLOCK
+             82 POP_EXCEPT
+             84 CALL_FINALLY             4 (to 90)
+             86 LOAD_CONST               0 (None)
+             88 RETURN_VALUE
+        >>   90 LOAD_CONST               0 (None)
+             92 STORE_FAST               2 (e)
+             94 DELETE_FAST              2 (e)
+             96 END_FINALLY
+             98 POP_EXCEPT
+            100 JUMP_FORWARD             2 (to 104)
+        >>  102 END_FINALLY
+        >>  104 LOAD_CONST               0 (None)
+            106 RETURN_VALUE

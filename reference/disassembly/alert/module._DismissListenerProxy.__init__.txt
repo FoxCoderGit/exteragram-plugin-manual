@@ -1,0 +1,17 @@
+args: ('self', 'py_callable', 'builder_instance')
+consts: [None]
+ 45           0 LOAD_GLOBAL              0 (super)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (__init__)
+              6 CALL_METHOD              0
+              8 POP_TOP
+
+ 46          10 LOAD_FAST                1 (py_callable)
+             12 LOAD_FAST                0 (self)
+             14 STORE_ATTR               2 (_py_callable)
+
+ 47          16 LOAD_FAST                2 (builder_instance)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               3 (_builder_instance)
+             22 LOAD_CONST               0 (None)
+             24 RETURN_VALUE

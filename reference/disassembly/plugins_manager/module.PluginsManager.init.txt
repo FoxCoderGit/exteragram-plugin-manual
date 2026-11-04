@@ -1,0 +1,221 @@
+args: ('cls', 'plugins_directory')
+consts: [None, 0.001, 'Initializing plugin system...', 'PluginsManager.init.<locals>.<listcomp>', ('file_path',), 'Failed to load plugin ', ':\n', 0, 'Unexpected critical error loading plugin ', 'Error initializing plugin system during file scan:\n', 'PluginsManager.init.<locals>.<genexpr>', 'Plugin system initialized. Total: ', ', Enabled: ', ', Errors: ']
+573           0 LOAD_GLOBAL              0 (sys)
+              2 LOAD_METHOD              1 (setswitchinterval)
+              4 LOAD_CONST               1 (0.001)
+              6 CALL_METHOD              1
+              8 POP_TOP
+
+575          10 LOAD_FAST                1 (plugins_directory)
+             12 LOAD_FAST                0 (cls)
+             14 STORE_ATTR               2 (_plugins_dir)
+
+576          16 LOAD_GLOBAL              3 (android_utils)
+             18 LOAD_METHOD              4 (log)
+             20 LOAD_CONST               2 ('Initializing plugin system...')
+             22 CALL_METHOD              1
+             24 POP_TOP
+
+578          26 LOAD_FAST                0 (cls)
+             28 LOAD_ATTR                2 (_plugins_dir)
+             30 LOAD_GLOBAL              0 (sys)
+             32 LOAD_ATTR                5 (path)
+             34 COMPARE_OP               7 (not in)
+             36 POP_JUMP_IF_FALSE       52
+
+579          38 LOAD_GLOBAL              0 (sys)
+             40 LOAD_ATTR                5 (path)
+             42 LOAD_METHOD              6 (append)
+             44 LOAD_FAST                0 (cls)
+             46 LOAD_ATTR                2 (_plugins_dir)
+             48 CALL_METHOD              1
+             50 POP_TOP
+
+581     >>   52 SETUP_FINALLY          198 (to 252)
+
+582          54 LOAD_CONST               3 (<code object <listcomp> at 0x000001C8104D5660, file "plugins_manager.py", line 582>)
+             56 LOAD_CONST               4 ('PluginsManager.init.<locals>.<listcomp>')
+             58 MAKE_FUNCTION            0
+             60 LOAD_GLOBAL              7 (os)
+             62 LOAD_METHOD              8 (listdir)
+             64 LOAD_FAST                0 (cls)
+             66 LOAD_ATTR                2 (_plugins_dir)
+             68 CALL_METHOD              1
+             70 GET_ITER
+             72 CALL_FUNCTION            1
+             74 STORE_FAST               2 (plugin_files)
+
+584          76 LOAD_FAST                2 (plugin_files)
+             78 GET_ITER
+        >>   80 FOR_ITER               166 (to 248)
+             82 STORE_FAST               3 (file_name)
+
+585          84 LOAD_GLOBAL              7 (os)
+             86 LOAD_ATTR                5 (path)
+             88 LOAD_METHOD              9 (join)
+             90 LOAD_FAST                0 (cls)
+             92 LOAD_ATTR                2 (_plugins_dir)
+             94 LOAD_FAST                3 (file_name)
+             96 CALL_METHOD              2
+             98 STORE_FAST               4 (file_path)
+
+586         100 SETUP_FINALLY           18 (to 120)
+
+587         102 LOAD_FAST                0 (cls)
+            104 LOAD_ATTR               10 (load_plugin)
+            106 LOAD_FAST                3 (file_name)
+            108 LOAD_FAST                4 (file_path)
+            110 LOAD_CONST               5 (('file_path',))
+            112 CALL_FUNCTION_KW         2
+            114 POP_TOP
+            116 POP_BLOCK
+            118 JUMP_ABSOLUTE           80
+
+588     >>  120 DUP_TOP
+            122 LOAD_GLOBAL             11 (PluginError)
+            124 COMPARE_OP              10 (exception match)
+            126 POP_JUMP_IF_FALSE      180
+            128 POP_TOP
+            130 STORE_FAST               5 (e)
+            132 POP_TOP
+            134 SETUP_FINALLY           32 (to 168)
+
+589         136 LOAD_GLOBAL              3 (android_utils)
+            138 LOAD_METHOD              4 (log)
+            140 LOAD_CONST               6 ('Failed to load plugin ')
+            142 LOAD_FAST                5 (e)
+            144 LOAD_ATTR               12 (plugin_id)
+            146 JUMP_IF_TRUE_OR_POP    150
+            148 LOAD_FAST                3 (file_name)
+        >>  150 FORMAT_VALUE             0
+            152 LOAD_CONST               7 (':\n')
+            154 LOAD_FAST                5 (e)
+            156 FORMAT_VALUE             0
+            158 BUILD_STRING             4
+            160 CALL_METHOD              1
+            162 POP_TOP
+            164 POP_BLOCK
+            166 BEGIN_FINALLY
+        >>  168 LOAD_CONST               0 (None)
+            170 STORE_FAST               5 (e)
+            172 DELETE_FAST              5 (e)
+            174 END_FINALLY
+            176 POP_EXCEPT
+            178 JUMP_ABSOLUTE           80
+
+590     >>  180 DUP_TOP
+            182 LOAD_GLOBAL             13 (Exception)
+            184 COMPARE_OP              10 (exception match)
+            186 POP_JUMP_IF_FALSE      244
+            188 POP_TOP
+            190 POP_TOP
+            192 POP_TOP
+
+591         194 LOAD_GLOBAL             14 (traceback)
+            196 LOAD_METHOD             15 (format_exc)
+            198 CALL_METHOD              0
+            200 STORE_FAST               6 (tb_str)
+
+592         202 LOAD_GLOBAL              7 (os)
+            204 LOAD_ATTR                5 (path)
+            206 LOAD_METHOD             16 (splitext)
+            208 LOAD_FAST                3 (file_name)
+            210 CALL_METHOD              1
+            212 LOAD_CONST               8 (0)
+            214 BINARY_SUBSCR
+            216 STORE_FAST               7 (plugin_id_guess)
+
+593         218 LOAD_GLOBAL              3 (android_utils)
+            220 LOAD_METHOD              4 (log)
+            222 LOAD_CONST               9 ('Unexpected critical error loading plugin ')
+            224 LOAD_FAST                7 (plugin_id_guess)
+            226 FORMAT_VALUE             0
+            228 LOAD_CONST               7 (':\n')
+            230 LOAD_FAST                6 (tb_str)
+            232 FORMAT_VALUE             0
+            234 BUILD_STRING             4
+            236 CALL_METHOD              1
+            238 POP_TOP
+            240 POP_EXCEPT
+            242 JUMP_ABSOLUTE           80
+        >>  244 END_FINALLY
+            246 JUMP_ABSOLUTE           80
+        >>  248 POP_BLOCK
+            250 JUMP_FORWARD            46 (to 298)
+
+595     >>  252 DUP_TOP
+            254 LOAD_GLOBAL             13 (Exception)
+            256 COMPARE_OP              10 (exception match)
+            258 EXTENDED_ARG             1
+            260 POP_JUMP_IF_FALSE      296
+            262 POP_TOP
+            264 POP_TOP
+            266 POP_TOP
+
+596         268 LOAD_GLOBAL             14 (traceback)
+            270 LOAD_METHOD             15 (format_exc)
+            272 CALL_METHOD              0
+            274 STORE_FAST               6 (tb_str)
+
+597         276 LOAD_GLOBAL              3 (android_utils)
+            278 LOAD_METHOD              4 (log)
+            280 LOAD_CONST              10 ('Error initializing plugin system during file scan:\n')
+            282 LOAD_FAST                6 (tb_str)
+            284 FORMAT_VALUE             0
+            286 BUILD_STRING             2
+            288 CALL_METHOD              1
+            290 POP_TOP
+            292 POP_EXCEPT
+            294 JUMP_FORWARD             2 (to 298)
+        >>  296 END_FINALLY
+
+599     >>  298 LOAD_GLOBAL             17 (len)
+            300 LOAD_FAST                0 (cls)
+            302 LOAD_ATTR               18 (_plugins)
+            304 CALL_FUNCTION            1
+            306 STORE_FAST               8 (num_total)
+
+600         308 LOAD_GLOBAL             19 (sum)
+            310 LOAD_CONST              11 (<code object <genexpr> at 0x000001C8104D55B0, file "plugins_manager.py", line 600>)
+            312 LOAD_CONST              12 ('PluginsManager.init.<locals>.<genexpr>')
+            314 MAKE_FUNCTION            0
+            316 LOAD_FAST                0 (cls)
+            318 LOAD_ATTR               18 (_plugins)
+            320 LOAD_METHOD             20 (values)
+            322 CALL_METHOD              0
+            324 GET_ITER
+            326 CALL_FUNCTION            1
+            328 CALL_FUNCTION            1
+            330 STORE_FAST               9 (num_enabled)
+
+601         332 LOAD_GLOBAL             19 (sum)
+            334 LOAD_CONST              13 (<code object <genexpr> at 0x000001C8104D57C0, file "plugins_manager.py", line 601>)
+            336 LOAD_CONST              12 ('PluginsManager.init.<locals>.<genexpr>')
+            338 MAKE_FUNCTION            0
+            340 LOAD_FAST                0 (cls)
+            342 LOAD_ATTR               18 (_plugins)
+            344 LOAD_METHOD             20 (values)
+            346 CALL_METHOD              0
+            348 GET_ITER
+            350 CALL_FUNCTION            1
+            352 CALL_FUNCTION            1
+            354 STORE_FAST              10 (num_errors)
+
+602         356 LOAD_GLOBAL              3 (android_utils)
+            358 LOAD_METHOD              4 (log)
+
+603         360 LOAD_CONST              14 ('Plugin system initialized. Total: ')
+            362 LOAD_FAST                8 (num_total)
+            364 FORMAT_VALUE             0
+            366 LOAD_CONST              15 (', Enabled: ')
+            368 LOAD_FAST                9 (num_enabled)
+            370 FORMAT_VALUE             0
+            372 LOAD_CONST              16 (', Errors: ')
+            374 LOAD_FAST               10 (num_errors)
+            376 FORMAT_VALUE             0
+            378 BUILD_STRING             6
+
+602         380 CALL_METHOD              1
+            382 POP_TOP
+            384 LOAD_CONST               0 (None)
+            386 RETURN_VALUE

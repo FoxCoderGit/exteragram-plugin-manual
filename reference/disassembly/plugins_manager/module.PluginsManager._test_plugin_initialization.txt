@@ -1,0 +1,159 @@
+args: ('cls', 'plugin_class', 'plugin_id')
+consts: [None, '_validation_test_', 4, True, False, 'Plugin ', ' passed initialization test.', ' failed initialization test:\n', 'Plugin failed initialization test: ', ('message', 'plugin_id')]
+112           0 LOAD_FAST                2 (plugin_id)
+              2 FORMAT_VALUE             0
+              4 LOAD_CONST               1 ('_validation_test_')
+              6 LOAD_GLOBAL              0 (os)
+              8 LOAD_METHOD              1 (urandom)
+             10 LOAD_CONST               2 (4)
+             12 CALL_METHOD              1
+             14 LOAD_METHOD              2 (hex)
+             16 CALL_METHOD              0
+             18 FORMAT_VALUE             0
+             20 BUILD_STRING             3
+             22 STORE_FAST               3 (test_plugin_id)
+
+114          24 SETUP_FINALLY          222 (to 248)
+             26 SETUP_FINALLY          128 (to 156)
+
+115          28 LOAD_FAST                1 (plugin_class)
+             30 CALL_FUNCTION            0
+             32 STORE_FAST               4 (test_instance)
+
+116          34 LOAD_FAST                3 (test_plugin_id)
+             36 LOAD_FAST                4 (test_instance)
+             38 STORE_ATTR               4 (id)
+
+117          40 LOAD_CONST               3 (True)
+             42 LOAD_FAST                4 (test_instance)
+             44 STORE_ATTR               5 (enabled)
+
+118          46 LOAD_CONST               4 (False)
+             48 LOAD_FAST                4 (test_instance)
+             50 STORE_ATTR               6 (initialized)
+
+120          52 LOAD_GLOBAL              7 (hasattr)
+             54 LOAD_FAST                4 (test_instance)
+             56 LOAD_GLOBAL              8 (PluginsConstants)
+             58 LOAD_ATTR                9 (ON_PLUGIN_LOAD)
+             60 CALL_FUNCTION            2
+             62 POP_JUMP_IF_FALSE       90
+
+121          64 LOAD_GLOBAL             10 (getattr)
+             66 LOAD_FAST                4 (test_instance)
+             68 LOAD_GLOBAL              8 (PluginsConstants)
+             70 LOAD_ATTR                9 (ON_PLUGIN_LOAD)
+             72 CALL_FUNCTION            2
+             74 STORE_FAST               5 (method)
+
+122          76 LOAD_GLOBAL             11 (callable)
+             78 LOAD_FAST                5 (method)
+             80 CALL_FUNCTION            1
+             82 POP_JUMP_IF_FALSE       90
+
+123          84 LOAD_FAST                5 (method)
+             86 CALL_FUNCTION            0
+             88 POP_TOP
+
+125     >>   90 LOAD_GLOBAL              7 (hasattr)
+             92 LOAD_FAST                4 (test_instance)
+             94 LOAD_GLOBAL              8 (PluginsConstants)
+             96 LOAD_ATTR               12 (ON_PLUGIN_UNLOAD)
+             98 CALL_FUNCTION            2
+            100 POP_JUMP_IF_FALSE      128
+
+126         102 LOAD_GLOBAL             10 (getattr)
+            104 LOAD_FAST                4 (test_instance)
+            106 LOAD_GLOBAL              8 (PluginsConstants)
+            108 LOAD_ATTR               12 (ON_PLUGIN_UNLOAD)
+            110 CALL_FUNCTION            2
+            112 STORE_FAST               5 (method)
+
+127         114 LOAD_GLOBAL             11 (callable)
+            116 LOAD_FAST                5 (method)
+            118 CALL_FUNCTION            1
+            120 POP_JUMP_IF_FALSE      128
+
+128         122 LOAD_FAST                5 (method)
+            124 CALL_FUNCTION            0
+            126 POP_TOP
+
+130     >>  128 LOAD_GLOBAL             13 (android_utils)
+            130 LOAD_METHOD             14 (log)
+            132 LOAD_CONST               5 ('Plugin ')
+            134 LOAD_FAST                2 (plugin_id)
+            136 FORMAT_VALUE             0
+            138 LOAD_CONST               6 (' passed initialization test.')
+            140 BUILD_STRING             3
+            142 CALL_METHOD              1
+            144 POP_TOP
+
+131         146 POP_BLOCK
+            148 POP_BLOCK
+            150 CALL_FINALLY            96 (to 248)
+            152 LOAD_CONST               3 (True)
+            154 RETURN_VALUE
+
+133     >>  156 DUP_TOP
+            158 LOAD_GLOBAL             15 (Exception)
+            160 COMPARE_OP              10 (exception match)
+            162 POP_JUMP_IF_FALSE      242
+            164 POP_TOP
+            166 STORE_FAST               6 (e)
+            168 POP_TOP
+            170 SETUP_FINALLY           58 (to 230)
+
+134         172 LOAD_GLOBAL             16 (traceback)
+            174 LOAD_METHOD             17 (format_exc)
+            176 CALL_METHOD              0
+            178 STORE_FAST               7 (tb_str)
+
+135         180 LOAD_GLOBAL             13 (android_utils)
+            182 LOAD_METHOD             14 (log)
+            184 LOAD_CONST               5 ('Plugin ')
+            186 LOAD_FAST                2 (plugin_id)
+            188 FORMAT_VALUE             0
+            190 LOAD_CONST               7 (' failed initialization test:\n')
+            192 LOAD_FAST                7 (tb_str)
+            194 FORMAT_VALUE             0
+            196 BUILD_STRING             4
+            198 CALL_METHOD              1
+            200 POP_TOP
+
+136         202 LOAD_GLOBAL             18 (PluginError)
+
+137         204 LOAD_CONST               8 ('Plugin failed initialization test: ')
+            206 LOAD_GLOBAL             19 (str)
+            208 LOAD_FAST                6 (e)
+            210 CALL_FUNCTION            1
+            212 FORMAT_VALUE             0
+            214 BUILD_STRING             2
+
+138         216 LOAD_FAST                2 (plugin_id)
+
+136         218 LOAD_CONST               9 (('message', 'plugin_id'))
+            220 CALL_FUNCTION_KW         2
+
+139         222 LOAD_FAST                6 (e)
+
+136         224 RAISE_VARARGS            2
+            226 POP_BLOCK
+            228 BEGIN_FINALLY
+        >>  230 LOAD_CONST               0 (None)
+            232 STORE_FAST               6 (e)
+            234 DELETE_FAST              6 (e)
+            236 END_FINALLY
+            238 POP_EXCEPT
+            240 JUMP_FORWARD             2 (to 244)
+        >>  242 END_FINALLY
+        >>  244 POP_BLOCK
+            246 BEGIN_FINALLY
+
+141     >>  248 LOAD_FAST                0 (cls)
+            250 LOAD_METHOD              3 (cleanup_plugin)
+            252 LOAD_FAST                3 (test_plugin_id)
+            254 CALL_METHOD              1
+            256 POP_TOP
+            258 END_FINALLY
+            260 LOAD_CONST               0 (None)
+            262 RETURN_VALUE

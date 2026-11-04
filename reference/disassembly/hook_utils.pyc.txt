@@ -1,0 +1,723 @@
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('Any', 'Optional'))
+              4 IMPORT_NAME              0 (typing)
+              6 IMPORT_FROM              1 (Any)
+              8 STORE_NAME               1 (Any)
+             10 IMPORT_FROM              2 (Optional)
+             12 STORE_NAME               2 (Optional)
+             14 POP_TOP
+
+  3          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               2 (('jclass', 'jarray'))
+             20 IMPORT_NAME              3 (java)
+             22 IMPORT_FROM              4 (jclass)
+             24 STORE_NAME               4 (jclass)
+             26 IMPORT_FROM              5 (jarray)
+             28 STORE_NAME               5 (jarray)
+             30 POP_TOP
+
+  5          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               3 (('log',))
+             36 IMPORT_NAME              6 (android_utils)
+             38 IMPORT_FROM              7 (log)
+             40 STORE_NAME               7 (log)
+             42 POP_TOP
+
+  7          44 LOAD_NAME                8 (type)
+             46 LOAD_NAME                4 (jclass)
+             48 LOAD_CONST               4 ('java.lang.Object')
+             50 CALL_FUNCTION            1
+             52 CALL_FUNCTION            1
+             54 STORE_NAME               9 (JavaClass)
+
+  8          56 LOAD_NAME                4 (jclass)
+             58 LOAD_CONST               4 ('java.lang.Object')
+             60 CALL_FUNCTION            1
+             62 STORE_NAME              10 (JavaObject)
+
+ 11          64 LOAD_NAME               11 (str)
+             66 LOAD_NAME                2 (Optional)
+             68 LOAD_NAME                9 (JavaClass)
+             70 BINARY_SUBSCR
+             72 LOAD_CONST               5 (('class_name', 'return'))
+             74 BUILD_CONST_KEY_MAP      2
+             76 LOAD_CONST               6 (<code object find_class at 0x000001C80EC9B870, file "hook_utils.py", line 11>)
+             78 LOAD_CONST               7 ('find_class')
+             80 MAKE_FUNCTION            4 (annotations)
+             82 STORE_NAME              12 (find_class)
+
+ 23          84 LOAD_NAME               10 (JavaObject)
+             86 LOAD_NAME               11 (str)
+             88 LOAD_NAME                2 (Optional)
+             90 LOAD_NAME                1 (Any)
+             92 BINARY_SUBSCR
+             94 LOAD_CONST               8 (('obj', 'field_name', 'return'))
+             96 BUILD_CONST_KEY_MAP      3
+             98 LOAD_CONST               9 (<code object get_private_field at 0x000001C80EC9E030, file "hook_utils.py", line 23>)
+            100 LOAD_CONST              10 ('get_private_field')
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              13 (get_private_field)
+
+ 50         106 LOAD_NAME               10 (JavaObject)
+            108 LOAD_NAME               11 (str)
+            110 LOAD_NAME                1 (Any)
+            112 LOAD_NAME               14 (bool)
+            114 LOAD_CONST              11 (('obj', 'field_name', 'new_value', 'return'))
+            116 BUILD_CONST_KEY_MAP      4
+            118 LOAD_CONST              12 (<code object set_private_field at 0x000001C80EC9E870, file "hook_utils.py", line 50>)
+            120 LOAD_CONST              13 ('set_private_field')
+            122 MAKE_FUNCTION            4 (annotations)
+            124 STORE_NAME              15 (set_private_field)
+
+ 77         126 LOAD_NAME                9 (JavaClass)
+            128 LOAD_NAME               11 (str)
+            130 LOAD_NAME                2 (Optional)
+            132 LOAD_NAME                1 (Any)
+            134 BINARY_SUBSCR
+            136 LOAD_CONST              14 (('clazz', 'field_name', 'return'))
+            138 BUILD_CONST_KEY_MAP      3
+            140 LOAD_CONST              15 (<code object get_static_private_field at 0x000001C80EC9E500, file "hook_utils.py", line 77>)
+            142 LOAD_CONST              16 ('get_static_private_field')
+            144 MAKE_FUNCTION            4 (annotations)
+            146 STORE_NAME              16 (get_static_private_field)
+
+103         148 LOAD_NAME                9 (JavaClass)
+            150 LOAD_NAME               11 (str)
+            152 LOAD_NAME                1 (Any)
+            154 LOAD_NAME               14 (bool)
+            156 LOAD_CONST              17 (('clazz', 'field_name', 'new_value', 'return'))
+            158 BUILD_CONST_KEY_MAP      4
+            160 LOAD_CONST              18 (<code object set_static_private_field at 0x000001C810361870, file "hook_utils.py", line 103>)
+            162 LOAD_CONST              19 ('set_static_private_field')
+            164 MAKE_FUNCTION            4 (annotations)
+            166 STORE_NAME              17 (set_static_private_field)
+            168 LOAD_CONST              20 (None)
+            170 RETURN_VALUE
+
+Disassembly of <code object find_class at 0x000001C80EC9B870, file "hook_utils.py", line 11>:
+ 12           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (class_name)
+              4 LOAD_GLOBAL              1 (str)
+              6 CALL_FUNCTION            2
+              8 POP_JUMP_IF_TRUE        14
+
+ 13          10 LOAD_CONST               0 (None)
+             12 RETURN_VALUE
+
+ 14     >>   14 SETUP_FINALLY           28 (to 44)
+
+ 15          16 LOAD_GLOBAL              2 (jclass)
+             18 LOAD_FAST                0 (class_name)
+             20 CALL_FUNCTION            1
+             22 STORE_FAST               1 (clazz)
+
+ 16          24 LOAD_GLOBAL              3 (log)
+             26 LOAD_CONST               1 ('Successfully found class: ')
+             28 LOAD_FAST                0 (class_name)
+             30 FORMAT_VALUE             0
+             32 BUILD_STRING             2
+             34 CALL_FUNCTION            1
+             36 POP_TOP
+
+ 17          38 LOAD_FAST                1 (clazz)
+             40 POP_BLOCK
+             42 RETURN_VALUE
+
+ 18     >>   44 DUP_TOP
+             46 LOAD_GLOBAL              4 (Exception)
+             48 COMPARE_OP              10 (exception match)
+             50 POP_JUMP_IF_FALSE      102
+             52 POP_TOP
+             54 STORE_FAST               2 (e)
+             56 POP_TOP
+             58 SETUP_FINALLY           30 (to 90)
+
+ 19          60 LOAD_GLOBAL              3 (log)
+             62 LOAD_CONST               2 ("Error finding class '")
+             64 LOAD_FAST                0 (class_name)
+             66 FORMAT_VALUE             0
+             68 LOAD_CONST               3 ("': ")
+             70 LOAD_FAST                2 (e)
+             72 FORMAT_VALUE             0
+             74 BUILD_STRING             4
+             76 CALL_FUNCTION            1
+             78 POP_TOP
+
+ 20          80 POP_BLOCK
+             82 POP_EXCEPT
+             84 CALL_FINALLY             4 (to 90)
+             86 LOAD_CONST               0 (None)
+             88 RETURN_VALUE
+        >>   90 LOAD_CONST               0 (None)
+             92 STORE_FAST               2 (e)
+             94 DELETE_FAST              2 (e)
+             96 END_FINALLY
+             98 POP_EXCEPT
+            100 JUMP_FORWARD             2 (to 104)
+        >>  102 END_FINALLY
+        >>  104 LOAD_CONST               0 (None)
+            106 RETURN_VALUE
+
+Disassembly of <code object get_private_field at 0x000001C80EC9E030, file "hook_utils.py", line 23>:
+ 24           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (obj)
+              4 LOAD_GLOBAL              1 (JavaObject)
+              6 CALL_FUNCTION            2
+              8 POP_JUMP_IF_FALSE       20
+             10 LOAD_GLOBAL              0 (isinstance)
+             12 LOAD_FAST                1 (field_name)
+             14 LOAD_GLOBAL              2 (str)
+             16 CALL_FUNCTION            2
+             18 POP_JUMP_IF_TRUE        24
+
+ 25     >>   20 LOAD_CONST               0 (None)
+             22 RETURN_VALUE
+
+ 27     >>   24 SETUP_FINALLY          134 (to 160)
+
+ 28          26 LOAD_FAST                0 (obj)
+             28 LOAD_METHOD              3 (getClass)
+             30 CALL_METHOD              0
+             32 STORE_FAST               2 (clazz)
+
+ 29          34 LOAD_CONST               0 (None)
+             36 STORE_FAST               3 (field)
+
+ 30          38 LOAD_FAST                2 (clazz)
+             40 STORE_FAST               4 (current_class)
+
+ 31     >>   42 LOAD_FAST                4 (current_class)
+             44 LOAD_CONST               0 (None)
+             46 COMPARE_OP               9 (is not)
+             48 POP_JUMP_IF_FALSE      100
+
+ 32          50 SETUP_FINALLY           18 (to 70)
+
+ 33          52 LOAD_FAST                4 (current_class)
+             54 LOAD_METHOD              4 (getDeclaredField)
+             56 LOAD_FAST                1 (field_name)
+             58 CALL_METHOD              1
+             60 STORE_FAST               3 (field)
+
+ 34          62 POP_BLOCK
+             64 JUMP_ABSOLUTE          100
+             66 POP_BLOCK
+             68 JUMP_ABSOLUTE           42
+
+ 35     >>   70 DUP_TOP
+             72 LOAD_GLOBAL              5 (Exception)
+             74 COMPARE_OP              10 (exception match)
+             76 POP_JUMP_IF_FALSE       96
+             78 POP_TOP
+             80 POP_TOP
+             82 POP_TOP
+
+ 36          84 LOAD_FAST                4 (current_class)
+             86 LOAD_METHOD              6 (getSuperclass)
+             88 CALL_METHOD              0
+             90 STORE_FAST               4 (current_class)
+             92 POP_EXCEPT
+             94 JUMP_ABSOLUTE           42
+        >>   96 END_FINALLY
+             98 JUMP_ABSOLUTE           42
+
+ 38     >>  100 LOAD_FAST                3 (field)
+            102 LOAD_CONST               0 (None)
+            104 COMPARE_OP               8 (is)
+            106 POP_JUMP_IF_FALSE      114
+
+ 39         108 POP_BLOCK
+            110 LOAD_CONST               0 (None)
+            112 RETURN_VALUE
+
+ 41     >>  114 LOAD_FAST                3 (field)
+            116 LOAD_METHOD              7 (setAccessible)
+            118 LOAD_CONST               1 (True)
+            120 CALL_METHOD              1
+            122 POP_TOP
+
+ 42         124 LOAD_FAST                3 (field)
+            126 LOAD_METHOD              8 (get)
+            128 LOAD_FAST                0 (obj)
+            130 CALL_METHOD              1
+            132 STORE_FAST               5 (value)
+
+ 43         134 LOAD_GLOBAL              9 (log)
+            136 LOAD_CONST               2 ("Successfully accessed private field '")
+            138 LOAD_FAST                1 (field_name)
+            140 FORMAT_VALUE             0
+            142 LOAD_CONST               3 ("' on object ")
+            144 LOAD_FAST                0 (obj)
+            146 FORMAT_VALUE             0
+            148 BUILD_STRING             4
+            150 CALL_FUNCTION            1
+            152 POP_TOP
+
+ 44         154 LOAD_FAST                5 (value)
+            156 POP_BLOCK
+            158 RETURN_VALUE
+
+ 45     >>  160 DUP_TOP
+            162 LOAD_GLOBAL              5 (Exception)
+            164 COMPARE_OP              10 (exception match)
+            166 POP_JUMP_IF_FALSE      224
+            168 POP_TOP
+            170 STORE_FAST               6 (e)
+            172 POP_TOP
+            174 SETUP_FINALLY           36 (to 212)
+
+ 46         176 LOAD_GLOBAL              9 (log)
+            178 LOAD_CONST               4 ("Error accessing field '")
+            180 LOAD_FAST                1 (field_name)
+            182 FORMAT_VALUE             0
+            184 LOAD_CONST               5 ("' on ")
+            186 LOAD_FAST                0 (obj)
+            188 FORMAT_VALUE             0
+            190 LOAD_CONST               6 (': ')
+            192 LOAD_FAST                6 (e)
+            194 FORMAT_VALUE             0
+            196 BUILD_STRING             6
+            198 CALL_FUNCTION            1
+            200 POP_TOP
+
+ 47         202 POP_BLOCK
+            204 POP_EXCEPT
+            206 CALL_FINALLY             4 (to 212)
+            208 LOAD_CONST               0 (None)
+            210 RETURN_VALUE
+        >>  212 LOAD_CONST               0 (None)
+            214 STORE_FAST               6 (e)
+            216 DELETE_FAST              6 (e)
+            218 END_FINALLY
+            220 POP_EXCEPT
+            222 JUMP_FORWARD             2 (to 226)
+        >>  224 END_FINALLY
+        >>  226 LOAD_CONST               0 (None)
+            228 RETURN_VALUE
+
+Disassembly of <code object set_private_field at 0x000001C80EC9E870, file "hook_utils.py", line 50>:
+ 51           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (obj)
+              4 LOAD_GLOBAL              1 (JavaObject)
+              6 CALL_FUNCTION            2
+              8 POP_JUMP_IF_FALSE       20
+             10 LOAD_GLOBAL              0 (isinstance)
+             12 LOAD_FAST                1 (field_name)
+             14 LOAD_GLOBAL              2 (str)
+             16 CALL_FUNCTION            2
+             18 POP_JUMP_IF_TRUE        24
+
+ 52     >>   20 LOAD_CONST               1 (False)
+             22 RETURN_VALUE
+
+ 54     >>   24 SETUP_FINALLY          136 (to 162)
+
+ 55          26 LOAD_FAST                0 (obj)
+             28 LOAD_METHOD              3 (getClass)
+             30 CALL_METHOD              0
+             32 STORE_FAST               3 (clazz)
+
+ 56          34 LOAD_CONST               0 (None)
+             36 STORE_FAST               4 (field)
+
+ 57          38 LOAD_FAST                3 (clazz)
+             40 STORE_FAST               5 (current_class)
+
+ 58     >>   42 LOAD_FAST                5 (current_class)
+             44 LOAD_CONST               0 (None)
+             46 COMPARE_OP               9 (is not)
+             48 POP_JUMP_IF_FALSE      100
+
+ 59          50 SETUP_FINALLY           18 (to 70)
+
+ 60          52 LOAD_FAST                5 (current_class)
+             54 LOAD_METHOD              4 (getDeclaredField)
+             56 LOAD_FAST                1 (field_name)
+             58 CALL_METHOD              1
+             60 STORE_FAST               4 (field)
+
+ 61          62 POP_BLOCK
+             64 JUMP_ABSOLUTE          100
+             66 POP_BLOCK
+             68 JUMP_ABSOLUTE           42
+
+ 62     >>   70 DUP_TOP
+             72 LOAD_GLOBAL              5 (Exception)
+             74 COMPARE_OP              10 (exception match)
+             76 POP_JUMP_IF_FALSE       96
+             78 POP_TOP
+             80 POP_TOP
+             82 POP_TOP
+
+ 63          84 LOAD_FAST                5 (current_class)
+             86 LOAD_METHOD              6 (getSuperclass)
+             88 CALL_METHOD              0
+             90 STORE_FAST               5 (current_class)
+             92 POP_EXCEPT
+             94 JUMP_ABSOLUTE           42
+        >>   96 END_FINALLY
+             98 JUMP_ABSOLUTE           42
+
+ 65     >>  100 LOAD_FAST                4 (field)
+            102 LOAD_CONST               0 (None)
+            104 COMPARE_OP               8 (is)
+            106 POP_JUMP_IF_FALSE      114
+
+ 66         108 POP_BLOCK
+            110 LOAD_CONST               1 (False)
+            112 RETURN_VALUE
+
+ 68     >>  114 LOAD_FAST                4 (field)
+            116 LOAD_METHOD              7 (setAccessible)
+            118 LOAD_CONST               2 (True)
+            120 CALL_METHOD              1
+            122 POP_TOP
+
+ 69         124 LOAD_FAST                4 (field)
+            126 LOAD_METHOD              8 (set)
+            128 LOAD_FAST                0 (obj)
+            130 LOAD_FAST                2 (new_value)
+            132 CALL_METHOD              2
+            134 POP_TOP
+
+ 70         136 LOAD_GLOBAL              9 (log)
+            138 LOAD_CONST               3 ("Successfully set private field '")
+            140 LOAD_FAST                1 (field_name)
+            142 FORMAT_VALUE             0
+            144 LOAD_CONST               4 ("' on object ")
+            146 LOAD_FAST                0 (obj)
+            148 FORMAT_VALUE             0
+            150 BUILD_STRING             4
+            152 CALL_FUNCTION            1
+            154 POP_TOP
+
+ 71         156 POP_BLOCK
+            158 LOAD_CONST               2 (True)
+            160 RETURN_VALUE
+
+ 72     >>  162 DUP_TOP
+            164 LOAD_GLOBAL              5 (Exception)
+            166 COMPARE_OP              10 (exception match)
+            168 POP_JUMP_IF_FALSE      226
+            170 POP_TOP
+            172 STORE_FAST               6 (e)
+            174 POP_TOP
+            176 SETUP_FINALLY           36 (to 214)
+
+ 73         178 LOAD_GLOBAL              9 (log)
+            180 LOAD_CONST               5 ("Error setting field '")
+            182 LOAD_FAST                1 (field_name)
+            184 FORMAT_VALUE             0
+            186 LOAD_CONST               6 ("' on ")
+            188 LOAD_FAST                0 (obj)
+            190 FORMAT_VALUE             0
+            192 LOAD_CONST               7 (': ')
+            194 LOAD_FAST                6 (e)
+            196 FORMAT_VALUE             0
+            198 BUILD_STRING             6
+            200 CALL_FUNCTION            1
+            202 POP_TOP
+
+ 74         204 POP_BLOCK
+            206 POP_EXCEPT
+            208 CALL_FINALLY             4 (to 214)
+            210 LOAD_CONST               1 (False)
+            212 RETURN_VALUE
+        >>  214 LOAD_CONST               0 (None)
+            216 STORE_FAST               6 (e)
+            218 DELETE_FAST              6 (e)
+            220 END_FINALLY
+            222 POP_EXCEPT
+            224 JUMP_FORWARD             2 (to 228)
+        >>  226 END_FINALLY
+        >>  228 LOAD_CONST               0 (None)
+            230 RETURN_VALUE
+
+Disassembly of <code object get_static_private_field at 0x000001C80EC9E500, file "hook_utils.py", line 77>:
+ 78           0 LOAD_GLOBAL              0 (type)
+              2 LOAD_FAST                0 (clazz)
+              4 CALL_FUNCTION            1
+              6 LOAD_GLOBAL              1 (JavaClass)
+              8 COMPARE_OP               9 (is not)
+             10 POP_JUMP_IF_TRUE        22
+             12 LOAD_GLOBAL              2 (isinstance)
+             14 LOAD_FAST                1 (field_name)
+             16 LOAD_GLOBAL              3 (str)
+             18 CALL_FUNCTION            2
+             20 POP_JUMP_IF_TRUE        26
+
+ 79     >>   22 LOAD_CONST               0 (None)
+             24 RETURN_VALUE
+
+ 81     >>   26 SETUP_FINALLY          130 (to 158)
+
+ 82          28 LOAD_CONST               0 (None)
+             30 STORE_FAST               2 (field)
+
+ 83          32 LOAD_FAST                0 (clazz)
+             34 STORE_FAST               3 (current_class)
+
+ 84     >>   36 LOAD_FAST                3 (current_class)
+             38 LOAD_CONST               0 (None)
+             40 COMPARE_OP               9 (is not)
+             42 POP_JUMP_IF_FALSE       94
+
+ 85          44 SETUP_FINALLY           18 (to 64)
+
+ 86          46 LOAD_FAST                3 (current_class)
+             48 LOAD_METHOD              4 (getDeclaredField)
+             50 LOAD_FAST                1 (field_name)
+             52 CALL_METHOD              1
+             54 STORE_FAST               2 (field)
+
+ 87          56 POP_BLOCK
+             58 JUMP_ABSOLUTE           94
+             60 POP_BLOCK
+             62 JUMP_ABSOLUTE           36
+
+ 88     >>   64 DUP_TOP
+             66 LOAD_GLOBAL              5 (Exception)
+             68 COMPARE_OP              10 (exception match)
+             70 POP_JUMP_IF_FALSE       90
+             72 POP_TOP
+             74 POP_TOP
+             76 POP_TOP
+
+ 89          78 LOAD_FAST                3 (current_class)
+             80 LOAD_METHOD              6 (getSuperclass)
+             82 CALL_METHOD              0
+             84 STORE_FAST               3 (current_class)
+             86 POP_EXCEPT
+             88 JUMP_ABSOLUTE           36
+        >>   90 END_FINALLY
+             92 JUMP_ABSOLUTE           36
+
+ 91     >>   94 LOAD_FAST                2 (field)
+             96 LOAD_CONST               0 (None)
+             98 COMPARE_OP               8 (is)
+            100 POP_JUMP_IF_FALSE      108
+
+ 92         102 POP_BLOCK
+            104 LOAD_CONST               0 (None)
+            106 RETURN_VALUE
+
+ 94     >>  108 LOAD_FAST                2 (field)
+            110 LOAD_METHOD              7 (setAccessible)
+            112 LOAD_CONST               1 (True)
+            114 CALL_METHOD              1
+            116 POP_TOP
+
+ 95         118 LOAD_FAST                2 (field)
+            120 LOAD_METHOD              8 (get)
+            122 LOAD_CONST               0 (None)
+            124 CALL_METHOD              1
+            126 STORE_FAST               4 (value)
+
+ 96         128 LOAD_GLOBAL              9 (log)
+            130 LOAD_CONST               2 ("Successfully accessed static private field '")
+            132 LOAD_FAST                1 (field_name)
+            134 FORMAT_VALUE             0
+            136 LOAD_CONST               3 ("' from class ")
+            138 LOAD_FAST                0 (clazz)
+            140 LOAD_METHOD             10 (getName)
+            142 CALL_METHOD              0
+            144 FORMAT_VALUE             0
+            146 BUILD_STRING             4
+            148 CALL_FUNCTION            1
+            150 POP_TOP
+
+ 97         152 LOAD_FAST                4 (value)
+            154 POP_BLOCK
+            156 RETURN_VALUE
+
+ 98     >>  158 DUP_TOP
+            160 LOAD_GLOBAL              5 (Exception)
+            162 COMPARE_OP              10 (exception match)
+            164 POP_JUMP_IF_FALSE      226
+            166 POP_TOP
+            168 STORE_FAST               5 (e)
+            170 POP_TOP
+            172 SETUP_FINALLY           40 (to 214)
+
+ 99         174 LOAD_GLOBAL              9 (log)
+            176 LOAD_CONST               4 ("Error accessing static field '")
+            178 LOAD_FAST                1 (field_name)
+            180 FORMAT_VALUE             0
+            182 LOAD_CONST               5 ("' from ")
+            184 LOAD_FAST                0 (clazz)
+            186 LOAD_METHOD             10 (getName)
+            188 CALL_METHOD              0
+            190 FORMAT_VALUE             0
+            192 LOAD_CONST               6 (': ')
+            194 LOAD_FAST                5 (e)
+            196 FORMAT_VALUE             0
+            198 BUILD_STRING             6
+            200 CALL_FUNCTION            1
+            202 POP_TOP
+
+100         204 POP_BLOCK
+            206 POP_EXCEPT
+            208 CALL_FINALLY             4 (to 214)
+            210 LOAD_CONST               0 (None)
+            212 RETURN_VALUE
+        >>  214 LOAD_CONST               0 (None)
+            216 STORE_FAST               5 (e)
+            218 DELETE_FAST              5 (e)
+            220 END_FINALLY
+            222 POP_EXCEPT
+            224 JUMP_FORWARD             2 (to 228)
+        >>  226 END_FINALLY
+        >>  228 LOAD_CONST               0 (None)
+            230 RETURN_VALUE
+
+Disassembly of <code object set_static_private_field at 0x000001C810361870, file "hook_utils.py", line 103>:
+104           0 LOAD_GLOBAL              0 (type)
+              2 LOAD_FAST                0 (clazz)
+              4 CALL_FUNCTION            1
+              6 LOAD_GLOBAL              1 (JavaClass)
+              8 COMPARE_OP               9 (is not)
+             10 POP_JUMP_IF_TRUE        22
+             12 LOAD_GLOBAL              2 (isinstance)
+             14 LOAD_FAST                1 (field_name)
+             16 LOAD_GLOBAL              3 (str)
+             18 CALL_FUNCTION            2
+             20 POP_JUMP_IF_TRUE        26
+
+105     >>   22 LOAD_CONST               1 (False)
+             24 RETURN_VALUE
+
+107     >>   26 SETUP_FINALLY          156 (to 184)
+
+108          28 LOAD_CONST               0 (None)
+             30 STORE_FAST               3 (field)
+
+109          32 LOAD_FAST                0 (clazz)
+             34 STORE_FAST               4 (current_class)
+
+110     >>   36 LOAD_FAST                4 (current_class)
+             38 LOAD_CONST               0 (None)
+             40 COMPARE_OP               9 (is not)
+             42 POP_JUMP_IF_FALSE       94
+
+111          44 SETUP_FINALLY           18 (to 64)
+
+112          46 LOAD_FAST                4 (current_class)
+             48 LOAD_METHOD              4 (getDeclaredField)
+             50 LOAD_FAST                1 (field_name)
+             52 CALL_METHOD              1
+             54 STORE_FAST               3 (field)
+
+113          56 POP_BLOCK
+             58 JUMP_ABSOLUTE           94
+             60 POP_BLOCK
+             62 JUMP_ABSOLUTE           36
+
+114     >>   64 DUP_TOP
+             66 LOAD_GLOBAL              5 (Exception)
+             68 COMPARE_OP              10 (exception match)
+             70 POP_JUMP_IF_FALSE       90
+             72 POP_TOP
+             74 POP_TOP
+             76 POP_TOP
+
+115          78 LOAD_FAST                4 (current_class)
+             80 LOAD_METHOD              6 (getSuperclass)
+             82 CALL_METHOD              0
+             84 STORE_FAST               4 (current_class)
+             86 POP_EXCEPT
+             88 JUMP_ABSOLUTE           36
+        >>   90 END_FINALLY
+             92 JUMP_ABSOLUTE           36
+
+117     >>   94 LOAD_FAST                3 (field)
+             96 LOAD_CONST               0 (None)
+             98 COMPARE_OP               8 (is)
+            100 POP_JUMP_IF_FALSE      132
+
+118         102 LOAD_GLOBAL              7 (log)
+            104 LOAD_CONST               2 ("Field '")
+            106 LOAD_FAST                1 (field_name)
+            108 FORMAT_VALUE             0
+            110 LOAD_CONST               3 ("' not found in class hierarchy of ")
+            112 LOAD_FAST                0 (clazz)
+            114 LOAD_METHOD              8 (getName)
+            116 CALL_METHOD              0
+            118 FORMAT_VALUE             0
+            120 BUILD_STRING             4
+            122 CALL_FUNCTION            1
+            124 POP_TOP
+
+119         126 POP_BLOCK
+            128 LOAD_CONST               1 (False)
+            130 RETURN_VALUE
+
+121     >>  132 LOAD_FAST                3 (field)
+            134 LOAD_METHOD              9 (setAccessible)
+            136 LOAD_CONST               4 (True)
+            138 CALL_METHOD              1
+            140 POP_TOP
+
+122         142 LOAD_FAST                3 (field)
+            144 LOAD_METHOD             10 (set)
+            146 LOAD_CONST               0 (None)
+            148 LOAD_FAST                2 (new_value)
+            150 CALL_METHOD              2
+            152 POP_TOP
+
+123         154 LOAD_GLOBAL              7 (log)
+            156 LOAD_CONST               5 ("Successfully set static private field '")
+            158 LOAD_FAST                1 (field_name)
+            160 FORMAT_VALUE             0
+            162 LOAD_CONST               6 ("' on class ")
+            164 LOAD_FAST                0 (clazz)
+            166 LOAD_METHOD              8 (getName)
+            168 CALL_METHOD              0
+            170 FORMAT_VALUE             0
+            172 BUILD_STRING             4
+            174 CALL_FUNCTION            1
+            176 POP_TOP
+
+124         178 POP_BLOCK
+            180 LOAD_CONST               4 (True)
+            182 RETURN_VALUE
+
+125     >>  184 DUP_TOP
+            186 LOAD_GLOBAL              5 (Exception)
+            188 COMPARE_OP              10 (exception match)
+            190 EXTENDED_ARG             0
+            192 POP_JUMP_IF_FALSE      254
+            194 POP_TOP
+            196 STORE_FAST               5 (e)
+            198 POP_TOP
+            200 SETUP_FINALLY           40 (to 242)
+
+126         202 LOAD_GLOBAL              7 (log)
+            204 LOAD_CONST               7 ("Error setting static field '")
+            206 LOAD_FAST                1 (field_name)
+            208 FORMAT_VALUE             0
+            210 LOAD_CONST               8 ("' on ")
+            212 LOAD_FAST                0 (clazz)
+            214 LOAD_METHOD              8 (getName)
+            216 CALL_METHOD              0
+            218 FORMAT_VALUE             0
+            220 LOAD_CONST               9 (': ')
+            222 LOAD_FAST                5 (e)
+            224 FORMAT_VALUE             0
+            226 BUILD_STRING             6
+            228 CALL_FUNCTION            1
+            230 POP_TOP
+
+127         232 POP_BLOCK
+            234 POP_EXCEPT
+            236 CALL_FINALLY             4 (to 242)
+            238 LOAD_CONST               1 (False)
+            240 RETURN_VALUE
+        >>  242 LOAD_CONST               0 (None)
+            244 STORE_FAST               5 (e)
+            246 DELETE_FAST              5 (e)
+            248 END_FINALLY
+            250 POP_EXCEPT
+            252 JUMP_FORWARD             2 (to 256)
+        >>  254 END_FINALLY
+        >>  256 LOAD_CONST               0 (None)
+            258 RETURN_VALUE

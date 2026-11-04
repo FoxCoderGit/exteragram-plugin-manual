@@ -1,0 +1,54 @@
+args: ()
+consts: [None, 1]
+196           0 LOAD_DEREF               1 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               2 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (provider)
+
+198          14 LOAD_DEREF               3 (is_video)
+             16 POP_JUMP_IF_FALSE       44
+
+199          18 LOAD_DEREF               0 (amount)
+             20 LOAD_CONST               1 (1)
+             22 COMPARE_OP               4 (>)
+             24 POP_JUMP_IF_FALSE       34
+             26 LOAD_GLOBAL              1 (BulletinFactory)
+             28 LOAD_ATTR                2 (FileType)
+             30 LOAD_ATTR                3 (VIDEOS)
+             32 JUMP_FORWARD             6 (to 40)
+        >>   34 LOAD_GLOBAL              1 (BulletinFactory)
+             36 LOAD_ATTR                2 (FileType)
+             38 LOAD_ATTR                4 (VIDEO)
+        >>   40 STORE_FAST               2 (file_type_enum)
+             42 JUMP_FORWARD            24 (to 68)
+
+201     >>   44 LOAD_DEREF               0 (amount)
+             46 LOAD_CONST               1 (1)
+             48 COMPARE_OP               4 (>)
+             50 POP_JUMP_IF_FALSE       60
+             52 LOAD_GLOBAL              1 (BulletinFactory)
+             54 LOAD_ATTR                2 (FileType)
+             56 LOAD_ATTR                5 (PHOTOS)
+             58 JUMP_FORWARD             6 (to 66)
+        >>   60 LOAD_GLOBAL              1 (BulletinFactory)
+             62 LOAD_ATTR                2 (FileType)
+             64 LOAD_ATTR                6 (PHOTO)
+        >>   66 STORE_FAST               2 (file_type_enum)
+
+203     >>   68 LOAD_FAST                0 (factory)
+             70 LOAD_METHOD              7 (createDownloadBulletin)
+             72 LOAD_FAST                2 (file_type_enum)
+             74 LOAD_DEREF               0 (amount)
+             76 LOAD_FAST                1 (provider)
+             78 CALL_METHOD              3
+             80 STORE_FAST               3 (b)
+
+204          82 LOAD_FAST                3 (b)
+             84 LOAD_METHOD              8 (show)
+             86 CALL_METHOD              0
+             88 POP_TOP
+             90 LOAD_CONST               0 (None)
+             92 RETURN_VALUE

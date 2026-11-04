@@ -1,0 +1,44 @@
+args: ()
+consts: ['PluginMetadata', 'id', 'name', 'description', 'author', 'version', 'icon', 'min_version', None]
+ 15           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('PluginMetadata')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 17          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('id')
+             16 STORE_SUBSCR
+
+ 18          18 LOAD_NAME                3 (str)
+             20 LOAD_NAME                4 (__annotations__)
+             22 LOAD_CONST               2 ('name')
+             24 STORE_SUBSCR
+
+ 19          26 LOAD_NAME                3 (str)
+             28 LOAD_NAME                4 (__annotations__)
+             30 LOAD_CONST               3 ('description')
+             32 STORE_SUBSCR
+
+ 20          34 LOAD_NAME                3 (str)
+             36 LOAD_NAME                4 (__annotations__)
+             38 LOAD_CONST               4 ('author')
+             40 STORE_SUBSCR
+
+ 21          42 LOAD_NAME                3 (str)
+             44 LOAD_NAME                4 (__annotations__)
+             46 LOAD_CONST               5 ('version')
+             48 STORE_SUBSCR
+
+ 22          50 LOAD_NAME                3 (str)
+             52 LOAD_NAME                4 (__annotations__)
+             54 LOAD_CONST               6 ('icon')
+             56 STORE_SUBSCR
+
+ 23          58 LOAD_NAME                3 (str)
+             60 LOAD_NAME                4 (__annotations__)
+             62 LOAD_CONST               7 ('min_version')
+             64 STORE_SUBSCR
+             66 LOAD_CONST               8 (None)
+             68 RETURN_VALUE

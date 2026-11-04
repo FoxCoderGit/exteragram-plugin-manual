@@ -1,0 +1,9 @@
+args: ()
+consts: [None]
+368           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (setup_remote_debugging)
+              4 LOAD_DEREF               1 (host)
+              6 LOAD_DEREF               3 (port)
+              8 LOAD_DEREF               2 (platform)
+             10 CALL_METHOD              3
+             12 RETURN_VALUE

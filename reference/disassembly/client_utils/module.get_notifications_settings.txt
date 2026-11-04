@@ -1,0 +1,7 @@
+args: ()
+consts: [None]
+120           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getNotificationsSettings)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE

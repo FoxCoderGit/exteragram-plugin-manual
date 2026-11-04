@@ -1,0 +1,43 @@
+args: ('self',)
+consts: [None, '', False]
+ 98           0 LOAD_CONST               1 ('')
+              2 LOAD_FAST                0 (self)
+              4 STORE_ATTR               0 (id)
+
+ 99           6 LOAD_CONST               1 ('')
+              8 LOAD_FAST                0 (self)
+             10 STORE_ATTR               1 (name)
+
+100          12 LOAD_CONST               1 ('')
+             14 LOAD_FAST                0 (self)
+             16 STORE_ATTR               2 (description)
+
+101          18 LOAD_CONST               1 ('')
+             20 LOAD_FAST                0 (self)
+             22 STORE_ATTR               3 (author)
+
+102          24 LOAD_CONST               1 ('')
+             26 LOAD_FAST                0 (self)
+             28 STORE_ATTR               4 (min_version)
+
+103          30 LOAD_CONST               1 ('')
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               5 (version)
+
+104          36 LOAD_CONST               0 (None)
+             38 LOAD_FAST                0 (self)
+             40 STORE_ATTR               6 (icon)
+
+105          42 LOAD_CONST               0 (None)
+             44 LOAD_FAST                0 (self)
+             46 STORE_ATTR               7 (error_message)
+
+106          48 LOAD_CONST               2 (False)
+             50 LOAD_FAST                0 (self)
+             52 STORE_ATTR               8 (enabled)
+
+107          54 LOAD_CONST               2 (False)
+             56 LOAD_FAST                0 (self)
+             58 STORE_ATTR               9 (initialized)
+             60 LOAD_CONST               0 (None)
+             62 RETURN_VALUE

@@ -1,0 +1,1452 @@
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('dataclass',))
+              4 IMPORT_NAME              0 (dataclasses)
+              6 IMPORT_FROM              1 (dataclass)
+              8 STORE_NAME               1 (dataclass)
+             10 POP_TOP
+
+  2          12 LOAD_CONST               0 (0)
+             14 LOAD_CONST               2 (('Enum',))
+             16 IMPORT_NAME              2 (enum)
+             18 IMPORT_FROM              3 (Enum)
+             20 STORE_NAME               3 (Enum)
+             22 POP_TOP
+
+  3          24 LOAD_CONST               0 (0)
+             26 LOAD_CONST               3 (('Any', 'List', 'final', 'Optional', 'Callable', 'Dict'))
+             28 IMPORT_NAME              4 (typing)
+             30 IMPORT_FROM              5 (Any)
+             32 STORE_NAME               5 (Any)
+             34 IMPORT_FROM              6 (List)
+             36 STORE_NAME               6 (List)
+             38 IMPORT_FROM              7 (final)
+             40 STORE_NAME               7 (final)
+             42 IMPORT_FROM              8 (Optional)
+             44 STORE_NAME               8 (Optional)
+             46 IMPORT_FROM              9 (Callable)
+             48 STORE_NAME               9 (Callable)
+             50 IMPORT_FROM             10 (Dict)
+             52 STORE_NAME              10 (Dict)
+             54 POP_TOP
+
+  4          56 LOAD_CONST               0 (0)
+             58 LOAD_CONST               4 (('ABC', 'abstractmethod'))
+             60 IMPORT_NAME             11 (abc)
+             62 IMPORT_FROM             12 (ABC)
+             64 STORE_NAME              12 (ABC)
+             66 IMPORT_FROM             13 (abstractmethod)
+             68 STORE_NAME              13 (abstractmethod)
+             70 POP_TOP
+
+  6          72 LOAD_CONST               0 (0)
+             74 LOAD_CONST               5 (('ExteraConfig',))
+             76 IMPORT_NAME             14 (com.exteragram.messenger)
+             78 IMPORT_FROM             15 (ExteraConfig)
+             80 STORE_NAME              15 (ExteraConfig)
+             82 POP_TOP
+
+  7          84 LOAD_CONST               0 (0)
+             86 LOAD_CONST               6 (('PluginsController', 'PluginsConstants'))
+             88 IMPORT_NAME             16 (com.exteragram.messenger.plugins)
+             90 IMPORT_FROM             17 (PluginsController)
+             92 STORE_NAME              17 (PluginsController)
+             94 IMPORT_FROM             18 (PluginsConstants)
+             96 STORE_NAME              18 (PluginsConstants)
+             98 POP_TOP
+
+  8         100 LOAD_CONST               0 (0)
+            102 LOAD_CONST               7 (('PyMethodHook', 'PyMethodReplacement'))
+            104 IMPORT_NAME             19 (com.exteragram.messenger.plugins.xposed)
+            106 IMPORT_FROM             20 (PyMethodHook)
+            108 STORE_NAME              20 (PyMethodHook)
+            110 IMPORT_FROM             21 (PyMethodReplacement)
+            112 STORE_NAME              21 (PyMethodReplacement)
+            114 POP_TOP
+
+  9         116 LOAD_CONST               0 (0)
+            118 LOAD_CONST               8 (('XposedBridge', 'XC_MethodHook'))
+            120 IMPORT_NAME             22 (de.robv.android.xposed)
+            122 IMPORT_FROM             23 (XposedBridge)
+            124 STORE_NAME              23 (XposedBridge)
+            126 IMPORT_FROM             24 (XC_MethodHook)
+            128 STORE_NAME              24 (XC_MethodHook)
+            130 POP_TOP
+
+ 10         132 LOAD_CONST               0 (0)
+            134 LOAD_CONST               9 (('Member',))
+            136 IMPORT_NAME             25 (java.lang.reflect)
+            138 IMPORT_FROM             26 (Member)
+            140 STORE_NAME              26 (Member)
+            142 POP_TOP
+
+ 12         144 LOAD_CONST               0 (0)
+            146 LOAD_CONST              10 (('log',))
+            148 IMPORT_NAME             27 (android_utils)
+            150 IMPORT_FROM             28 (log)
+            152 STORE_NAME              28 (log)
+            154 POP_TOP
+
+ 15         156 LOAD_NAME                1 (dataclass)
+
+ 16         158 LOAD_BUILD_CLASS
+            160 LOAD_CONST              11 (<code object PluginMetadata at 0x000001C810361B30, file "base_plugin.py", line 15>)
+            162 LOAD_CONST              12 ('PluginMetadata')
+            164 MAKE_FUNCTION            0
+            166 LOAD_CONST              12 ('PluginMetadata')
+            168 CALL_FUNCTION            2
+            170 CALL_FUNCTION            1
+            172 STORE_NAME              29 (PluginMetadata)
+
+ 26         174 LOAD_BUILD_CLASS
+            176 LOAD_CONST              13 (<code object HookStrategy at 0x000001C8104C7660, file "base_plugin.py", line 26>)
+            178 LOAD_CONST              14 ('HookStrategy')
+            180 MAKE_FUNCTION            0
+            182 LOAD_CONST              14 ('HookStrategy')
+            184 LOAD_NAME                3 (Enum)
+            186 CALL_FUNCTION            3
+            188 STORE_NAME              30 (HookStrategy)
+
+ 33         190 LOAD_NAME                1 (dataclass)
+
+ 34         192 LOAD_BUILD_CLASS
+            194 LOAD_CONST              15 (<code object HookResult at 0x000001C8104C7870, file "base_plugin.py", line 33>)
+            196 LOAD_CONST              16 ('HookResult')
+            198 MAKE_FUNCTION            0
+            200 LOAD_CONST              16 ('HookResult')
+            202 CALL_FUNCTION            2
+            204 CALL_FUNCTION            1
+            206 STORE_NAME              31 (HookResult)
+
+ 44         208 LOAD_BUILD_CLASS
+            210 LOAD_CONST              17 (<code object PluginError at 0x000001C8104C7B30, file "base_plugin.py", line 44>)
+            212 LOAD_CONST              18 ('PluginError')
+            214 MAKE_FUNCTION            0
+            216 LOAD_CONST              18 ('PluginError')
+            218 LOAD_NAME               32 (Exception)
+            220 CALL_FUNCTION            3
+            222 STORE_NAME              33 (PluginError)
+
+ 52         224 LOAD_BUILD_CLASS
+            226 LOAD_CONST              19 (<code object XposedHook at 0x000001C8104C7BE0, file "base_plugin.py", line 52>)
+            228 LOAD_CONST              20 ('XposedHook')
+            230 MAKE_FUNCTION            0
+            232 LOAD_CONST              20 ('XposedHook')
+            234 LOAD_NAME               12 (ABC)
+            236 CALL_FUNCTION            3
+            238 STORE_NAME              34 (XposedHook)
+
+ 56         240 LOAD_BUILD_CLASS
+            242 LOAD_CONST              21 (<code object MethodReplacement at 0x000001C8104C7D40, file "base_plugin.py", line 56>)
+            244 LOAD_CONST              22 ('MethodReplacement')
+            246 MAKE_FUNCTION            0
+            248 LOAD_CONST              22 ('MethodReplacement')
+            250 LOAD_NAME               34 (XposedHook)
+            252 CALL_FUNCTION            3
+            254 STORE_NAME              35 (MethodReplacement)
+
+ 62         256 LOAD_BUILD_CLASS
+            258 LOAD_CONST              23 (<code object MethodHook at 0x000001C8104C7F50, file "base_plugin.py", line 62>)
+            260 LOAD_CONST              24 ('MethodHook')
+            262 MAKE_FUNCTION            0
+            264 LOAD_CONST              24 ('MethodHook')
+            266 LOAD_NAME               34 (XposedHook)
+            268 CALL_FUNCTION            3
+            270 STORE_NAME              36 (MethodHook)
+
+ 70         272 LOAD_BUILD_CLASS
+            274 LOAD_CONST              25 (<code object AppEvent at 0x000001C8104D5030, file "base_plugin.py", line 70>)
+            276 LOAD_CONST              26 ('AppEvent')
+            278 MAKE_FUNCTION            0
+            280 LOAD_CONST              26 ('AppEvent')
+            282 LOAD_NAME                3 (Enum)
+            284 CALL_FUNCTION            3
+            286 STORE_NAME              37 (AppEvent)
+
+ 77         288 LOAD_BUILD_CLASS
+            290 LOAD_CONST              27 (<code object MenuItemType at 0x000001C8104D50E0, file "base_plugin.py", line 77>)
+            292 LOAD_CONST              28 ('MenuItemType')
+            294 MAKE_FUNCTION            0
+            296 LOAD_CONST              28 ('MenuItemType')
+            298 LOAD_NAME                3 (Enum)
+            300 CALL_FUNCTION            3
+            302 STORE_NAME              38 (MenuItemType)
+
+ 84         304 LOAD_NAME                1 (dataclass)
+
+ 85         306 LOAD_BUILD_CLASS
+            308 LOAD_CONST              29 (<code object MenuItemData at 0x000001C8104D52F0, file "base_plugin.py", line 84>)
+            310 LOAD_CONST              30 ('MenuItemData')
+            312 MAKE_FUNCTION            0
+            314 LOAD_CONST              30 ('MenuItemData')
+            316 CALL_FUNCTION            2
+            318 CALL_FUNCTION            1
+            320 STORE_NAME              39 (MenuItemData)
+
+ 96         322 LOAD_BUILD_CLASS
+            324 LOAD_CONST              31 (<code object BasePlugin at 0x000001C8104DD190, file "base_plugin.py", line 96>)
+            326 LOAD_CONST              32 ('BasePlugin')
+            328 MAKE_FUNCTION            0
+            330 LOAD_CONST              32 ('BasePlugin')
+            332 CALL_FUNCTION            2
+            334 STORE_NAME              40 (BasePlugin)
+            336 LOAD_CONST              33 (None)
+            338 RETURN_VALUE
+
+Disassembly of <code object PluginMetadata at 0x000001C810361B30, file "base_plugin.py", line 15>:
+ 15           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('PluginMetadata')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 17          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('id')
+             16 STORE_SUBSCR
+
+ 18          18 LOAD_NAME                3 (str)
+             20 LOAD_NAME                4 (__annotations__)
+             22 LOAD_CONST               2 ('name')
+             24 STORE_SUBSCR
+
+ 19          26 LOAD_NAME                3 (str)
+             28 LOAD_NAME                4 (__annotations__)
+             30 LOAD_CONST               3 ('description')
+             32 STORE_SUBSCR
+
+ 20          34 LOAD_NAME                3 (str)
+             36 LOAD_NAME                4 (__annotations__)
+             38 LOAD_CONST               4 ('author')
+             40 STORE_SUBSCR
+
+ 21          42 LOAD_NAME                3 (str)
+             44 LOAD_NAME                4 (__annotations__)
+             46 LOAD_CONST               5 ('version')
+             48 STORE_SUBSCR
+
+ 22          50 LOAD_NAME                3 (str)
+             52 LOAD_NAME                4 (__annotations__)
+             54 LOAD_CONST               6 ('icon')
+             56 STORE_SUBSCR
+
+ 23          58 LOAD_NAME                3 (str)
+             60 LOAD_NAME                4 (__annotations__)
+             62 LOAD_CONST               7 ('min_version')
+             64 STORE_SUBSCR
+             66 LOAD_CONST               8 (None)
+             68 RETURN_VALUE
+
+Disassembly of <code object HookStrategy at 0x000001C8104C7660, file "base_plugin.py", line 26>:
+ 26           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('HookStrategy')
+              6 STORE_NAME               2 (__qualname__)
+
+ 27           8 LOAD_NAME                3 (PluginsConstants)
+             10 LOAD_ATTR                4 (Strategy)
+             12 LOAD_ATTR                5 (CANCEL)
+             14 STORE_NAME               5 (CANCEL)
+
+ 28          16 LOAD_NAME                3 (PluginsConstants)
+             18 LOAD_ATTR                4 (Strategy)
+             20 LOAD_ATTR                6 (MODIFY)
+             22 STORE_NAME               6 (MODIFY)
+
+ 29          24 LOAD_NAME                3 (PluginsConstants)
+             26 LOAD_ATTR                4 (Strategy)
+             28 LOAD_ATTR                7 (DEFAULT)
+             30 STORE_NAME               7 (DEFAULT)
+
+ 30          32 LOAD_NAME                3 (PluginsConstants)
+             34 LOAD_ATTR                4 (Strategy)
+             36 LOAD_ATTR                8 (MODIFY_FINAL)
+             38 STORE_NAME               8 (MODIFY_FINAL)
+             40 LOAD_CONST               1 (None)
+             42 RETURN_VALUE
+
+Disassembly of <code object HookResult at 0x000001C8104C7870, file "base_plugin.py", line 33>:
+ 33           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('HookResult')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 35          10 LOAD_NAME                3 (HookStrategy)
+             12 LOAD_ATTR                4 (DEFAULT)
+             14 STORE_NAME               5 (strategy)
+             16 LOAD_NAME                3 (HookStrategy)
+             18 LOAD_NAME                6 (__annotations__)
+             20 LOAD_CONST               1 ('strategy')
+             22 STORE_SUBSCR
+
+ 36          24 LOAD_CONST               2 (None)
+             26 STORE_NAME               7 (request)
+             28 LOAD_NAME                8 (Any)
+             30 LOAD_NAME                6 (__annotations__)
+             32 LOAD_CONST               3 ('request')
+             34 STORE_SUBSCR
+
+ 37          36 LOAD_CONST               2 (None)
+             38 STORE_NAME               9 (response)
+             40 LOAD_NAME                8 (Any)
+             42 LOAD_NAME                6 (__annotations__)
+             44 LOAD_CONST               4 ('response')
+             46 STORE_SUBSCR
+
+ 38          48 LOAD_CONST               2 (None)
+             50 STORE_NAME              10 (update)
+             52 LOAD_NAME                8 (Any)
+             54 LOAD_NAME                6 (__annotations__)
+             56 LOAD_CONST               5 ('update')
+             58 STORE_SUBSCR
+
+ 39          60 LOAD_CONST               2 (None)
+             62 STORE_NAME              11 (updates)
+             64 LOAD_NAME                8 (Any)
+             66 LOAD_NAME                6 (__annotations__)
+             68 LOAD_CONST               6 ('updates')
+             70 STORE_SUBSCR
+
+ 40          72 LOAD_CONST               2 (None)
+             74 STORE_NAME              12 (error)
+             76 LOAD_NAME                8 (Any)
+             78 LOAD_NAME                6 (__annotations__)
+             80 LOAD_CONST               7 ('error')
+             82 STORE_SUBSCR
+
+ 41          84 LOAD_CONST               2 (None)
+             86 STORE_NAME              13 (params)
+             88 LOAD_NAME                8 (Any)
+             90 LOAD_NAME                6 (__annotations__)
+             92 LOAD_CONST               8 ('params')
+             94 STORE_SUBSCR
+             96 LOAD_CONST               2 (None)
+             98 RETURN_VALUE
+
+Disassembly of <code object PluginError at 0x000001C8104C7B30, file "base_plugin.py", line 44>:
+ 44           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('PluginError')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 45          10 LOAD_NAME                3 (Optional)
+             12 LOAD_NAME                4 (str)
+             14 BINARY_SUBSCR
+             16 LOAD_NAME                5 (__annotations__)
+             18 LOAD_CONST               1 ('plugin_id')
+             20 STORE_SUBSCR
+
+ 47          22 LOAD_CONST               6 ((None,))
+             24 LOAD_NAME                4 (str)
+             26 LOAD_NAME                3 (Optional)
+             28 LOAD_NAME                4 (str)
+             30 BINARY_SUBSCR
+             32 LOAD_CONST               3 (('message', 'plugin_id'))
+             34 BUILD_CONST_KEY_MAP      2
+             36 LOAD_CLOSURE             0 (__class__)
+             38 BUILD_TUPLE              1
+             40 LOAD_CONST               4 (<code object __init__ at 0x000001C8104C7A80, file "base_plugin.py", line 47>)
+             42 LOAD_CONST               5 ('PluginError.__init__')
+             44 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             46 STORE_NAME               6 (__init__)
+             48 LOAD_CLOSURE             0 (__class__)
+             50 DUP_TOP
+             52 STORE_NAME               7 (__classcell__)
+             54 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C8104C7A80, file "base_plugin.py", line 47>:
+ 48           0 LOAD_GLOBAL              0 (super)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (__init__)
+              6 LOAD_FAST                1 (message)
+              8 CALL_METHOD              1
+             10 POP_TOP
+
+ 49          12 LOAD_FAST                2 (plugin_id)
+             14 LOAD_FAST                0 (self)
+             16 STORE_ATTR               2 (plugin_id)
+             18 LOAD_CONST               0 (None)
+             20 RETURN_VALUE
+
+Disassembly of <code object XposedHook at 0x000001C8104C7BE0, file "base_plugin.py", line 52>:
+ 52           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('XposedHook')
+              6 STORE_NAME               2 (__qualname__)
+
+ 53           8 LOAD_CONST               1 (None)
+             10 RETURN_VALUE
+
+Disassembly of <code object MethodReplacement at 0x000001C8104C7D40, file "base_plugin.py", line 56>:
+ 56           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('MethodReplacement')
+              6 STORE_NAME               2 (__qualname__)
+
+ 57           8 LOAD_NAME                3 (abstractmethod)
+
+ 58          10 LOAD_NAME                4 (XC_MethodHook)
+             12 LOAD_ATTR                5 (MethodHookParam)
+             14 LOAD_NAME                6 (Any)
+             16 LOAD_CONST               1 (('param', 'return'))
+             18 BUILD_CONST_KEY_MAP      2
+             20 LOAD_CONST               2 (<code object replace_hooked_method at 0x000001C8104C7C90, file "base_plugin.py", line 57>)
+             22 LOAD_CONST               3 ('MethodReplacement.replace_hooked_method')
+             24 MAKE_FUNCTION            4 (annotations)
+             26 CALL_FUNCTION            1
+             28 STORE_NAME               7 (replace_hooked_method)
+             30 LOAD_CONST               4 (None)
+             32 RETURN_VALUE
+
+Disassembly of <code object replace_hooked_method at 0x000001C8104C7C90, file "base_plugin.py", line 57>:
+ 59           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE
+
+Disassembly of <code object MethodHook at 0x000001C8104C7F50, file "base_plugin.py", line 62>:
+ 62           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('MethodHook')
+              6 STORE_NAME               2 (__qualname__)
+
+ 63           8 LOAD_NAME                3 (XC_MethodHook)
+             10 LOAD_ATTR                4 (MethodHookParam)
+             12 LOAD_CONST               1 (('param',))
+             14 BUILD_CONST_KEY_MAP      1
+             16 LOAD_CONST               2 (<code object before_hooked_method at 0x000001C8104C7DF0, file "base_plugin.py", line 63>)
+             18 LOAD_CONST               3 ('MethodHook.before_hooked_method')
+             20 MAKE_FUNCTION            4 (annotations)
+             22 STORE_NAME               5 (before_hooked_method)
+
+ 66          24 LOAD_NAME                3 (XC_MethodHook)
+             26 LOAD_ATTR                4 (MethodHookParam)
+             28 LOAD_CONST               1 (('param',))
+             30 BUILD_CONST_KEY_MAP      1
+             32 LOAD_CONST               4 (<code object after_hooked_method at 0x000001C8104C7EA0, file "base_plugin.py", line 66>)
+             34 LOAD_CONST               5 ('MethodHook.after_hooked_method')
+             36 MAKE_FUNCTION            4 (annotations)
+             38 STORE_NAME               6 (after_hooked_method)
+             40 LOAD_CONST               6 (None)
+             42 RETURN_VALUE
+
+Disassembly of <code object before_hooked_method at 0x000001C8104C7DF0, file "base_plugin.py", line 63>:
+ 64           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE
+
+Disassembly of <code object after_hooked_method at 0x000001C8104C7EA0, file "base_plugin.py", line 66>:
+ 67           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE
+
+Disassembly of <code object AppEvent at 0x000001C8104D5030, file "base_plugin.py", line 70>:
+ 70           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('AppEvent')
+              6 STORE_NAME               2 (__qualname__)
+
+ 71           8 LOAD_NAME                3 (PluginsConstants)
+             10 LOAD_ATTR                4 (APP_START)
+             12 STORE_NAME               5 (START)
+
+ 72          14 LOAD_NAME                3 (PluginsConstants)
+             16 LOAD_ATTR                6 (APP_STOP)
+             18 STORE_NAME               7 (STOP)
+
+ 73          20 LOAD_NAME                3 (PluginsConstants)
+             22 LOAD_ATTR                8 (APP_PAUSE)
+             24 STORE_NAME               9 (PAUSE)
+
+ 74          26 LOAD_NAME                3 (PluginsConstants)
+             28 LOAD_ATTR               10 (APP_RESUME)
+             30 STORE_NAME              11 (RESUME)
+             32 LOAD_CONST               1 (None)
+             34 RETURN_VALUE
+
+Disassembly of <code object MenuItemType at 0x000001C8104D50E0, file "base_plugin.py", line 77>:
+ 77           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('MenuItemType')
+              6 STORE_NAME               2 (__qualname__)
+
+ 78           8 LOAD_NAME                3 (PluginsConstants)
+             10 LOAD_ATTR                4 (MenuItemTypes)
+             12 LOAD_ATTR                5 (MESSAGE_CONTEXT_MENU)
+             14 STORE_NAME               5 (MESSAGE_CONTEXT_MENU)
+
+ 79          16 LOAD_NAME                3 (PluginsConstants)
+             18 LOAD_ATTR                4 (MenuItemTypes)
+             20 LOAD_ATTR                6 (DRAWER_MENU)
+             22 STORE_NAME               6 (DRAWER_MENU)
+
+ 80          24 LOAD_NAME                3 (PluginsConstants)
+             26 LOAD_ATTR                4 (MenuItemTypes)
+             28 LOAD_ATTR                7 (CHAT_ACTION_MENU)
+             30 STORE_NAME               7 (CHAT_ACTION_MENU)
+
+ 81          32 LOAD_NAME                3 (PluginsConstants)
+             34 LOAD_ATTR                4 (MenuItemTypes)
+             36 LOAD_ATTR                8 (PROFILE_ACTION_MENU)
+             38 STORE_NAME               8 (PROFILE_ACTION_MENU)
+             40 LOAD_CONST               1 (None)
+             42 RETURN_VALUE
+
+Disassembly of <code object MenuItemData at 0x000001C8104D52F0, file "base_plugin.py", line 84>:
+ 84           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('MenuItemData')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 86          10 LOAD_NAME                3 (MenuItemType)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('menu_type')
+             16 STORE_SUBSCR
+
+ 87          18 LOAD_NAME                5 (str)
+             20 LOAD_NAME                4 (__annotations__)
+             22 LOAD_CONST               2 ('text')
+             24 STORE_SUBSCR
+
+ 88          26 LOAD_NAME                6 (Callable)
+             28 LOAD_NAME                7 (Dict)
+             30 LOAD_NAME                5 (str)
+             32 LOAD_NAME                8 (Any)
+             34 BUILD_TUPLE              2
+             36 BINARY_SUBSCR
+             38 BUILD_LIST               1
+             40 LOAD_CONST               3 (None)
+             42 BUILD_TUPLE              2
+             44 BINARY_SUBSCR
+             46 LOAD_NAME                4 (__annotations__)
+             48 LOAD_CONST               4 ('on_click')
+             50 STORE_SUBSCR
+
+ 89          52 LOAD_CONST               3 (None)
+             54 STORE_NAME               9 (item_id)
+             56 LOAD_NAME               10 (Optional)
+             58 LOAD_NAME                5 (str)
+             60 BINARY_SUBSCR
+             62 LOAD_NAME                4 (__annotations__)
+             64 LOAD_CONST               5 ('item_id')
+             66 STORE_SUBSCR
+
+ 90          68 LOAD_CONST               3 (None)
+             70 STORE_NAME              11 (icon)
+             72 LOAD_NAME               10 (Optional)
+             74 LOAD_NAME                5 (str)
+             76 BINARY_SUBSCR
+             78 LOAD_NAME                4 (__annotations__)
+             80 LOAD_CONST               6 ('icon')
+             82 STORE_SUBSCR
+
+ 91          84 LOAD_CONST               3 (None)
+             86 STORE_NAME              12 (subtext)
+             88 LOAD_NAME               10 (Optional)
+             90 LOAD_NAME                5 (str)
+             92 BINARY_SUBSCR
+             94 LOAD_NAME                4 (__annotations__)
+             96 LOAD_CONST               7 ('subtext')
+             98 STORE_SUBSCR
+
+ 92         100 LOAD_CONST               3 (None)
+            102 STORE_NAME              13 (condition)
+            104 LOAD_NAME               10 (Optional)
+            106 LOAD_NAME                5 (str)
+            108 BINARY_SUBSCR
+            110 LOAD_NAME                4 (__annotations__)
+            112 LOAD_CONST               8 ('condition')
+            114 STORE_SUBSCR
+
+ 93         116 LOAD_CONST               9 (0)
+            118 STORE_NAME              14 (priority)
+            120 LOAD_NAME               15 (int)
+            122 LOAD_NAME                4 (__annotations__)
+            124 LOAD_CONST              10 ('priority')
+            126 STORE_SUBSCR
+            128 LOAD_CONST               3 (None)
+            130 RETURN_VALUE
+
+Disassembly of <code object BasePlugin at 0x000001C8104DD190, file "base_plugin.py", line 96>:
+ 96           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('BasePlugin')
+              6 STORE_NAME               2 (__qualname__)
+
+ 97           8 LOAD_CONST               1 (<code object __init__ at 0x000001C8104D53A0, file "base_plugin.py", line 97>)
+             10 LOAD_CONST               2 ('BasePlugin.__init__')
+             12 MAKE_FUNCTION            0
+             14 STORE_NAME               3 (__init__)
+
+109          16 LOAD_CONST               3 (<code object on_plugin_load at 0x000001C8104D5450, file "base_plugin.py", line 109>)
+             18 LOAD_CONST               4 ('BasePlugin.on_plugin_load')
+             20 MAKE_FUNCTION            0
+             22 STORE_NAME               4 (on_plugin_load)
+
+112          24 LOAD_CONST               5 (<code object on_plugin_unload at 0x000001C8104D5500, file "base_plugin.py", line 112>)
+             26 LOAD_CONST               6 ('BasePlugin.on_plugin_unload')
+             28 MAKE_FUNCTION            0
+             30 STORE_NAME               5 (on_plugin_unload)
+
+115          32 LOAD_NAME                6 (List)
+             34 LOAD_NAME                7 (Any)
+             36 BINARY_SUBSCR
+             38 LOAD_CONST               7 (('return',))
+             40 BUILD_CONST_KEY_MAP      1
+             42 LOAD_CONST               8 (<code object create_settings at 0x000001C8104D55B0, file "base_plugin.py", line 115>)
+             44 LOAD_CONST               9 ('BasePlugin.create_settings')
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               8 (create_settings)
+
+118          50 LOAD_NAME                9 (AppEvent)
+             52 LOAD_CONST              10 (('event_type',))
+             54 BUILD_CONST_KEY_MAP      1
+             56 LOAD_CONST              11 (<code object on_app_event at 0x000001C8104D5660, file "base_plugin.py", line 118>)
+             58 LOAD_CONST              12 ('BasePlugin.on_app_event')
+             60 MAKE_FUNCTION            4 (annotations)
+             62 STORE_NAME              10 (on_app_event)
+
+121          64 LOAD_NAME               11 (str)
+             66 LOAD_NAME               12 (int)
+             68 LOAD_NAME                7 (Any)
+             70 LOAD_NAME               13 (HookResult)
+             72 LOAD_CONST              13 (('request_name', 'account', 'request', 'return'))
+             74 BUILD_CONST_KEY_MAP      4
+             76 LOAD_CONST              14 (<code object pre_request_hook at 0x000001C8104D5710, file "base_plugin.py", line 121>)
+             78 LOAD_CONST              15 ('BasePlugin.pre_request_hook')
+             80 MAKE_FUNCTION            4 (annotations)
+             82 STORE_NAME              14 (pre_request_hook)
+
+124          84 LOAD_NAME               11 (str)
+             86 LOAD_NAME               12 (int)
+             88 LOAD_NAME                7 (Any)
+             90 LOAD_NAME                7 (Any)
+             92 LOAD_NAME               13 (HookResult)
+             94 LOAD_CONST              16 (('request_name', 'account', 'response', 'error', 'return'))
+             96 BUILD_CONST_KEY_MAP      5
+             98 LOAD_CONST              17 (<code object post_request_hook at 0x000001C8104D57C0, file "base_plugin.py", line 124>)
+            100 LOAD_CONST              18 ('BasePlugin.post_request_hook')
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              15 (post_request_hook)
+
+127         106 LOAD_NAME               11 (str)
+            108 LOAD_NAME               12 (int)
+            110 LOAD_NAME                7 (Any)
+            112 LOAD_NAME               13 (HookResult)
+            114 LOAD_CONST              19 (('update_name', 'account', 'update', 'return'))
+            116 BUILD_CONST_KEY_MAP      4
+            118 LOAD_CONST              20 (<code object on_update_hook at 0x000001C8104D5870, file "base_plugin.py", line 127>)
+            120 LOAD_CONST              21 ('BasePlugin.on_update_hook')
+            122 MAKE_FUNCTION            4 (annotations)
+            124 STORE_NAME              16 (on_update_hook)
+
+130         126 LOAD_NAME               11 (str)
+            128 LOAD_NAME               12 (int)
+            130 LOAD_NAME                7 (Any)
+            132 LOAD_NAME               13 (HookResult)
+            134 LOAD_CONST              22 (('container_name', 'account', 'updates', 'return'))
+            136 BUILD_CONST_KEY_MAP      4
+            138 LOAD_CONST              23 (<code object on_updates_hook at 0x000001C8104D5920, file "base_plugin.py", line 130>)
+            140 LOAD_CONST              24 ('BasePlugin.on_updates_hook')
+            142 MAKE_FUNCTION            4 (annotations)
+            144 STORE_NAME              17 (on_updates_hook)
+
+133         146 LOAD_NAME               12 (int)
+            148 LOAD_NAME                7 (Any)
+            150 LOAD_NAME               13 (HookResult)
+            152 LOAD_CONST              25 (('account', 'params', 'return'))
+            154 BUILD_CONST_KEY_MAP      3
+            156 LOAD_CONST              26 (<code object on_send_message_hook at 0x000001C8104D59D0, file "base_plugin.py", line 133>)
+            158 LOAD_CONST              27 ('BasePlugin.on_send_message_hook')
+            160 MAKE_FUNCTION            4 (annotations)
+            162 STORE_NAME              18 (on_send_message_hook)
+
+136         164 LOAD_NAME               19 (final)
+
+137         166 LOAD_CONST              61 ((False, 0))
+            168 LOAD_NAME               11 (str)
+            170 LOAD_NAME               20 (bool)
+            172 LOAD_NAME               12 (int)
+            174 LOAD_CONST              30 (('name', 'match_substring', 'priority'))
+            176 BUILD_CONST_KEY_MAP      3
+            178 LOAD_CONST              31 (<code object add_hook at 0x000001C8104D5A80, file "base_plugin.py", line 136>)
+            180 LOAD_CONST              32 ('BasePlugin.add_hook')
+            182 MAKE_FUNCTION            5 (defaults, annotations)
+            184 CALL_FUNCTION            1
+            186 STORE_NAME              21 (add_hook)
+
+142         188 LOAD_NAME               19 (final)
+
+143         190 LOAD_CONST              62 ((0,))
+            192 LOAD_NAME               12 (int)
+            194 LOAD_CONST              33 (('priority',))
+            196 BUILD_CONST_KEY_MAP      1
+            198 LOAD_CONST              34 (<code object add_on_send_message_hook at 0x000001C8104D5B30, file "base_plugin.py", line 142>)
+            200 LOAD_CONST              35 ('BasePlugin.add_on_send_message_hook')
+            202 MAKE_FUNCTION            5 (defaults, annotations)
+            204 CALL_FUNCTION            1
+            206 STORE_NAME              22 (add_on_send_message_hook)
+
+146         208 LOAD_NAME               19 (final)
+
+147         210 LOAD_NAME               11 (str)
+            212 LOAD_CONST              36 (('name',))
+            214 BUILD_CONST_KEY_MAP      1
+            216 LOAD_CONST              37 (<code object remove_hook at 0x000001C8104D5BE0, file "base_plugin.py", line 146>)
+            218 LOAD_CONST              38 ('BasePlugin.remove_hook')
+            220 MAKE_FUNCTION            4 (annotations)
+            222 CALL_FUNCTION            1
+            224 STORE_NAME              23 (remove_hook)
+
+152         226 LOAD_NAME               19 (final)
+
+153         228 LOAD_CONST              63 ((None,))
+            230 LOAD_NAME               11 (str)
+            232 LOAD_NAME                7 (Any)
+            234 LOAD_NAME                7 (Any)
+            236 LOAD_CONST              40 (('key', 'default', 'return'))
+            238 BUILD_CONST_KEY_MAP      3
+            240 LOAD_CONST              41 (<code object get_setting at 0x000001C8104D5C90, file "base_plugin.py", line 152>)
+            242 LOAD_CONST              42 ('BasePlugin.get_setting')
+            244 MAKE_FUNCTION            5 (defaults, annotations)
+            246 CALL_FUNCTION            1
+            248 STORE_NAME              24 (get_setting)
+
+162         250 LOAD_NAME               19 (final)
+
+163         252 LOAD_NAME               11 (str)
+            254 LOAD_NAME                7 (Any)
+            256 LOAD_CONST              43 (('key', 'value'))
+            258 BUILD_CONST_KEY_MAP      2
+            260 LOAD_CONST              44 (<code object set_setting at 0x000001C8104D5D40, file "base_plugin.py", line 162>)
+            262 LOAD_CONST              45 ('BasePlugin.set_setting')
+            264 MAKE_FUNCTION            4 (annotations)
+            266 CALL_FUNCTION            1
+            268 STORE_NAME              25 (set_setting)
+
+172         270 LOAD_NAME               19 (final)
+
+173         272 LOAD_CONST              64 ((None,))
+            274 LOAD_NAME               26 (Member)
+            276 LOAD_NAME               27 (Optional)
+            278 LOAD_NAME                7 (Any)
+            280 BINARY_SUBSCR
+            282 LOAD_NAME               27 (Optional)
+            284 LOAD_NAME               12 (int)
+            286 BINARY_SUBSCR
+            288 LOAD_NAME               27 (Optional)
+            290 LOAD_NAME               28 (XC_MethodHook)
+            292 LOAD_ATTR               29 (Unhook)
+            294 BINARY_SUBSCR
+            296 LOAD_CONST              46 (('method_or_constructor', 'xposed_hook', 'priority', 'return'))
+            298 BUILD_CONST_KEY_MAP      4
+            300 LOAD_CONST              47 (<code object hook_method at 0x000001C8104D5DF0, file "base_plugin.py", line 172>)
+            302 LOAD_CONST              48 ('BasePlugin.hook_method')
+            304 MAKE_FUNCTION            5 (defaults, annotations)
+            306 CALL_FUNCTION            1
+            308 STORE_NAME              30 (hook_method)
+
+216         310 LOAD_NAME               19 (final)
+
+217         312 LOAD_NAME               28 (XC_MethodHook)
+            314 LOAD_ATTR               29 (Unhook)
+            316 LOAD_CONST              49 (('unhook',))
+            318 BUILD_CONST_KEY_MAP      1
+            320 LOAD_CONST              50 (<code object unhook_method at 0x000001C8104D5EA0, file "base_plugin.py", line 216>)
+            322 LOAD_CONST              51 ('BasePlugin.unhook_method')
+            324 MAKE_FUNCTION            4 (annotations)
+            326 CALL_FUNCTION            1
+            328 STORE_NAME              31 (unhook_method)
+
+220         330 LOAD_NAME               19 (final)
+
+221         332 LOAD_NAME               11 (str)
+            334 LOAD_CONST              52 (('message',))
+            336 BUILD_CONST_KEY_MAP      1
+            338 LOAD_CONST              53 (<code object log at 0x000001C8104D5F50, file "base_plugin.py", line 220>)
+            340 LOAD_CONST              54 ('BasePlugin.log')
+            342 MAKE_FUNCTION            4 (annotations)
+            344 CALL_FUNCTION            1
+            346 STORE_NAME              32 (log)
+
+224         348 LOAD_NAME               19 (final)
+
+225         350 LOAD_NAME               33 (MenuItemData)
+            352 LOAD_NAME               27 (Optional)
+            354 LOAD_NAME               11 (str)
+            356 BINARY_SUBSCR
+            358 LOAD_CONST              55 (('menu_item_data', 'return'))
+            360 BUILD_CONST_KEY_MAP      2
+            362 LOAD_CONST              56 (<code object add_menu_item at 0x000001C8104DD030, file "base_plugin.py", line 224>)
+            364 LOAD_CONST              57 ('BasePlugin.add_menu_item')
+            366 MAKE_FUNCTION            4 (annotations)
+            368 CALL_FUNCTION            1
+            370 STORE_NAME              34 (add_menu_item)
+
+245         372 LOAD_NAME               19 (final)
+
+246         374 LOAD_NAME               11 (str)
+            376 LOAD_NAME               20 (bool)
+            378 LOAD_CONST              58 (('item_id', 'return'))
+            380 BUILD_CONST_KEY_MAP      2
+            382 LOAD_CONST              59 (<code object remove_menu_item at 0x000001C8104DD0E0, file "base_plugin.py", line 245>)
+            384 LOAD_CONST              60 ('BasePlugin.remove_menu_item')
+            386 MAKE_FUNCTION            4 (annotations)
+            388 CALL_FUNCTION            1
+            390 STORE_NAME              35 (remove_menu_item)
+            392 LOAD_CONST              39 (None)
+            394 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C8104D53A0, file "base_plugin.py", line 97>:
+ 98           0 LOAD_CONST               1 ('')
+              2 LOAD_FAST                0 (self)
+              4 STORE_ATTR               0 (id)
+
+ 99           6 LOAD_CONST               1 ('')
+              8 LOAD_FAST                0 (self)
+             10 STORE_ATTR               1 (name)
+
+100          12 LOAD_CONST               1 ('')
+             14 LOAD_FAST                0 (self)
+             16 STORE_ATTR               2 (description)
+
+101          18 LOAD_CONST               1 ('')
+             20 LOAD_FAST                0 (self)
+             22 STORE_ATTR               3 (author)
+
+102          24 LOAD_CONST               1 ('')
+             26 LOAD_FAST                0 (self)
+             28 STORE_ATTR               4 (min_version)
+
+103          30 LOAD_CONST               1 ('')
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               5 (version)
+
+104          36 LOAD_CONST               0 (None)
+             38 LOAD_FAST                0 (self)
+             40 STORE_ATTR               6 (icon)
+
+105          42 LOAD_CONST               0 (None)
+             44 LOAD_FAST                0 (self)
+             46 STORE_ATTR               7 (error_message)
+
+106          48 LOAD_CONST               2 (False)
+             50 LOAD_FAST                0 (self)
+             52 STORE_ATTR               8 (enabled)
+
+107          54 LOAD_CONST               2 (False)
+             56 LOAD_FAST                0 (self)
+             58 STORE_ATTR               9 (initialized)
+             60 LOAD_CONST               0 (None)
+             62 RETURN_VALUE
+
+Disassembly of <code object on_plugin_load at 0x000001C8104D5450, file "base_plugin.py", line 109>:
+110           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE
+
+Disassembly of <code object on_plugin_unload at 0x000001C8104D5500, file "base_plugin.py", line 112>:
+113           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE
+
+Disassembly of <code object create_settings at 0x000001C8104D55B0, file "base_plugin.py", line 115>:
+116           0 BUILD_LIST               0
+              2 RETURN_VALUE
+
+Disassembly of <code object on_app_event at 0x000001C8104D5660, file "base_plugin.py", line 118>:
+119           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE
+
+Disassembly of <code object pre_request_hook at 0x000001C8104D5710, file "base_plugin.py", line 121>:
+122           0 LOAD_GLOBAL              0 (HookResult)
+              2 CALL_FUNCTION            0
+              4 RETURN_VALUE
+
+Disassembly of <code object post_request_hook at 0x000001C8104D57C0, file "base_plugin.py", line 124>:
+125           0 LOAD_GLOBAL              0 (HookResult)
+              2 CALL_FUNCTION            0
+              4 RETURN_VALUE
+
+Disassembly of <code object on_update_hook at 0x000001C8104D5870, file "base_plugin.py", line 127>:
+128           0 LOAD_GLOBAL              0 (HookResult)
+              2 CALL_FUNCTION            0
+              4 RETURN_VALUE
+
+Disassembly of <code object on_updates_hook at 0x000001C8104D5920, file "base_plugin.py", line 130>:
+131           0 LOAD_GLOBAL              0 (HookResult)
+              2 CALL_FUNCTION            0
+              4 RETURN_VALUE
+
+Disassembly of <code object on_send_message_hook at 0x000001C8104D59D0, file "base_plugin.py", line 133>:
+134           0 LOAD_GLOBAL              0 (HookResult)
+              2 CALL_FUNCTION            0
+              4 RETURN_VALUE
+
+Disassembly of <code object add_hook at 0x000001C8104D5A80, file "base_plugin.py", line 136>:
+138           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                1 (name)
+              8 POP_JUMP_IF_FALSE       16
+             10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                1 (error_message)
+             14 POP_JUMP_IF_FALSE       20
+
+139     >>   16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+140     >>   20 LOAD_GLOBAL              2 (PluginsController)
+             22 LOAD_METHOD              3 (getInstance)
+             24 CALL_METHOD              0
+             26 LOAD_METHOD              4 (addEventHook)
+             28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                0 (id)
+             32 LOAD_FAST                1 (name)
+             34 LOAD_FAST                2 (match_substring)
+             36 LOAD_FAST                3 (priority)
+             38 CALL_METHOD              4
+             40 POP_TOP
+             42 LOAD_CONST               0 (None)
+             44 RETURN_VALUE
+
+Disassembly of <code object add_on_send_message_hook at 0x000001C8104D5B30, file "base_plugin.py", line 142>:
+144           0 LOAD_FAST                0 (self)
+              2 LOAD_METHOD              0 (add_hook)
+              4 LOAD_GLOBAL              1 (PluginsConstants)
+              6 LOAD_ATTR                2 (SEND_MESSAGE_HOOK)
+              8 LOAD_CONST               1 (False)
+             10 LOAD_FAST                1 (priority)
+             12 CALL_METHOD              3
+             14 POP_TOP
+             16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+Disassembly of <code object remove_hook at 0x000001C8104D5BE0, file "base_plugin.py", line 146>:
+148           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       10
+              6 LOAD_FAST                1 (name)
+              8 POP_JUMP_IF_TRUE        14
+
+149     >>   10 LOAD_CONST               0 (None)
+             12 RETURN_VALUE
+
+150     >>   14 LOAD_GLOBAL              1 (PluginsController)
+             16 LOAD_METHOD              2 (getInstance)
+             18 CALL_METHOD              0
+             20 LOAD_METHOD              3 (removeEventHook)
+             22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                0 (id)
+             26 LOAD_FAST                1 (name)
+             28 CALL_METHOD              2
+             30 POP_TOP
+             32 LOAD_CONST               0 (None)
+             34 RETURN_VALUE
+
+Disassembly of <code object get_setting at 0x000001C8104D5C90, file "base_plugin.py", line 152>:
+154           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                1 (key)
+              8 POP_JUMP_IF_FALSE       16
+             10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                1 (error_message)
+             14 POP_JUMP_IF_FALSE       20
+
+155     >>   16 LOAD_FAST                2 (default)
+             18 RETURN_VALUE
+
+156     >>   20 SETUP_FINALLY           30 (to 52)
+
+157          22 LOAD_CONST               1 (0)
+             24 LOAD_CONST               2 (('PluginsManager',))
+             26 IMPORT_NAME              2 (plugins_manager)
+             28 IMPORT_FROM              3 (PluginsManager)
+             30 STORE_FAST               3 (PluginsManager)
+             32 POP_TOP
+
+158          34 LOAD_FAST                3 (PluginsManager)
+             36 LOAD_METHOD              4 (get_plugin_setting)
+             38 LOAD_FAST                0 (self)
+             40 LOAD_ATTR                0 (id)
+             42 LOAD_FAST                1 (key)
+             44 LOAD_FAST                2 (default)
+             46 CALL_METHOD              3
+             48 POP_BLOCK
+             50 RETURN_VALUE
+
+159     >>   52 DUP_TOP
+             54 LOAD_GLOBAL              5 (Exception)
+             56 COMPARE_OP              10 (exception match)
+             58 POP_JUMP_IF_FALSE       74
+             60 POP_TOP
+             62 POP_TOP
+             64 POP_TOP
+
+160          66 LOAD_FAST                2 (default)
+             68 ROT_FOUR
+             70 POP_EXCEPT
+             72 RETURN_VALUE
+        >>   74 END_FINALLY
+             76 LOAD_CONST               0 (None)
+             78 RETURN_VALUE
+
+Disassembly of <code object set_setting at 0x000001C8104D5D40, file "base_plugin.py", line 162>:
+164           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                1 (key)
+              8 POP_JUMP_IF_FALSE       16
+             10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                1 (error_message)
+             14 POP_JUMP_IF_FALSE       20
+
+165     >>   16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+166     >>   20 SETUP_FINALLY           32 (to 54)
+
+167          22 LOAD_CONST               1 (0)
+             24 LOAD_CONST               2 (('PluginsManager',))
+             26 IMPORT_NAME              2 (plugins_manager)
+             28 IMPORT_FROM              3 (PluginsManager)
+             30 STORE_FAST               3 (PluginsManager)
+             32 POP_TOP
+
+168          34 LOAD_FAST                3 (PluginsManager)
+             36 LOAD_METHOD              4 (set_plugin_setting)
+             38 LOAD_FAST                0 (self)
+             40 LOAD_ATTR                0 (id)
+             42 LOAD_FAST                1 (key)
+             44 LOAD_FAST                2 (value)
+             46 CALL_METHOD              3
+             48 POP_TOP
+             50 POP_BLOCK
+             52 JUMP_FORWARD            20 (to 74)
+
+169     >>   54 DUP_TOP
+             56 LOAD_GLOBAL              5 (Exception)
+             58 COMPARE_OP              10 (exception match)
+             60 POP_JUMP_IF_FALSE       72
+             62 POP_TOP
+             64 POP_TOP
+             66 POP_TOP
+
+170          68 POP_EXCEPT
+             70 JUMP_FORWARD             2 (to 74)
+        >>   72 END_FINALLY
+        >>   74 LOAD_CONST               0 (None)
+             76 RETURN_VALUE
+
+Disassembly of <code object hook_method at 0x000001C8104D5DF0, file "base_plugin.py", line 172>:
+174           0 LOAD_FAST                2 (xposed_hook)
+              2 LOAD_CONST               0 (None)
+              4 COMPARE_OP               8 (is)
+              6 POP_JUMP_IF_FALSE       16
+
+175           8 LOAD_GLOBAL              0 (TypeError)
+             10 LOAD_CONST               1 ('xposed_hook cannot be None')
+             12 CALL_FUNCTION            1
+             14 RAISE_VARARGS            1
+
+177     >>   16 LOAD_GLOBAL              1 (ExteraConfig)
+             18 LOAD_ATTR                2 (pluginsSafeMode)
+             20 POP_JUMP_IF_FALSE       26
+
+178          22 LOAD_CONST               0 (None)
+             24 RETURN_VALUE
+
+180     >>   26 EXTENDED_ARG             1
+             28 SETUP_FINALLY          264 (to 294)
+
+181          30 LOAD_CONST               0 (None)
+             32 STORE_FAST               4 (java_callback_instance)
+
+183          34 LOAD_GLOBAL              3 (isinstance)
+             36 LOAD_FAST                2 (xposed_hook)
+             38 LOAD_GLOBAL              4 (MethodReplacement)
+             40 CALL_FUNCTION            2
+             42 POP_JUMP_IF_FALSE       74
+
+184          44 LOAD_FAST                3 (priority)
+             46 LOAD_CONST               0 (None)
+             48 COMPARE_OP               9 (is not)
+             50 POP_JUMP_IF_FALSE       64
+
+185          52 LOAD_GLOBAL              5 (PyMethodReplacement)
+             54 LOAD_FAST                2 (xposed_hook)
+             56 LOAD_FAST                3 (priority)
+             58 CALL_FUNCTION            2
+             60 STORE_FAST               4 (java_callback_instance)
+             62 JUMP_ABSOLUTE          214
+
+187     >>   64 LOAD_GLOBAL              5 (PyMethodReplacement)
+             66 LOAD_FAST                2 (xposed_hook)
+             68 CALL_FUNCTION            1
+             70 STORE_FAST               4 (java_callback_instance)
+             72 JUMP_FORWARD           140 (to 214)
+
+188     >>   74 LOAD_GLOBAL              3 (isinstance)
+             76 LOAD_FAST                2 (xposed_hook)
+             78 LOAD_GLOBAL              6 (MethodHook)
+             80 CALL_FUNCTION            2
+             82 POP_JUMP_IF_FALSE      114
+
+189          84 LOAD_FAST                3 (priority)
+             86 LOAD_CONST               0 (None)
+             88 COMPARE_OP               9 (is not)
+             90 POP_JUMP_IF_FALSE      104
+
+190          92 LOAD_GLOBAL              7 (PyMethodHook)
+             94 LOAD_FAST                2 (xposed_hook)
+             96 LOAD_FAST                3 (priority)
+             98 CALL_FUNCTION            2
+            100 STORE_FAST               4 (java_callback_instance)
+            102 JUMP_ABSOLUTE          214
+
+192     >>  104 LOAD_GLOBAL              7 (PyMethodHook)
+            106 LOAD_FAST                2 (xposed_hook)
+            108 CALL_FUNCTION            1
+            110 STORE_FAST               4 (java_callback_instance)
+            112 JUMP_FORWARD           100 (to 214)
+
+193     >>  114 LOAD_GLOBAL              8 (hasattr)
+            116 LOAD_FAST                2 (xposed_hook)
+            118 LOAD_GLOBAL              9 (PluginsConstants)
+            120 LOAD_ATTR               10 (Xposed)
+            122 LOAD_ATTR               11 (REPLACE_HOOKED_METHOD)
+            124 CALL_FUNCTION            2
+            126 POP_JUMP_IF_FALSE      158
+
+194         128 LOAD_FAST                3 (priority)
+            130 LOAD_CONST               0 (None)
+            132 COMPARE_OP               9 (is not)
+            134 POP_JUMP_IF_FALSE      148
+
+195         136 LOAD_GLOBAL              5 (PyMethodReplacement)
+            138 LOAD_FAST                2 (xposed_hook)
+            140 LOAD_FAST                3 (priority)
+            142 CALL_FUNCTION            2
+            144 STORE_FAST               4 (java_callback_instance)
+            146 JUMP_ABSOLUTE          214
+
+197     >>  148 LOAD_GLOBAL              5 (PyMethodReplacement)
+            150 LOAD_FAST                2 (xposed_hook)
+            152 CALL_FUNCTION            1
+            154 STORE_FAST               4 (java_callback_instance)
+            156 JUMP_FORWARD            56 (to 214)
+
+198     >>  158 LOAD_GLOBAL              8 (hasattr)
+            160 LOAD_FAST                2 (xposed_hook)
+            162 LOAD_GLOBAL              9 (PluginsConstants)
+            164 LOAD_ATTR               10 (Xposed)
+            166 LOAD_ATTR               12 (BEFORE_HOOKED_METHOD)
+            168 CALL_FUNCTION            2
+            170 POP_JUMP_IF_TRUE       186
+            172 LOAD_GLOBAL              8 (hasattr)
+            174 LOAD_FAST                2 (xposed_hook)
+            176 LOAD_GLOBAL              9 (PluginsConstants)
+            178 LOAD_ATTR               10 (Xposed)
+            180 LOAD_ATTR               13 (AFTER_HOOKED_METHOD)
+            182 CALL_FUNCTION            2
+            184 POP_JUMP_IF_FALSE      214
+
+199     >>  186 LOAD_FAST                3 (priority)
+            188 LOAD_CONST               0 (None)
+            190 COMPARE_OP               9 (is not)
+            192 POP_JUMP_IF_FALSE      206
+
+200         194 LOAD_GLOBAL              7 (PyMethodHook)
+            196 LOAD_FAST                2 (xposed_hook)
+            198 LOAD_FAST                3 (priority)
+            200 CALL_FUNCTION            2
+            202 STORE_FAST               4 (java_callback_instance)
+            204 JUMP_FORWARD             8 (to 214)
+
+202     >>  206 LOAD_GLOBAL              7 (PyMethodHook)
+            208 LOAD_FAST                2 (xposed_hook)
+            210 CALL_FUNCTION            1
+            212 STORE_FAST               4 (java_callback_instance)
+
+204     >>  214 LOAD_FAST                4 (java_callback_instance)
+            216 LOAD_CONST               0 (None)
+            218 COMPARE_OP               9 (is not)
+            220 EXTENDED_ARG             1
+            222 POP_JUMP_IF_FALSE      260
+
+205         224 LOAD_GLOBAL             14 (XposedBridge)
+            226 LOAD_METHOD             15 (hookMethod)
+            228 LOAD_FAST                1 (method_or_constructor)
+            230 LOAD_FAST                4 (java_callback_instance)
+            232 CALL_METHOD              2
+            234 STORE_FAST               5 (unhook)
+
+206         236 LOAD_GLOBAL             16 (PluginsController)
+            238 LOAD_METHOD             17 (getInstance)
+            240 CALL_METHOD              0
+            242 LOAD_METHOD             18 (addXposedHook)
+            244 LOAD_FAST                0 (self)
+            246 LOAD_ATTR               19 (id)
+            248 LOAD_FAST                5 (unhook)
+            250 CALL_METHOD              2
+            252 POP_TOP
+
+207         254 LOAD_FAST                5 (unhook)
+            256 POP_BLOCK
+            258 RETURN_VALUE
+
+209     >>  260 LOAD_FAST                0 (self)
+            262 LOAD_METHOD             20 (log)
+            264 LOAD_CONST               2 ('Could not determine hook type for ')
+            266 LOAD_GLOBAL             21 (type)
+            268 LOAD_FAST                2 (xposed_hook)
+            270 CALL_FUNCTION            1
+            272 LOAD_ATTR               22 (__name__)
+            274 FORMAT_VALUE             0
+            276 LOAD_CONST               3 ('.')
+            278 BUILD_STRING             3
+            280 CALL_METHOD              1
+            282 POP_TOP
+
+210         284 POP_BLOCK
+            286 LOAD_CONST               0 (None)
+            288 RETURN_VALUE
+            290 POP_BLOCK
+            292 JUMP_FORWARD            58 (to 352)
+
+212     >>  294 DUP_TOP
+            296 LOAD_GLOBAL             23 (Exception)
+            298 COMPARE_OP              10 (exception match)
+            300 EXTENDED_ARG             1
+            302 POP_JUMP_IF_FALSE      350
+            304 POP_TOP
+            306 STORE_FAST               6 (e)
+            308 POP_TOP
+            310 SETUP_FINALLY           26 (to 338)
+
+213         312 LOAD_FAST                0 (self)
+            314 LOAD_METHOD             20 (log)
+            316 LOAD_CONST               4 ('Error while hooking method: ')
+            318 LOAD_FAST                6 (e)
+            320 FORMAT_VALUE             0
+            322 BUILD_STRING             2
+            324 CALL_METHOD              1
+            326 POP_TOP
+
+214         328 POP_BLOCK
+            330 POP_EXCEPT
+            332 CALL_FINALLY             4 (to 338)
+            334 LOAD_CONST               0 (None)
+            336 RETURN_VALUE
+        >>  338 LOAD_CONST               0 (None)
+            340 STORE_FAST               6 (e)
+            342 DELETE_FAST              6 (e)
+            344 END_FINALLY
+            346 POP_EXCEPT
+            348 JUMP_FORWARD             2 (to 352)
+        >>  350 END_FINALLY
+        >>  352 LOAD_CONST               0 (None)
+            354 RETURN_VALUE
+
+Disassembly of <code object unhook_method at 0x000001C8104D5EA0, file "base_plugin.py", line 216>:
+218           0 LOAD_GLOBAL              0 (PluginsController)
+              2 LOAD_METHOD              1 (getInstance)
+              4 CALL_METHOD              0
+              6 LOAD_METHOD              2 (removeXposedHook)
+              8 LOAD_FAST                0 (self)
+             10 LOAD_ATTR                3 (id)
+             12 LOAD_FAST                1 (unhook)
+             14 CALL_METHOD              2
+             16 POP_TOP
+             18 LOAD_CONST               0 (None)
+             20 RETURN_VALUE
+
+Disassembly of <code object log at 0x000001C8104D5F50, file "base_plugin.py", line 220>:
+222           0 LOAD_GLOBAL              0 (log)
+              2 LOAD_CONST               1 ('[')
+              4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                1 (id)
+              8 FORMAT_VALUE             0
+             10 LOAD_CONST               2 ('] ')
+             12 LOAD_FAST                1 (message)
+             14 FORMAT_VALUE             0
+             16 BUILD_STRING             4
+             18 CALL_FUNCTION            1
+             20 POP_TOP
+             22 LOAD_CONST               0 (None)
+             24 RETURN_VALUE
+
+Disassembly of <code object add_menu_item at 0x000001C8104DD030, file "base_plugin.py", line 224>:
+226           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                1 (error_message)
+             10 POP_JUMP_IF_TRUE        16
+             12 LOAD_FAST                1 (menu_item_data)
+             14 POP_JUMP_IF_TRUE        20
+
+227     >>   16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+229     >>   20 SETUP_FINALLY          114 (to 136)
+
+230          22 LOAD_GLOBAL              2 (PluginsController)
+             24 LOAD_METHOD              3 (getInstance)
+             26 CALL_METHOD              0
+             28 LOAD_METHOD              4 (addMenuItem)
+             30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                0 (id)
+
+231          34 LOAD_GLOBAL              5 (PluginsConstants)
+             36 LOAD_ATTR                6 (MenuItemProperties)
+             38 LOAD_ATTR                7 (MENU_TYPE)
+             40 LOAD_FAST                1 (menu_item_data)
+             42 LOAD_ATTR                8 (menu_type)
+             44 LOAD_ATTR                9 (value)
+
+232          46 LOAD_GLOBAL              5 (PluginsConstants)
+             48 LOAD_ATTR                6 (MenuItemProperties)
+             50 LOAD_ATTR               10 (TEXT)
+             52 LOAD_FAST                1 (menu_item_data)
+             54 LOAD_ATTR               11 (text)
+
+233          56 LOAD_GLOBAL              5 (PluginsConstants)
+             58 LOAD_ATTR                6 (MenuItemProperties)
+             60 LOAD_ATTR               12 (ON_CLICK)
+             62 LOAD_FAST                1 (menu_item_data)
+             64 LOAD_ATTR               13 (on_click)
+
+234          66 LOAD_GLOBAL              5 (PluginsConstants)
+             68 LOAD_ATTR                6 (MenuItemProperties)
+             70 LOAD_ATTR               14 (ITEM_ID)
+             72 LOAD_FAST                1 (menu_item_data)
+             74 LOAD_ATTR               15 (item_id)
+
+235          76 LOAD_GLOBAL              5 (PluginsConstants)
+             78 LOAD_ATTR                6 (MenuItemProperties)
+             80 LOAD_ATTR               16 (ICON)
+             82 LOAD_FAST                1 (menu_item_data)
+             84 LOAD_ATTR               17 (icon)
+
+236          86 LOAD_GLOBAL              5 (PluginsConstants)
+             88 LOAD_ATTR                6 (MenuItemProperties)
+             90 LOAD_ATTR               18 (SUBTEXT)
+             92 LOAD_FAST                1 (menu_item_data)
+             94 LOAD_ATTR               19 (subtext)
+
+237          96 LOAD_GLOBAL              5 (PluginsConstants)
+             98 LOAD_ATTR                6 (MenuItemProperties)
+            100 LOAD_ATTR               20 (CONDITION)
+            102 LOAD_FAST                1 (menu_item_data)
+            104 LOAD_ATTR               21 (condition)
+
+238         106 LOAD_GLOBAL              5 (PluginsConstants)
+            108 LOAD_ATTR                6 (MenuItemProperties)
+            110 LOAD_ATTR               22 (PRIORITY)
+            112 LOAD_FAST                1 (menu_item_data)
+            114 LOAD_ATTR               23 (priority)
+
+230         116 BUILD_MAP                8
+            118 CALL_METHOD              2
+            120 STORE_FAST               2 (new_item_id)
+
+240         122 LOAD_FAST                2 (new_item_id)
+            124 POP_JUMP_IF_FALSE      130
+            126 LOAD_FAST                2 (new_item_id)
+            128 JUMP_FORWARD             2 (to 132)
+        >>  130 LOAD_CONST               0 (None)
+        >>  132 POP_BLOCK
+            134 RETURN_VALUE
+
+241     >>  136 DUP_TOP
+            138 LOAD_GLOBAL             24 (Exception)
+            140 COMPARE_OP              10 (exception match)
+            142 POP_JUMP_IF_FALSE      190
+            144 POP_TOP
+            146 STORE_FAST               3 (e)
+            148 POP_TOP
+            150 SETUP_FINALLY           26 (to 178)
+
+242         152 LOAD_FAST                0 (self)
+            154 LOAD_METHOD             25 (log)
+            156 LOAD_CONST               1 ('Error adding menu item: ')
+            158 LOAD_FAST                3 (e)
+            160 FORMAT_VALUE             0
+            162 BUILD_STRING             2
+            164 CALL_METHOD              1
+            166 POP_TOP
+
+243         168 POP_BLOCK
+            170 POP_EXCEPT
+            172 CALL_FINALLY             4 (to 178)
+            174 LOAD_CONST               0 (None)
+            176 RETURN_VALUE
+        >>  178 LOAD_CONST               0 (None)
+            180 STORE_FAST               3 (e)
+            182 DELETE_FAST              3 (e)
+            184 END_FINALLY
+            186 POP_EXCEPT
+            188 JUMP_FORWARD             2 (to 192)
+        >>  190 END_FINALLY
+        >>  192 LOAD_CONST               0 (None)
+            194 RETURN_VALUE
+
+Disassembly of <code object remove_menu_item at 0x000001C8104DD0E0, file "base_plugin.py", line 245>:
+247           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                1 (item_id)
+              8 POP_JUMP_IF_FALSE       16
+             10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                1 (error_message)
+             14 POP_JUMP_IF_FALSE       20
+
+248     >>   16 LOAD_CONST               1 (False)
+             18 RETURN_VALUE
+
+249     >>   20 SETUP_FINALLY           20 (to 42)
+
+250          22 LOAD_GLOBAL              2 (PluginsController)
+             24 LOAD_METHOD              3 (getInstance)
+             26 CALL_METHOD              0
+             28 LOAD_METHOD              4 (removeMenuItem)
+             30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                0 (id)
+             34 LOAD_FAST                1 (item_id)
+             36 CALL_METHOD              2
+             38 POP_BLOCK
+             40 RETURN_VALUE
+
+251     >>   42 DUP_TOP
+             44 LOAD_GLOBAL              5 (Exception)
+             46 COMPARE_OP              10 (exception match)
+             48 POP_JUMP_IF_FALSE      102
+             50 POP_TOP
+             52 STORE_FAST               2 (e)
+             54 POP_TOP
+             56 SETUP_FINALLY           32 (to 90)
+
+252          58 LOAD_FAST                0 (self)
+             60 LOAD_METHOD              6 (log)
+             62 LOAD_CONST               2 ('Error removing menu item ')
+             64 LOAD_FAST                1 (item_id)
+             66 FORMAT_VALUE             0
+             68 LOAD_CONST               3 (': ')
+             70 LOAD_FAST                2 (e)
+             72 FORMAT_VALUE             0
+             74 BUILD_STRING             4
+             76 CALL_METHOD              1
+             78 POP_TOP
+
+253          80 POP_BLOCK
+             82 POP_EXCEPT
+             84 CALL_FINALLY             4 (to 90)
+             86 LOAD_CONST               1 (False)
+             88 RETURN_VALUE
+        >>   90 LOAD_CONST               0 (None)
+             92 STORE_FAST               2 (e)
+             94 DELETE_FAST              2 (e)
+             96 END_FINALLY
+             98 POP_EXCEPT
+            100 JUMP_FORWARD             2 (to 104)
+        >>  102 END_FINALLY
+        >>  104 LOAD_CONST               0 (None)
+            106 RETURN_VALUE

@@ -1,0 +1,106 @@
+args: ('cls', 'plugin_instance', 'method_name_or_func', 'handle_exceptions')
+consts: [None, '__name__', 'Error executing ', ' in plugin ', ':\n']
+ 37           0 LOAD_FAST                1 (plugin_instance)
+              2 LOAD_CONST               0 (None)
+              4 COMPARE_OP               8 (is)
+              6 POP_JUMP_IF_TRUE        20
+              8 LOAD_FAST                1 (plugin_instance)
+             10 LOAD_ATTR                0 (error_message)
+             12 POP_JUMP_IF_TRUE        20
+             14 LOAD_GLOBAL              1 (ExteraConfig)
+             16 LOAD_ATTR                2 (pluginsSafeMode)
+             18 POP_JUMP_IF_FALSE       24
+
+ 38     >>   20 LOAD_CONST               0 (None)
+             22 RETURN_VALUE
+
+ 40     >>   24 LOAD_FAST                2 (method_name_or_func)
+             26 STORE_FAST               5 (method)
+
+ 41          28 LOAD_GLOBAL              3 (isinstance)
+             30 LOAD_FAST                2 (method_name_or_func)
+             32 LOAD_GLOBAL              4 (str)
+             34 CALL_FUNCTION            2
+             36 POP_JUMP_IF_FALSE       50
+
+ 42          38 LOAD_GLOBAL              5 (getattr)
+             40 LOAD_FAST                1 (plugin_instance)
+             42 LOAD_FAST                2 (method_name_or_func)
+             44 LOAD_CONST               0 (None)
+             46 CALL_FUNCTION            3
+             48 STORE_FAST               5 (method)
+
+ 44     >>   50 LOAD_GLOBAL              6 (callable)
+             52 LOAD_FAST                5 (method)
+             54 CALL_FUNCTION            1
+             56 POP_JUMP_IF_FALSE      172
+             58 LOAD_FAST                1 (plugin_instance)
+             60 LOAD_ATTR                7 (enabled)
+             62 POP_JUMP_IF_FALSE      172
+
+ 45          64 SETUP_FINALLY           10 (to 76)
+
+ 46          66 LOAD_FAST                5 (method)
+             68 LOAD_FAST                4 (args)
+             70 CALL_FUNCTION_EX         0
+             72 POP_BLOCK
+             74 RETURN_VALUE
+
+ 47     >>   76 DUP_TOP
+             78 LOAD_GLOBAL              8 (Exception)
+             80 COMPARE_OP              10 (exception match)
+             82 POP_JUMP_IF_FALSE      170
+             84 POP_TOP
+             86 STORE_FAST               6 (e)
+             88 POP_TOP
+             90 SETUP_FINALLY           66 (to 158)
+
+ 48          92 LOAD_GLOBAL              5 (getattr)
+             94 LOAD_FAST                5 (method)
+             96 LOAD_CONST               1 ('__name__')
+             98 LOAD_GLOBAL              9 (repr)
+            100 LOAD_FAST                5 (method)
+            102 CALL_FUNCTION            1
+            104 CALL_FUNCTION            3
+            106 STORE_FAST               7 (method_repr)
+
+ 49         108 LOAD_GLOBAL             10 (traceback)
+            110 LOAD_METHOD             11 (format_exc)
+            112 CALL_METHOD              0
+            114 STORE_FAST               8 (tb_str)
+
+ 50         116 LOAD_GLOBAL             12 (android_utils)
+            118 LOAD_METHOD             13 (log)
+
+ 51         120 LOAD_CONST               2 ('Error executing ')
+            122 LOAD_FAST                7 (method_repr)
+            124 FORMAT_VALUE             0
+            126 LOAD_CONST               3 (' in plugin ')
+            128 LOAD_FAST                1 (plugin_instance)
+            130 LOAD_ATTR               14 (id)
+            132 FORMAT_VALUE             0
+            134 LOAD_CONST               4 (':\n')
+            136 LOAD_FAST                8 (tb_str)
+            138 FORMAT_VALUE             0
+            140 BUILD_STRING             6
+
+ 50         142 CALL_METHOD              1
+            144 POP_TOP
+
+ 53         146 LOAD_FAST                3 (handle_exceptions)
+            148 POP_JUMP_IF_TRUE       154
+
+ 54         150 LOAD_FAST                6 (e)
+            152 RAISE_VARARGS            1
+        >>  154 POP_BLOCK
+            156 BEGIN_FINALLY
+        >>  158 LOAD_CONST               0 (None)
+            160 STORE_FAST               6 (e)
+            162 DELETE_FAST              6 (e)
+            164 END_FINALLY
+            166 POP_EXCEPT
+            168 JUMP_FORWARD             2 (to 172)
+        >>  170 END_FINALLY
+
+ 56     >>  172 LOAD_CONST               0 (None)
+            174 RETURN_VALUE

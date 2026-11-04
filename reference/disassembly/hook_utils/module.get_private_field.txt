@@ -1,0 +1,137 @@
+args: ('obj', 'field_name')
+consts: [None, True, "Successfully accessed private field '", "' on object ", "Error accessing field '", "' on ", ': ']
+ 24           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (obj)
+              4 LOAD_GLOBAL              1 (JavaObject)
+              6 CALL_FUNCTION            2
+              8 POP_JUMP_IF_FALSE       20
+             10 LOAD_GLOBAL              0 (isinstance)
+             12 LOAD_FAST                1 (field_name)
+             14 LOAD_GLOBAL              2 (str)
+             16 CALL_FUNCTION            2
+             18 POP_JUMP_IF_TRUE        24
+
+ 25     >>   20 LOAD_CONST               0 (None)
+             22 RETURN_VALUE
+
+ 27     >>   24 SETUP_FINALLY          134 (to 160)
+
+ 28          26 LOAD_FAST                0 (obj)
+             28 LOAD_METHOD              3 (getClass)
+             30 CALL_METHOD              0
+             32 STORE_FAST               2 (clazz)
+
+ 29          34 LOAD_CONST               0 (None)
+             36 STORE_FAST               3 (field)
+
+ 30          38 LOAD_FAST                2 (clazz)
+             40 STORE_FAST               4 (current_class)
+
+ 31     >>   42 LOAD_FAST                4 (current_class)
+             44 LOAD_CONST               0 (None)
+             46 COMPARE_OP               9 (is not)
+             48 POP_JUMP_IF_FALSE      100
+
+ 32          50 SETUP_FINALLY           18 (to 70)
+
+ 33          52 LOAD_FAST                4 (current_class)
+             54 LOAD_METHOD              4 (getDeclaredField)
+             56 LOAD_FAST                1 (field_name)
+             58 CALL_METHOD              1
+             60 STORE_FAST               3 (field)
+
+ 34          62 POP_BLOCK
+             64 JUMP_ABSOLUTE          100
+             66 POP_BLOCK
+             68 JUMP_ABSOLUTE           42
+
+ 35     >>   70 DUP_TOP
+             72 LOAD_GLOBAL              5 (Exception)
+             74 COMPARE_OP              10 (exception match)
+             76 POP_JUMP_IF_FALSE       96
+             78 POP_TOP
+             80 POP_TOP
+             82 POP_TOP
+
+ 36          84 LOAD_FAST                4 (current_class)
+             86 LOAD_METHOD              6 (getSuperclass)
+             88 CALL_METHOD              0
+             90 STORE_FAST               4 (current_class)
+             92 POP_EXCEPT
+             94 JUMP_ABSOLUTE           42
+        >>   96 END_FINALLY
+             98 JUMP_ABSOLUTE           42
+
+ 38     >>  100 LOAD_FAST                3 (field)
+            102 LOAD_CONST               0 (None)
+            104 COMPARE_OP               8 (is)
+            106 POP_JUMP_IF_FALSE      114
+
+ 39         108 POP_BLOCK
+            110 LOAD_CONST               0 (None)
+            112 RETURN_VALUE
+
+ 41     >>  114 LOAD_FAST                3 (field)
+            116 LOAD_METHOD              7 (setAccessible)
+            118 LOAD_CONST               1 (True)
+            120 CALL_METHOD              1
+            122 POP_TOP
+
+ 42         124 LOAD_FAST                3 (field)
+            126 LOAD_METHOD              8 (get)
+            128 LOAD_FAST                0 (obj)
+            130 CALL_METHOD              1
+            132 STORE_FAST               5 (value)
+
+ 43         134 LOAD_GLOBAL              9 (log)
+            136 LOAD_CONST               2 ("Successfully accessed private field '")
+            138 LOAD_FAST                1 (field_name)
+            140 FORMAT_VALUE             0
+            142 LOAD_CONST               3 ("' on object ")
+            144 LOAD_FAST                0 (obj)
+            146 FORMAT_VALUE             0
+            148 BUILD_STRING             4
+            150 CALL_FUNCTION            1
+            152 POP_TOP
+
+ 44         154 LOAD_FAST                5 (value)
+            156 POP_BLOCK
+            158 RETURN_VALUE
+
+ 45     >>  160 DUP_TOP
+            162 LOAD_GLOBAL              5 (Exception)
+            164 COMPARE_OP              10 (exception match)
+            166 POP_JUMP_IF_FALSE      224
+            168 POP_TOP
+            170 STORE_FAST               6 (e)
+            172 POP_TOP
+            174 SETUP_FINALLY           36 (to 212)
+
+ 46         176 LOAD_GLOBAL              9 (log)
+            178 LOAD_CONST               4 ("Error accessing field '")
+            180 LOAD_FAST                1 (field_name)
+            182 FORMAT_VALUE             0
+            184 LOAD_CONST               5 ("' on ")
+            186 LOAD_FAST                0 (obj)
+            188 FORMAT_VALUE             0
+            190 LOAD_CONST               6 (': ')
+            192 LOAD_FAST                6 (e)
+            194 FORMAT_VALUE             0
+            196 BUILD_STRING             6
+            198 CALL_FUNCTION            1
+            200 POP_TOP
+
+ 47         202 POP_BLOCK
+            204 POP_EXCEPT
+            206 CALL_FINALLY             4 (to 212)
+            208 LOAD_CONST               0 (None)
+            210 RETURN_VALUE
+        >>  212 LOAD_CONST               0 (None)
+            214 STORE_FAST               6 (e)
+            216 DELETE_FAST              6 (e)
+            218 END_FINALLY
+            220 POP_EXCEPT
+            222 JUMP_FORWARD             2 (to 226)
+        >>  224 END_FINALLY
+        >>  226 LOAD_CONST               0 (None)
+            228 RETURN_VALUE

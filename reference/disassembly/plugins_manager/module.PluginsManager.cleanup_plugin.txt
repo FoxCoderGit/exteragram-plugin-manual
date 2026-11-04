@@ -1,0 +1,54 @@
+args: ('cls', 'plugin_id')
+consts: [None]
+630           0 LOAD_GLOBAL              0 (PluginsController)
+              2 LOAD_METHOD              1 (getInstance)
+              4 CALL_METHOD              0
+              6 LOAD_METHOD              2 (removeHooksByPluginId)
+              8 LOAD_FAST                1 (plugin_id)
+             10 CALL_METHOD              1
+             12 POP_TOP
+
+631          14 LOAD_GLOBAL              0 (PluginsController)
+             16 LOAD_METHOD              1 (getInstance)
+             18 CALL_METHOD              0
+             20 LOAD_METHOD              3 (invalidatePluginSettings)
+             22 LOAD_FAST                1 (plugin_id)
+             24 CALL_METHOD              1
+             26 POP_TOP
+
+632          28 LOAD_GLOBAL              0 (PluginsController)
+             30 LOAD_METHOD              1 (getInstance)
+             32 CALL_METHOD              0
+             34 LOAD_METHOD              4 (removeMenuItemsByPluginId)
+             36 LOAD_FAST                1 (plugin_id)
+             38 CALL_METHOD              1
+             40 POP_TOP
+
+634          42 LOAD_FAST                1 (plugin_id)
+             44 LOAD_GLOBAL              5 (sys)
+             46 LOAD_ATTR                6 (modules)
+             48 COMPARE_OP               6 (in)
+             50 POP_JUMP_IF_FALSE       86
+
+635          52 SETUP_FINALLY           12 (to 66)
+
+636          54 LOAD_GLOBAL              5 (sys)
+             56 LOAD_ATTR                6 (modules)
+             58 LOAD_FAST                1 (plugin_id)
+             60 DELETE_SUBSCR
+             62 POP_BLOCK
+             64 JUMP_FORWARD            20 (to 86)
+
+637     >>   66 DUP_TOP
+             68 LOAD_GLOBAL              7 (KeyError)
+             70 COMPARE_OP              10 (exception match)
+             72 POP_JUMP_IF_FALSE       84
+             74 POP_TOP
+             76 POP_TOP
+             78 POP_TOP
+
+638          80 POP_EXCEPT
+             82 JUMP_FORWARD             2 (to 86)
+        >>   84 END_FINALLY
+        >>   86 LOAD_CONST               0 (None)
+             88 RETURN_VALUE

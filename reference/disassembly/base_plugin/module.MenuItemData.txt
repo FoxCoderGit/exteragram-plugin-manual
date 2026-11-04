@@ -1,0 +1,76 @@
+args: ()
+consts: ['MenuItemData', 'menu_type', 'text', None, 'on_click', 'item_id', 'icon', 'subtext', 'condition', 0, 'priority']
+ 84           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('MenuItemData')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 86          10 LOAD_NAME                3 (MenuItemType)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('menu_type')
+             16 STORE_SUBSCR
+
+ 87          18 LOAD_NAME                5 (str)
+             20 LOAD_NAME                4 (__annotations__)
+             22 LOAD_CONST               2 ('text')
+             24 STORE_SUBSCR
+
+ 88          26 LOAD_NAME                6 (Callable)
+             28 LOAD_NAME                7 (Dict)
+             30 LOAD_NAME                5 (str)
+             32 LOAD_NAME                8 (Any)
+             34 BUILD_TUPLE              2
+             36 BINARY_SUBSCR
+             38 BUILD_LIST               1
+             40 LOAD_CONST               3 (None)
+             42 BUILD_TUPLE              2
+             44 BINARY_SUBSCR
+             46 LOAD_NAME                4 (__annotations__)
+             48 LOAD_CONST               4 ('on_click')
+             50 STORE_SUBSCR
+
+ 89          52 LOAD_CONST               3 (None)
+             54 STORE_NAME               9 (item_id)
+             56 LOAD_NAME               10 (Optional)
+             58 LOAD_NAME                5 (str)
+             60 BINARY_SUBSCR
+             62 LOAD_NAME                4 (__annotations__)
+             64 LOAD_CONST               5 ('item_id')
+             66 STORE_SUBSCR
+
+ 90          68 LOAD_CONST               3 (None)
+             70 STORE_NAME              11 (icon)
+             72 LOAD_NAME               10 (Optional)
+             74 LOAD_NAME                5 (str)
+             76 BINARY_SUBSCR
+             78 LOAD_NAME                4 (__annotations__)
+             80 LOAD_CONST               6 ('icon')
+             82 STORE_SUBSCR
+
+ 91          84 LOAD_CONST               3 (None)
+             86 STORE_NAME              12 (subtext)
+             88 LOAD_NAME               10 (Optional)
+             90 LOAD_NAME                5 (str)
+             92 BINARY_SUBSCR
+             94 LOAD_NAME                4 (__annotations__)
+             96 LOAD_CONST               7 ('subtext')
+             98 STORE_SUBSCR
+
+ 92         100 LOAD_CONST               3 (None)
+            102 STORE_NAME              13 (condition)
+            104 LOAD_NAME               10 (Optional)
+            106 LOAD_NAME                5 (str)
+            108 BINARY_SUBSCR
+            110 LOAD_NAME                4 (__annotations__)
+            112 LOAD_CONST               8 ('condition')
+            114 STORE_SUBSCR
+
+ 93         116 LOAD_CONST               9 (0)
+            118 STORE_NAME              14 (priority)
+            120 LOAD_NAME               15 (int)
+            122 LOAD_NAME                4 (__annotations__)
+            124 LOAD_CONST              10 ('priority')
+            126 STORE_SUBSCR
+            128 LOAD_CONST               3 (None)
+            130 RETURN_VALUE

@@ -1,0 +1,13 @@
+args: ('self', 'unhook')
+consts: [None]
+218           0 LOAD_GLOBAL              0 (PluginsController)
+              2 LOAD_METHOD              1 (getInstance)
+              4 CALL_METHOD              0
+              6 LOAD_METHOD              2 (removeXposedHook)
+              8 LOAD_FAST                0 (self)
+             10 LOAD_ATTR                3 (id)
+             12 LOAD_FAST                1 (unhook)
+             14 CALL_METHOD              2
+             16 POP_TOP
+             18 LOAD_CONST               0 (None)
+             20 RETURN_VALUE

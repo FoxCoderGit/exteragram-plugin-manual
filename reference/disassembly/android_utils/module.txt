@@ -1,0 +1,111 @@
+args: ()
+consts: [0, None, ('Any',), ('View',), ('AppUtils',), ('dynamic_proxy', 'static_proxy', 'Override', 'jvoid', 'jclass'), ('Runnable',), ('AndroidUtilities',), 'OnClickListener', 'OnLongClickListener', ('func',), 'run_on_ui_thread', ('data',), 'log', 'R', (0,)]
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (None)
+              4 IMPORT_NAME              0 (traceback)
+              6 STORE_NAME               0 (traceback)
+
+  2           8 LOAD_CONST               0 (0)
+             10 LOAD_CONST               2 (('Any',))
+             12 IMPORT_NAME              1 (typing)
+             14 IMPORT_FROM              2 (Any)
+             16 STORE_NAME               2 (Any)
+             18 POP_TOP
+
+  4          20 LOAD_CONST               0 (0)
+             22 LOAD_CONST               3 (('View',))
+             24 IMPORT_NAME              3 (android.view)
+             26 IMPORT_FROM              4 (View)
+             28 STORE_NAME               4 (View)
+             30 POP_TOP
+
+  5          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               4 (('AppUtils',))
+             36 IMPORT_NAME              5 (com.exteragram.messenger.utils)
+             38 IMPORT_FROM              6 (AppUtils)
+             40 STORE_NAME               6 (AppUtils)
+             42 POP_TOP
+
+  6          44 LOAD_CONST               0 (0)
+             46 LOAD_CONST               5 (('dynamic_proxy', 'static_proxy', 'Override', 'jvoid', 'jclass'))
+             48 IMPORT_NAME              7 (java)
+             50 IMPORT_FROM              8 (dynamic_proxy)
+             52 STORE_NAME               8 (dynamic_proxy)
+             54 IMPORT_FROM              9 (static_proxy)
+             56 STORE_NAME               9 (static_proxy)
+             58 IMPORT_FROM             10 (Override)
+             60 STORE_NAME              10 (Override)
+             62 IMPORT_FROM             11 (jvoid)
+             64 STORE_NAME              11 (jvoid)
+             66 IMPORT_FROM             12 (jclass)
+             68 STORE_NAME              12 (jclass)
+             70 POP_TOP
+
+  7          72 LOAD_CONST               0 (0)
+             74 LOAD_CONST               6 (('Runnable',))
+             76 IMPORT_NAME             13 (java.lang)
+             78 IMPORT_FROM             14 (Runnable)
+             80 STORE_NAME              14 (Runnable)
+             82 POP_TOP
+
+  8          84 LOAD_CONST               0 (0)
+             86 LOAD_CONST               7 (('AndroidUtilities',))
+             88 IMPORT_NAME             15 (org.telegram.messenger)
+             90 IMPORT_FROM             16 (AndroidUtilities)
+             92 STORE_NAME              16 (AndroidUtilities)
+             94 POP_TOP
+
+ 11          96 LOAD_BUILD_CLASS
+             98 LOAD_CONST               8 (<code object OnClickListener at 0x000001C80EC9BDF0, file "android_utils.py", line 11>)
+            100 LOAD_CONST               9 ('OnClickListener')
+            102 MAKE_FUNCTION            0
+            104 LOAD_CONST               9 ('OnClickListener')
+            106 LOAD_NAME                8 (dynamic_proxy)
+            108 LOAD_NAME                4 (View)
+            110 LOAD_ATTR               17 (OnClickListener)
+            112 CALL_FUNCTION            1
+            114 CALL_FUNCTION            3
+            116 STORE_NAME              17 (OnClickListener)
+
+ 23         118 LOAD_BUILD_CLASS
+            120 LOAD_CONST              10 (<code object OnLongClickListener at 0x000001C80EC9E500, file "android_utils.py", line 23>)
+            122 LOAD_CONST              11 ('OnLongClickListener')
+            124 MAKE_FUNCTION            0
+            126 LOAD_CONST              11 ('OnLongClickListener')
+            128 LOAD_NAME                8 (dynamic_proxy)
+            130 LOAD_NAME                4 (View)
+            132 LOAD_ATTR               18 (OnLongClickListener)
+            134 CALL_FUNCTION            1
+            136 CALL_FUNCTION            3
+            138 STORE_NAME              18 (OnLongClickListener)
+
+ 37         140 LOAD_CONST              20 ((0,))
+            142 LOAD_NAME               19 (callable)
+            144 LOAD_CONST              12 (('func',))
+            146 BUILD_CONST_KEY_MAP      1
+            148 LOAD_CONST              13 (<code object run_on_ui_thread at 0x000001C80EC9E870, file "android_utils.py", line 37>)
+            150 LOAD_CONST              14 ('run_on_ui_thread')
+            152 MAKE_FUNCTION            5 (defaults, annotations)
+            154 STORE_NAME              20 (run_on_ui_thread)
+
+ 41         156 LOAD_NAME                2 (Any)
+            158 LOAD_CONST              15 (('data',))
+            160 BUILD_CONST_KEY_MAP      1
+            162 LOAD_CONST              16 (<code object log at 0x000001C810355500, file "android_utils.py", line 41>)
+            164 LOAD_CONST              17 ('log')
+            166 MAKE_FUNCTION            4 (annotations)
+            168 STORE_NAME              21 (log)
+
+ 48         170 LOAD_BUILD_CLASS
+            172 LOAD_CONST              18 (<code object R at 0x000001C810361BE0, file "android_utils.py", line 48>)
+            174 LOAD_CONST              19 ('R')
+            176 MAKE_FUNCTION            0
+            178 LOAD_CONST              19 ('R')
+            180 LOAD_NAME                9 (static_proxy)
+            182 LOAD_CONST               1 (None)
+            184 LOAD_NAME               14 (Runnable)
+            186 CALL_FUNCTION            2
+            188 CALL_FUNCTION            3
+            190 STORE_NAME              22 (R)
+            192 LOAD_CONST               1 (None)
+            194 RETURN_VALUE

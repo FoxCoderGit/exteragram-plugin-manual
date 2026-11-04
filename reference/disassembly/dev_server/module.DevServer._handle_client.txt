@@ -1,0 +1,102 @@
+args: ('cls', 'client_socket')
+consts: [None, b'', 'Client connection closed', 'Connection timed out', 'Error handling client: ']
+145           0 LOAD_CONST               1 (b'')
+              2 STORE_FAST               2 (buffer)
+
+147           4 SETUP_FINALLY          144 (to 150)
+              6 SETUP_FINALLY           62 (to 70)
+
+148           8 LOAD_FAST                1 (client_socket)
+             10 LOAD_METHOD              2 (settimeout)
+             12 LOAD_FAST                0 (cls)
+             14 LOAD_ATTR                3 (SOCKET_TIMEOUT)
+             16 CALL_METHOD              1
+             18 POP_TOP
+
+150     >>   20 LOAD_FAST                0 (cls)
+             22 LOAD_ATTR                4 (_is_running)
+             24 POP_JUMP_IF_FALSE       66
+
+151          26 LOAD_FAST                1 (client_socket)
+             28 LOAD_METHOD              5 (recv)
+             30 LOAD_FAST                0 (cls)
+             32 LOAD_ATTR                6 (BUFFER_SIZE)
+             34 CALL_METHOD              1
+             36 STORE_FAST               3 (data)
+
+152          38 LOAD_FAST                3 (data)
+             40 POP_JUMP_IF_TRUE        44
+
+153          42 JUMP_ABSOLUTE           66
+
+155     >>   44 LOAD_FAST                2 (buffer)
+             46 LOAD_FAST                3 (data)
+             48 INPLACE_ADD
+             50 STORE_FAST               2 (buffer)
+
+156          52 LOAD_FAST                0 (cls)
+             54 LOAD_METHOD              7 (_process_buffer)
+             56 LOAD_FAST                2 (buffer)
+             58 LOAD_FAST                1 (client_socket)
+             60 CALL_METHOD              2
+             62 STORE_FAST               2 (buffer)
+             64 JUMP_ABSOLUTE           20
+        >>   66 POP_BLOCK
+             68 JUMP_FORWARD            76 (to 146)
+
+158     >>   70 DUP_TOP
+             72 LOAD_GLOBAL              8 (socket)
+             74 LOAD_ATTR                9 (timeout)
+             76 COMPARE_OP              10 (exception match)
+             78 POP_JUMP_IF_FALSE       98
+             80 POP_TOP
+             82 POP_TOP
+             84 POP_TOP
+
+159          86 LOAD_GLOBAL              1 (log)
+             88 LOAD_CONST               3 ('Connection timed out')
+             90 CALL_FUNCTION            1
+             92 POP_TOP
+             94 POP_EXCEPT
+             96 JUMP_FORWARD            48 (to 146)
+
+160     >>   98 DUP_TOP
+            100 LOAD_GLOBAL             10 (Exception)
+            102 COMPARE_OP              10 (exception match)
+            104 POP_JUMP_IF_FALSE      144
+            106 POP_TOP
+            108 STORE_FAST               4 (e)
+            110 POP_TOP
+            112 SETUP_FINALLY           18 (to 132)
+
+161         114 LOAD_GLOBAL              1 (log)
+            116 LOAD_CONST               4 ('Error handling client: ')
+            118 LOAD_FAST                4 (e)
+            120 FORMAT_VALUE             0
+            122 BUILD_STRING             2
+            124 CALL_FUNCTION            1
+            126 POP_TOP
+            128 POP_BLOCK
+            130 BEGIN_FINALLY
+        >>  132 LOAD_CONST               0 (None)
+            134 STORE_FAST               4 (e)
+            136 DELETE_FAST              4 (e)
+            138 END_FINALLY
+            140 POP_EXCEPT
+            142 JUMP_FORWARD             2 (to 146)
+        >>  144 END_FINALLY
+        >>  146 POP_BLOCK
+            148 BEGIN_FINALLY
+
+163     >>  150 LOAD_FAST                1 (client_socket)
+            152 LOAD_METHOD              0 (close)
+            154 CALL_METHOD              0
+            156 POP_TOP
+
+164         158 LOAD_GLOBAL              1 (log)
+            160 LOAD_CONST               2 ('Client connection closed')
+            162 CALL_FUNCTION            1
+            164 POP_TOP
+            166 END_FINALLY
+            168 LOAD_CONST               0 (None)
+            170 RETURN_VALUE

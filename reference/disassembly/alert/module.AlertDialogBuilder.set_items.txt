@@ -1,0 +1,35 @@
+args: ('self', 'items', 'listener', 'icons')
+consts: ['Sets a list of items to be displayed in the dialog.', None]
+152           0 LOAD_FAST                2 (listener)
+              2 POP_JUMP_IF_FALSE       14
+              4 LOAD_GLOBAL              0 (_ItemsClickListenerProxy)
+              6 LOAD_FAST                2 (listener)
+              8 LOAD_FAST                0 (self)
+             10 CALL_FUNCTION            2
+             12 JUMP_FORWARD             2 (to 16)
+        >>   14 LOAD_CONST               1 (None)
+        >>   16 STORE_FAST               4 (java_listener)
+
+153          18 LOAD_FAST                3 (icons)
+             20 POP_JUMP_IF_FALSE       40
+
+154          22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                1 (_java_builder)
+             26 LOAD_METHOD              2 (setItems)
+             28 LOAD_FAST                1 (items)
+             30 LOAD_FAST                3 (icons)
+             32 LOAD_FAST                4 (java_listener)
+             34 CALL_METHOD              3
+             36 POP_TOP
+             38 JUMP_FORWARD            14 (to 54)
+
+156     >>   40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                1 (_java_builder)
+             44 LOAD_METHOD              2 (setItems)
+             46 LOAD_FAST                1 (items)
+             48 LOAD_FAST                4 (java_listener)
+             50 CALL_METHOD              2
+             52 POP_TOP
+
+157     >>   54 LOAD_FAST                0 (self)
+             56 RETURN_VALUE

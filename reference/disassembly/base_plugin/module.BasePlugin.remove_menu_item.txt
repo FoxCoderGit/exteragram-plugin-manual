@@ -1,0 +1,62 @@
+args: ('self', 'item_id')
+consts: [None, False, 'Error removing menu item ', ': ']
+247           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                1 (item_id)
+              8 POP_JUMP_IF_FALSE       16
+             10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                1 (error_message)
+             14 POP_JUMP_IF_FALSE       20
+
+248     >>   16 LOAD_CONST               1 (False)
+             18 RETURN_VALUE
+
+249     >>   20 SETUP_FINALLY           20 (to 42)
+
+250          22 LOAD_GLOBAL              2 (PluginsController)
+             24 LOAD_METHOD              3 (getInstance)
+             26 CALL_METHOD              0
+             28 LOAD_METHOD              4 (removeMenuItem)
+             30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                0 (id)
+             34 LOAD_FAST                1 (item_id)
+             36 CALL_METHOD              2
+             38 POP_BLOCK
+             40 RETURN_VALUE
+
+251     >>   42 DUP_TOP
+             44 LOAD_GLOBAL              5 (Exception)
+             46 COMPARE_OP              10 (exception match)
+             48 POP_JUMP_IF_FALSE      102
+             50 POP_TOP
+             52 STORE_FAST               2 (e)
+             54 POP_TOP
+             56 SETUP_FINALLY           32 (to 90)
+
+252          58 LOAD_FAST                0 (self)
+             60 LOAD_METHOD              6 (log)
+             62 LOAD_CONST               2 ('Error removing menu item ')
+             64 LOAD_FAST                1 (item_id)
+             66 FORMAT_VALUE             0
+             68 LOAD_CONST               3 (': ')
+             70 LOAD_FAST                2 (e)
+             72 FORMAT_VALUE             0
+             74 BUILD_STRING             4
+             76 CALL_METHOD              1
+             78 POP_TOP
+
+253          80 POP_BLOCK
+             82 POP_EXCEPT
+             84 CALL_FINALLY             4 (to 90)
+             86 LOAD_CONST               1 (False)
+             88 RETURN_VALUE
+        >>   90 LOAD_CONST               0 (None)
+             92 STORE_FAST               2 (e)
+             94 DELETE_FAST              2 (e)
+             96 END_FINALLY
+             98 POP_EXCEPT
+            100 JUMP_FORWARD             2 (to 104)
+        >>  102 END_FINALLY
+        >>  104 LOAD_CONST               0 (None)
+            106 RETURN_VALUE

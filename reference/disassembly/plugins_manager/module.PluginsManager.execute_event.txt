@@ -1,0 +1,37 @@
+args: ('cls', 'event_type')
+consts: [None]
+693           0 LOAD_FAST                1 (event_type)
+              2 POP_JUMP_IF_FALSE       60
+
+694           4 LOAD_GLOBAL              0 (list)
+              6 LOAD_FAST                0 (cls)
+              8 LOAD_ATTR                1 (_plugins)
+             10 LOAD_METHOD              2 (values)
+             12 CALL_METHOD              0
+             14 CALL_FUNCTION            1
+             16 GET_ITER
+        >>   18 FOR_ITER                40 (to 60)
+             20 STORE_FAST               2 (plugin_instance)
+
+695          22 LOAD_FAST                2 (plugin_instance)
+             24 POP_JUMP_IF_FALSE       18
+             26 LOAD_FAST                2 (plugin_instance)
+             28 LOAD_ATTR                3 (enabled)
+             30 POP_JUMP_IF_FALSE       18
+             32 LOAD_FAST                2 (plugin_instance)
+             34 LOAD_ATTR                4 (error_message)
+             36 POP_JUMP_IF_TRUE        18
+
+696          38 LOAD_FAST                0 (cls)
+             40 LOAD_METHOD              5 (_safe_execute)
+             42 LOAD_FAST                2 (plugin_instance)
+             44 LOAD_GLOBAL              6 (PluginsConstants)
+             46 LOAD_ATTR                7 (ON_APP_EVENT)
+             48 LOAD_GLOBAL              8 (AppEvent)
+             50 LOAD_FAST                1 (event_type)
+             52 CALL_FUNCTION            1
+             54 CALL_METHOD              3
+             56 POP_TOP
+             58 JUMP_ABSOLUTE           18
+        >>   60 LOAD_CONST               0 (None)
+             62 RETURN_VALUE

@@ -1,0 +1,20 @@
+args: ('.0',)
+consts: ["'", "' at message offset ", None]
+261           0 LOAD_FAST                0 (.0)
+        >>    2 FOR_ITER                26 (to 30)
+
+262           4 UNPACK_SEQUENCE          2
+              6 STORE_FAST               1 (marker_str)
+              8 STORE_FAST               2 (start_pos)
+             10 LOAD_CONST               0 ("'")
+             12 LOAD_FAST                1 (marker_str)
+             14 FORMAT_VALUE             0
+             16 LOAD_CONST               1 ("' at message offset ")
+             18 LOAD_FAST                2 (start_pos)
+             20 FORMAT_VALUE             0
+             22 BUILD_STRING             4
+             24 YIELD_VALUE
+             26 POP_TOP
+             28 JUMP_ABSOLUTE            2
+        >>   30 LOAD_CONST               2 (None)
+             32 RETURN_VALUE

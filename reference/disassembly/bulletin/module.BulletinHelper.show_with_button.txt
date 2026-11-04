@@ -1,0 +1,21 @@
+args: ('cls', 'text', 'icon_res_id', 'button_text', 'on_click', 'fragment', 'duration')
+consts: ['\n        Shows a bulletin with an icon, text, and a button.\n        :param text: The main message.\n        :param icon_res_id: The R.raw.xxx resource ID for the Lottie animation. Can be 0 for no icon.\n        :param button_text: Text for the button.\n        :param on_click: Callable to execute when the button is clicked.\n        :param fragment: Optional BaseFragment to attach the bulletin to.\n        :param duration: Duration to show the bulletin (e.g., Bulletin.DURATION_SHORT, Bulletin.DURATION_LONG).\n        ', 'BulletinHelper.show_with_button.<locals>._task', None]
+126           0 LOAD_CLOSURE             0 (button_text)
+              2 LOAD_CLOSURE             1 (cls)
+              4 LOAD_CLOSURE             2 (duration)
+              6 LOAD_CLOSURE             3 (fragment)
+              8 LOAD_CLOSURE             4 (icon_res_id)
+             10 LOAD_CLOSURE             5 (on_click)
+             12 LOAD_CLOSURE             6 (text)
+             14 BUILD_TUPLE              7
+             16 LOAD_CONST               1 (<code object _task at 0x000001C8104D5190, file "bulletin.py", line 126>)
+             18 LOAD_CONST               2 ('BulletinHelper.show_with_button.<locals>._task')
+             20 MAKE_FUNCTION            8 (closure)
+             22 STORE_FAST               7 (_task)
+
+132          24 LOAD_GLOBAL              0 (run_on_ui_thread)
+             26 LOAD_FAST                7 (_task)
+             28 CALL_FUNCTION            1
+             30 POP_TOP
+             32 LOAD_CONST               3 (None)
+             34 RETURN_VALUE

@@ -1,0 +1,51 @@
+args: ()
+consts: [None]
+151           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+152          14 LOAD_GLOBAL              1 (Runnable)
+             16 LOAD_DEREF               3 (on_undo)
+             18 CALL_FUNCTION            1
+             20 STORE_FAST               2 (undo_runnable)
+
+153          22 LOAD_DEREF               2 (on_action)
+             24 POP_JUMP_IF_FALSE       34
+             26 LOAD_GLOBAL              1 (Runnable)
+             28 LOAD_DEREF               2 (on_action)
+             30 CALL_FUNCTION            1
+             32 JUMP_FORWARD             2 (to 36)
+        >>   34 LOAD_CONST               0 (None)
+        >>   36 STORE_FAST               3 (action_runnable)
+
+155          38 LOAD_DEREF               4 (subtitle)
+             40 POP_JUMP_IF_FALSE       60
+
+156          42 LOAD_FAST                0 (factory)
+             44 LOAD_METHOD              2 (createUndoBulletin)
+             46 LOAD_DEREF               5 (text)
+             48 LOAD_DEREF               4 (subtitle)
+             50 LOAD_FAST                2 (undo_runnable)
+             52 LOAD_FAST                3 (action_runnable)
+             54 CALL_METHOD              4
+             56 STORE_FAST               4 (b)
+             58 JUMP_FORWARD            14 (to 74)
+
+158     >>   60 LOAD_FAST                0 (factory)
+             62 LOAD_METHOD              2 (createUndoBulletin)
+             64 LOAD_DEREF               5 (text)
+             66 LOAD_FAST                2 (undo_runnable)
+             68 LOAD_FAST                3 (action_runnable)
+             70 CALL_METHOD              3
+             72 STORE_FAST               4 (b)
+
+159     >>   74 LOAD_FAST                4 (b)
+             76 LOAD_METHOD              3 (show)
+             78 CALL_METHOD              0
+             80 POP_TOP
+             82 LOAD_CONST               0 (None)
+             84 RETURN_VALUE

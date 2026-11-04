@@ -1,0 +1,1030 @@
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('Callable', 'Optional', 'Tuple'))
+              4 IMPORT_NAME              0 (typing)
+              6 IMPORT_FROM              1 (Callable)
+              8 STORE_NAME               1 (Callable)
+             10 IMPORT_FROM              2 (Optional)
+             12 STORE_NAME               2 (Optional)
+             14 IMPORT_FROM              3 (Tuple)
+             16 STORE_NAME               3 (Tuple)
+             18 POP_TOP
+
+  3          20 LOAD_CONST               0 (0)
+             22 LOAD_CONST               2 (('R',))
+             24 IMPORT_NAME              4 (android_utils)
+             26 IMPORT_FROM              5 (R)
+             28 STORE_NAME               6 (Runnable)
+             30 POP_TOP
+
+  4          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               3 (('run_on_ui_thread',))
+             36 IMPORT_NAME              4 (android_utils)
+             38 IMPORT_FROM              7 (run_on_ui_thread)
+             40 STORE_NAME               7 (run_on_ui_thread)
+             42 POP_TOP
+
+  5          44 LOAD_CONST               0 (0)
+             46 LOAD_CONST               4 (('get_last_fragment',))
+             48 IMPORT_NAME              8 (client_utils)
+             50 IMPORT_FROM              9 (get_last_fragment)
+             52 STORE_NAME               9 (get_last_fragment)
+             54 POP_TOP
+
+  6          56 LOAD_CONST               0 (0)
+             58 LOAD_CONST               5 (('LocaleController', 'R'))
+             60 IMPORT_NAME             10 (org.telegram.messenger)
+             62 IMPORT_FROM             11 (LocaleController)
+             64 STORE_NAME              11 (LocaleController)
+             66 IMPORT_FROM              5 (R)
+             68 STORE_NAME               5 (R)
+             70 POP_TOP
+
+  7          72 LOAD_CONST               0 (0)
+             74 LOAD_CONST               6 (('BaseFragment', 'Theme'))
+             76 IMPORT_NAME             12 (org.telegram.ui.ActionBar)
+             78 IMPORT_FROM             13 (BaseFragment)
+             80 STORE_NAME              13 (BaseFragment)
+             82 IMPORT_FROM             14 (Theme)
+             84 STORE_NAME              14 (Theme)
+             86 POP_TOP
+
+  8          88 LOAD_CONST               0 (0)
+             90 LOAD_CONST               7 (('BulletinFactory', 'Bulletin'))
+             92 IMPORT_NAME             15 (org.telegram.ui.Components)
+             94 IMPORT_FROM             16 (BulletinFactory)
+             96 STORE_NAME              16 (BulletinFactory)
+             98 IMPORT_FROM             17 (Bulletin)
+            100 STORE_NAME              17 (Bulletin)
+            102 POP_TOP
+
+ 11         104 LOAD_BUILD_CLASS
+            106 LOAD_CONST               8 (<code object BulletinHelper at 0x000001C8104D5BE0, file "bulletin.py", line 11>)
+            108 LOAD_CONST               9 ('BulletinHelper')
+            110 MAKE_FUNCTION            0
+            112 LOAD_CONST               9 ('BulletinHelper')
+            114 CALL_FUNCTION            2
+            116 STORE_NAME              18 (BulletinHelper)
+            118 LOAD_CONST              10 (None)
+            120 RETURN_VALUE
+
+Disassembly of <code object BulletinHelper at 0x000001C8104D5BE0, file "bulletin.py", line 11>:
+ 11           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('BulletinHelper')
+              6 STORE_NAME               2 (__qualname__)
+
+ 12           8 LOAD_CONST               1 ('\n    A helper class to easily show various types of Bulletins from Python.\n    Wraps common functionalities of org.telegram.ui.Components.BulletinFactory.\n    ')
+             10 STORE_NAME               3 (__doc__)
+
+ 17          12 LOAD_CONST               2 (1500)
+             14 STORE_NAME               4 (DURATION_SHORT)
+
+ 18          16 LOAD_CONST               3 (2750)
+             18 STORE_NAME               5 (DURATION_LONG)
+
+ 19          20 LOAD_CONST               4 (5000)
+             22 STORE_NAME               6 (DURATION_PROLONG)
+
+ 21          24 LOAD_NAME                7 (classmethod)
+
+ 22          26 LOAD_CONST              42 ((None,))
+             28 LOAD_NAME                8 (Optional)
+             30 LOAD_NAME                9 (BaseFragment)
+             32 BINARY_SUBSCR
+             34 LOAD_NAME               10 (Tuple)
+
+ 23          36 LOAD_NAME               11 (BulletinFactory)
+             38 LOAD_NAME                8 (Optional)
+             40 LOAD_NAME               12 (Theme)
+             42 LOAD_ATTR               13 (ResourcesProvider)
+             44 BINARY_SUBSCR
+             46 BUILD_TUPLE              2
+
+ 22          48 BINARY_SUBSCR
+             50 LOAD_CONST               6 (('fragment', 'return'))
+             52 BUILD_CONST_KEY_MAP      2
+             54 LOAD_CONST               7 (<code object _get_factory_and_provider at 0x000001C8104E60E0, file "bulletin.py", line 21>)
+             56 LOAD_CONST               8 ('BulletinHelper._get_factory_and_provider')
+             58 MAKE_FUNCTION            5 (defaults, annotations)
+             60 CALL_FUNCTION            1
+             62 STORE_NAME              14 (_get_factory_and_provider)
+
+ 42          64 LOAD_NAME                7 (classmethod)
+
+ 43          66 LOAD_CONST              43 ((None,))
+             68 LOAD_NAME               15 (str)
+             70 LOAD_NAME                8 (Optional)
+             72 LOAD_NAME                9 (BaseFragment)
+             74 BINARY_SUBSCR
+             76 LOAD_CONST               9 (('message', 'fragment'))
+             78 BUILD_CONST_KEY_MAP      2
+             80 LOAD_CONST              10 (<code object show_info at 0x000001C80EC9BC90, file "bulletin.py", line 42>)
+             82 LOAD_CONST              11 ('BulletinHelper.show_info')
+             84 MAKE_FUNCTION            5 (defaults, annotations)
+             86 CALL_FUNCTION            1
+             88 STORE_NAME              16 (show_info)
+
+ 53          90 LOAD_NAME                7 (classmethod)
+
+ 54          92 LOAD_CONST              44 ((None,))
+             94 LOAD_NAME               15 (str)
+             96 LOAD_NAME                8 (Optional)
+             98 LOAD_NAME                9 (BaseFragment)
+            100 BINARY_SUBSCR
+            102 LOAD_CONST               9 (('message', 'fragment'))
+            104 BUILD_CONST_KEY_MAP      2
+            106 LOAD_CONST              12 (<code object show_error at 0x000001C80EC9E030, file "bulletin.py", line 53>)
+            108 LOAD_CONST              13 ('BulletinHelper.show_error')
+            110 MAKE_FUNCTION            5 (defaults, annotations)
+            112 CALL_FUNCTION            1
+            114 STORE_NAME              17 (show_error)
+
+ 64         116 LOAD_NAME                7 (classmethod)
+
+ 65         118 LOAD_CONST              45 ((None,))
+            120 LOAD_NAME               15 (str)
+            122 LOAD_NAME                8 (Optional)
+            124 LOAD_NAME                9 (BaseFragment)
+            126 BINARY_SUBSCR
+            128 LOAD_CONST               9 (('message', 'fragment'))
+            130 BUILD_CONST_KEY_MAP      2
+            132 LOAD_CONST              14 (<code object show_success at 0x000001C80EC9E870, file "bulletin.py", line 64>)
+            134 LOAD_CONST              15 ('BulletinHelper.show_success')
+            136 MAKE_FUNCTION            5 (defaults, annotations)
+            138 CALL_FUNCTION            1
+            140 STORE_NAME              18 (show_success)
+
+ 75         142 LOAD_NAME                7 (classmethod)
+
+ 76         144 LOAD_CONST              46 ((None,))
+            146 LOAD_NAME               15 (str)
+            148 LOAD_NAME               19 (int)
+            150 LOAD_NAME                8 (Optional)
+            152 LOAD_NAME                9 (BaseFragment)
+            154 BINARY_SUBSCR
+            156 LOAD_CONST              16 (('text', 'icon_res_id', 'fragment'))
+            158 BUILD_CONST_KEY_MAP      3
+            160 LOAD_CONST              17 (<code object show_simple at 0x000001C8104D5030, file "bulletin.py", line 75>)
+            162 LOAD_CONST              18 ('BulletinHelper.show_simple')
+            164 MAKE_FUNCTION            5 (defaults, annotations)
+            166 CALL_FUNCTION            1
+            168 STORE_NAME              20 (show_simple)
+
+ 91         170 LOAD_NAME                7 (classmethod)
+
+ 92         172 LOAD_CONST              47 ((None,))
+            174 LOAD_NAME               15 (str)
+            176 LOAD_NAME               15 (str)
+            178 LOAD_NAME               19 (int)
+            180 LOAD_NAME                8 (Optional)
+            182 LOAD_NAME                9 (BaseFragment)
+            184 BINARY_SUBSCR
+            186 LOAD_CONST              19 (('title', 'subtitle', 'icon_res_id', 'fragment'))
+            188 BUILD_CONST_KEY_MAP      4
+            190 LOAD_CONST              20 (<code object show_two_line at 0x000001C8104D53A0, file "bulletin.py", line 91>)
+            192 LOAD_CONST              21 ('BulletinHelper.show_two_line')
+            194 MAKE_FUNCTION            5 (defaults, annotations)
+            196 CALL_FUNCTION            1
+            198 STORE_NAME              21 (show_two_line)
+
+108         200 LOAD_NAME                7 (classmethod)
+
+114         202 LOAD_CONST               5 (None)
+
+115         204 LOAD_NAME                6 (DURATION_PROLONG)
+
+109         206 BUILD_TUPLE              2
+
+110         208 LOAD_NAME               15 (str)
+
+111         210 LOAD_NAME               19 (int)
+
+112         212 LOAD_NAME               15 (str)
+
+113         214 LOAD_NAME                8 (Optional)
+            216 LOAD_NAME               22 (Callable)
+            218 BUILD_LIST               0
+            220 LOAD_CONST               5 (None)
+            222 BUILD_TUPLE              2
+            224 BINARY_SUBSCR
+            226 BINARY_SUBSCR
+
+114         228 LOAD_NAME                8 (Optional)
+            230 LOAD_NAME                9 (BaseFragment)
+            232 BINARY_SUBSCR
+
+115         234 LOAD_NAME               19 (int)
+
+109         236 LOAD_CONST              22 (('text', 'icon_res_id', 'button_text', 'on_click', 'fragment', 'duration'))
+            238 BUILD_CONST_KEY_MAP      6
+            240 LOAD_CONST              23 (<code object show_with_button at 0x000001C8104D5500, file "bulletin.py", line 108>)
+            242 LOAD_CONST              24 ('BulletinHelper.show_with_button')
+            244 MAKE_FUNCTION            5 (defaults, annotations)
+            246 CALL_FUNCTION            1
+            248 STORE_NAME              23 (show_with_button)
+
+134         250 LOAD_NAME                7 (classmethod)
+
+135         252 LOAD_CONST              48 ((None, None, None))
+
+136         254 LOAD_NAME               15 (str)
+
+137         256 LOAD_NAME               22 (Callable)
+            258 BUILD_LIST               0
+            260 LOAD_CONST               5 (None)
+            262 BUILD_TUPLE              2
+            264 BINARY_SUBSCR
+
+138         266 LOAD_NAME                8 (Optional)
+            268 LOAD_NAME               22 (Callable)
+            270 BUILD_LIST               0
+            272 LOAD_CONST               5 (None)
+            274 BUILD_TUPLE              2
+            276 BINARY_SUBSCR
+            278 BINARY_SUBSCR
+
+139         280 LOAD_NAME                8 (Optional)
+            282 LOAD_NAME               15 (str)
+            284 BINARY_SUBSCR
+
+140         286 LOAD_NAME                8 (Optional)
+            288 LOAD_NAME                9 (BaseFragment)
+            290 BINARY_SUBSCR
+
+135         292 LOAD_CONST              25 (('text', 'on_undo', 'on_action', 'subtitle', 'fragment'))
+            294 BUILD_CONST_KEY_MAP      5
+            296 LOAD_CONST              26 (<code object show_undo at 0x000001C8104D5710, file "bulletin.py", line 134>)
+            298 LOAD_CONST              27 ('BulletinHelper.show_undo')
+            300 MAKE_FUNCTION            5 (defaults, annotations)
+            302 CALL_FUNCTION            1
+            304 STORE_NAME              24 (show_undo)
+
+163         306 LOAD_NAME                7 (classmethod)
+
+164         308 LOAD_CONST              49 ((None, None))
+            310 LOAD_NAME                8 (Optional)
+            312 LOAD_NAME               15 (str)
+            314 BINARY_SUBSCR
+            316 LOAD_NAME                8 (Optional)
+            318 LOAD_NAME                9 (BaseFragment)
+            320 BINARY_SUBSCR
+            322 LOAD_CONST               9 (('message', 'fragment'))
+            324 BUILD_CONST_KEY_MAP      2
+            326 LOAD_CONST              28 (<code object show_copied_to_clipboard at 0x000001C8104D55B0, file "bulletin.py", line 163>)
+            328 LOAD_CONST              29 ('BulletinHelper.show_copied_to_clipboard')
+            330 MAKE_FUNCTION            5 (defaults, annotations)
+            332 CALL_FUNCTION            1
+            334 STORE_NAME              25 (show_copied_to_clipboard)
+
+178         336 LOAD_NAME                7 (classmethod)
+
+179         338 LOAD_CONST              50 ((False, None))
+            340 LOAD_NAME               26 (bool)
+            342 LOAD_NAME                8 (Optional)
+            344 LOAD_NAME                9 (BaseFragment)
+            346 BINARY_SUBSCR
+            348 LOAD_CONST              31 (('is_private_link_info', 'fragment'))
+            350 BUILD_CONST_KEY_MAP      2
+            352 LOAD_CONST              32 (<code object show_link_copied at 0x000001C8104D5920, file "bulletin.py", line 178>)
+            354 LOAD_CONST              33 ('BulletinHelper.show_link_copied')
+            356 MAKE_FUNCTION            5 (defaults, annotations)
+            358 CALL_FUNCTION            1
+            360 STORE_NAME              27 (show_link_copied)
+
+190         362 LOAD_NAME                7 (classmethod)
+
+191         364 LOAD_CONST              51 ((False, 1, None))
+            366 LOAD_NAME               26 (bool)
+            368 LOAD_NAME               19 (int)
+
+192         370 LOAD_NAME                8 (Optional)
+            372 LOAD_NAME                9 (BaseFragment)
+            374 BINARY_SUBSCR
+
+191         376 LOAD_CONST              35 (('is_video', 'amount', 'fragment'))
+            378 BUILD_CONST_KEY_MAP      3
+            380 LOAD_CONST              36 (<code object show_file_saved_to_gallery at 0x000001C8104D5A80, file "bulletin.py", line 190>)
+            382 LOAD_CONST              37 ('BulletinHelper.show_file_saved_to_gallery')
+            384 MAKE_FUNCTION            5 (defaults, annotations)
+            386 CALL_FUNCTION            1
+            388 STORE_NAME              28 (show_file_saved_to_gallery)
+
+208         390 LOAD_NAME                7 (classmethod)
+
+209         392 LOAD_CONST              52 (('UNKNOWN', 1, None))
+            394 LOAD_NAME               15 (str)
+            396 LOAD_NAME               19 (int)
+
+210         398 LOAD_NAME                8 (Optional)
+            400 LOAD_NAME                9 (BaseFragment)
+            402 BINARY_SUBSCR
+
+209         404 LOAD_CONST              39 (('file_type_enum_name', 'amount', 'fragment'))
+            406 BUILD_CONST_KEY_MAP      3
+            408 LOAD_CONST              40 (<code object show_file_saved_to_downloads at 0x000001C8104D59D0, file "bulletin.py", line 208>)
+            410 LOAD_CONST              41 ('BulletinHelper.show_file_saved_to_downloads')
+            412 MAKE_FUNCTION            5 (defaults, annotations)
+            414 CALL_FUNCTION            1
+            416 STORE_NAME              29 (show_file_saved_to_downloads)
+            418 LOAD_CONST               5 (None)
+            420 RETURN_VALUE
+
+Disassembly of <code object _get_factory_and_provider at 0x000001C8104E60E0, file "bulletin.py", line 21>:
+ 29           0 LOAD_FAST                1 (fragment)
+              2 POP_JUMP_IF_FALSE       22
+
+ 30           4 LOAD_GLOBAL              0 (BulletinFactory)
+              6 LOAD_METHOD              1 (of)
+              8 LOAD_FAST                1 (fragment)
+             10 CALL_METHOD              1
+             12 LOAD_FAST                1 (fragment)
+             14 LOAD_METHOD              2 (getResourceProvider)
+             16 CALL_METHOD              0
+             18 BUILD_TUPLE              2
+             20 RETURN_VALUE
+
+ 32     >>   22 LOAD_GLOBAL              3 (get_last_fragment)
+             24 CALL_FUNCTION            0
+             26 STORE_FAST               2 (safe_fragment)
+
+ 33          28 LOAD_FAST                2 (safe_fragment)
+             30 POP_JUMP_IF_FALSE       98
+
+ 34          32 LOAD_FAST                2 (safe_fragment)
+             34 LOAD_METHOD              2 (getResourceProvider)
+             36 CALL_METHOD              0
+             38 STORE_FAST               3 (provider)
+
+ 35          40 LOAD_FAST                2 (safe_fragment)
+             42 LOAD_ATTR                4 (visibleDialog)
+             44 LOAD_CONST               1 (None)
+             46 COMPARE_OP               9 (is not)
+             48 POP_JUMP_IF_FALSE       84
+             50 LOAD_GLOBAL              5 (isinstance)
+             52 LOAD_FAST                2 (safe_fragment)
+             54 LOAD_ATTR                4 (visibleDialog)
+
+ 36          56 LOAD_GLOBAL              6 (Bulletin)
+             58 LOAD_ATTR                7 (BottomSheet)
+
+ 35          60 CALL_FUNCTION            2
+             62 POP_JUMP_IF_FALSE       84
+
+ 37          64 LOAD_GLOBAL              0 (BulletinFactory)
+             66 LOAD_METHOD              1 (of)
+             68 LOAD_FAST                2 (safe_fragment)
+             70 LOAD_ATTR                4 (visibleDialog)
+             72 LOAD_ATTR                8 (container)
+             74 LOAD_FAST                3 (provider)
+             76 CALL_METHOD              2
+             78 LOAD_FAST                3 (provider)
+             80 BUILD_TUPLE              2
+             82 RETURN_VALUE
+
+ 38     >>   84 LOAD_GLOBAL              0 (BulletinFactory)
+             86 LOAD_METHOD              1 (of)
+             88 LOAD_FAST                2 (safe_fragment)
+             90 CALL_METHOD              1
+             92 LOAD_FAST                3 (provider)
+             94 BUILD_TUPLE              2
+             96 RETURN_VALUE
+
+ 40     >>   98 LOAD_GLOBAL              0 (BulletinFactory)
+            100 LOAD_METHOD              9 (global_)
+            102 CALL_METHOD              0
+            104 LOAD_CONST               1 (None)
+            106 BUILD_TUPLE              2
+            108 RETURN_VALUE
+
+Disassembly of <code object show_info at 0x000001C80EC9BC90, file "bulletin.py", line 42>:
+ 46           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (message)
+              6 BUILD_TUPLE              3
+              8 LOAD_CONST               1 (<code object _task at 0x000001C8104E6030, file "bulletin.py", line 46>)
+             10 LOAD_CONST               2 ('BulletinHelper.show_info.<locals>._task')
+             12 MAKE_FUNCTION            8 (closure)
+             14 STORE_FAST               3 (_task)
+
+ 51          16 LOAD_GLOBAL              0 (run_on_ui_thread)
+             18 LOAD_FAST                3 (_task)
+             20 CALL_FUNCTION            1
+             22 POP_TOP
+             24 LOAD_CONST               3 (None)
+             26 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104E6030, file "bulletin.py", line 46>:
+ 47           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+ 48          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createSimpleBulletin)
+             18 LOAD_GLOBAL              2 (R)
+             20 LOAD_ATTR                3 (raw)
+             22 LOAD_ATTR                4 (info)
+             24 LOAD_DEREF               2 (message)
+             26 CALL_METHOD              2
+             28 STORE_FAST               2 (b)
+
+ 49          30 LOAD_FAST                2 (b)
+             32 LOAD_METHOD              5 (show)
+             34 CALL_METHOD              0
+             36 POP_TOP
+             38 LOAD_CONST               0 (None)
+             40 RETURN_VALUE
+
+Disassembly of <code object show_error at 0x000001C80EC9E030, file "bulletin.py", line 53>:
+ 57           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (message)
+              6 BUILD_TUPLE              3
+              8 LOAD_CONST               1 (<code object _task at 0x000001C80EC9BDF0, file "bulletin.py", line 57>)
+             10 LOAD_CONST               2 ('BulletinHelper.show_error.<locals>._task')
+             12 MAKE_FUNCTION            8 (closure)
+             14 STORE_FAST               3 (_task)
+
+ 62          16 LOAD_GLOBAL              0 (run_on_ui_thread)
+             18 LOAD_FAST                3 (_task)
+             20 CALL_FUNCTION            1
+             22 POP_TOP
+             24 LOAD_CONST               3 (None)
+             26 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C80EC9BDF0, file "bulletin.py", line 57>:
+ 58           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+ 59          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createErrorBulletin)
+             18 LOAD_DEREF               2 (message)
+             20 CALL_METHOD              1
+             22 STORE_FAST               2 (b)
+
+ 60          24 LOAD_FAST                2 (b)
+             26 LOAD_METHOD              2 (show)
+             28 CALL_METHOD              0
+             30 POP_TOP
+             32 LOAD_CONST               0 (None)
+             34 RETURN_VALUE
+
+Disassembly of <code object show_success at 0x000001C80EC9E870, file "bulletin.py", line 64>:
+ 68           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (message)
+              6 BUILD_TUPLE              3
+              8 LOAD_CONST               1 (<code object _task at 0x000001C80EC9E500, file "bulletin.py", line 68>)
+             10 LOAD_CONST               2 ('BulletinHelper.show_success.<locals>._task')
+             12 MAKE_FUNCTION            8 (closure)
+             14 STORE_FAST               3 (_task)
+
+ 73          16 LOAD_GLOBAL              0 (run_on_ui_thread)
+             18 LOAD_FAST                3 (_task)
+             20 CALL_FUNCTION            1
+             22 POP_TOP
+             24 LOAD_CONST               3 (None)
+             26 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C80EC9E500, file "bulletin.py", line 68>:
+ 69           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+ 70          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createSuccessBulletin)
+             18 LOAD_DEREF               2 (message)
+             20 CALL_METHOD              1
+             22 STORE_FAST               2 (b)
+
+ 71          24 LOAD_FAST                2 (b)
+             26 LOAD_METHOD              2 (show)
+             28 CALL_METHOD              0
+             30 POP_TOP
+             32 LOAD_CONST               0 (None)
+             34 RETURN_VALUE
+
+Disassembly of <code object show_simple at 0x000001C8104D5030, file "bulletin.py", line 75>:
+ 84           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (icon_res_id)
+              6 LOAD_CLOSURE             3 (text)
+              8 BUILD_TUPLE              4
+             10 LOAD_CONST               1 (<code object _task at 0x000001C8104D52F0, file "bulletin.py", line 84>)
+             12 LOAD_CONST               2 ('BulletinHelper.show_simple.<locals>._task')
+             14 MAKE_FUNCTION            8 (closure)
+             16 STORE_FAST               4 (_task)
+
+ 89          18 LOAD_GLOBAL              0 (run_on_ui_thread)
+             20 LOAD_FAST                4 (_task)
+             22 CALL_FUNCTION            1
+             24 POP_TOP
+             26 LOAD_CONST               3 (None)
+             28 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104D52F0, file "bulletin.py", line 84>:
+ 85           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+ 86          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createSimpleBulletin)
+             18 LOAD_DEREF               2 (icon_res_id)
+             20 LOAD_DEREF               3 (text)
+             22 CALL_METHOD              2
+             24 STORE_FAST               2 (b)
+
+ 87          26 LOAD_FAST                2 (b)
+             28 LOAD_METHOD              2 (show)
+             30 CALL_METHOD              0
+             32 POP_TOP
+             34 LOAD_CONST               0 (None)
+             36 RETURN_VALUE
+
+Disassembly of <code object show_two_line at 0x000001C8104D53A0, file "bulletin.py", line 91>:
+101           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (icon_res_id)
+              6 LOAD_CLOSURE             3 (subtitle)
+              8 LOAD_CLOSURE             4 (title)
+             10 BUILD_TUPLE              5
+             12 LOAD_CONST               1 (<code object _task at 0x000001C8104D50E0, file "bulletin.py", line 101>)
+             14 LOAD_CONST               2 ('BulletinHelper.show_two_line.<locals>._task')
+             16 MAKE_FUNCTION            8 (closure)
+             18 STORE_FAST               5 (_task)
+
+106          20 LOAD_GLOBAL              0 (run_on_ui_thread)
+             22 LOAD_FAST                5 (_task)
+             24 CALL_FUNCTION            1
+             26 POP_TOP
+             28 LOAD_CONST               3 (None)
+             30 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104D50E0, file "bulletin.py", line 101>:
+102           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+103          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createSimpleBulletin)
+             18 LOAD_DEREF               2 (icon_res_id)
+             20 LOAD_DEREF               4 (title)
+             22 LOAD_DEREF               3 (subtitle)
+             24 CALL_METHOD              3
+             26 STORE_FAST               2 (b)
+
+104          28 LOAD_FAST                2 (b)
+             30 LOAD_METHOD              2 (show)
+             32 CALL_METHOD              0
+             34 POP_TOP
+             36 LOAD_CONST               0 (None)
+             38 RETURN_VALUE
+
+Disassembly of <code object show_with_button at 0x000001C8104D5500, file "bulletin.py", line 108>:
+126           0 LOAD_CLOSURE             0 (button_text)
+              2 LOAD_CLOSURE             1 (cls)
+              4 LOAD_CLOSURE             2 (duration)
+              6 LOAD_CLOSURE             3 (fragment)
+              8 LOAD_CLOSURE             4 (icon_res_id)
+             10 LOAD_CLOSURE             5 (on_click)
+             12 LOAD_CLOSURE             6 (text)
+             14 BUILD_TUPLE              7
+             16 LOAD_CONST               1 (<code object _task at 0x000001C8104D5190, file "bulletin.py", line 126>)
+             18 LOAD_CONST               2 ('BulletinHelper.show_with_button.<locals>._task')
+             20 MAKE_FUNCTION            8 (closure)
+             22 STORE_FAST               7 (_task)
+
+132          24 LOAD_GLOBAL              0 (run_on_ui_thread)
+             26 LOAD_FAST                7 (_task)
+             28 CALL_FUNCTION            1
+             30 POP_TOP
+             32 LOAD_CONST               3 (None)
+             34 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104D5190, file "bulletin.py", line 126>:
+127           0 LOAD_DEREF               1 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               3 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+128          14 LOAD_DEREF               5 (on_click)
+             16 POP_JUMP_IF_FALSE       26
+             18 LOAD_GLOBAL              1 (Runnable)
+             20 LOAD_DEREF               5 (on_click)
+             22 CALL_FUNCTION            1
+             24 JUMP_FORWARD             2 (to 28)
+        >>   26 LOAD_CONST               0 (None)
+        >>   28 STORE_FAST               2 (runnable)
+
+129          30 LOAD_FAST                0 (factory)
+             32 LOAD_METHOD              2 (createSimpleBulletin)
+             34 LOAD_DEREF               4 (icon_res_id)
+             36 LOAD_DEREF               6 (text)
+             38 LOAD_DEREF               0 (button_text)
+             40 LOAD_DEREF               2 (duration)
+             42 LOAD_FAST                2 (runnable)
+             44 CALL_METHOD              5
+             46 STORE_FAST               3 (b)
+
+130          48 LOAD_FAST                3 (b)
+             50 LOAD_METHOD              3 (show)
+             52 CALL_METHOD              0
+             54 POP_TOP
+             56 LOAD_CONST               0 (None)
+             58 RETURN_VALUE
+
+Disassembly of <code object show_undo at 0x000001C8104D5710, file "bulletin.py", line 134>:
+150           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (on_action)
+              6 LOAD_CLOSURE             3 (on_undo)
+              8 LOAD_CLOSURE             4 (subtitle)
+             10 LOAD_CLOSURE             5 (text)
+             12 BUILD_TUPLE              6
+             14 LOAD_CONST               1 (<code object _task at 0x000001C8104D5450, file "bulletin.py", line 150>)
+             16 LOAD_CONST               2 ('BulletinHelper.show_undo.<locals>._task')
+             18 MAKE_FUNCTION            8 (closure)
+             20 STORE_FAST               6 (_task)
+
+161          22 LOAD_GLOBAL              0 (run_on_ui_thread)
+             24 LOAD_FAST                6 (_task)
+             26 CALL_FUNCTION            1
+             28 POP_TOP
+             30 LOAD_CONST               3 (None)
+             32 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104D5450, file "bulletin.py", line 150>:
+151           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+152          14 LOAD_GLOBAL              1 (Runnable)
+             16 LOAD_DEREF               3 (on_undo)
+             18 CALL_FUNCTION            1
+             20 STORE_FAST               2 (undo_runnable)
+
+153          22 LOAD_DEREF               2 (on_action)
+             24 POP_JUMP_IF_FALSE       34
+             26 LOAD_GLOBAL              1 (Runnable)
+             28 LOAD_DEREF               2 (on_action)
+             30 CALL_FUNCTION            1
+             32 JUMP_FORWARD             2 (to 36)
+        >>   34 LOAD_CONST               0 (None)
+        >>   36 STORE_FAST               3 (action_runnable)
+
+155          38 LOAD_DEREF               4 (subtitle)
+             40 POP_JUMP_IF_FALSE       60
+
+156          42 LOAD_FAST                0 (factory)
+             44 LOAD_METHOD              2 (createUndoBulletin)
+             46 LOAD_DEREF               5 (text)
+             48 LOAD_DEREF               4 (subtitle)
+             50 LOAD_FAST                2 (undo_runnable)
+             52 LOAD_FAST                3 (action_runnable)
+             54 CALL_METHOD              4
+             56 STORE_FAST               4 (b)
+             58 JUMP_FORWARD            14 (to 74)
+
+158     >>   60 LOAD_FAST                0 (factory)
+             62 LOAD_METHOD              2 (createUndoBulletin)
+             64 LOAD_DEREF               5 (text)
+             66 LOAD_FAST                2 (undo_runnable)
+             68 LOAD_FAST                3 (action_runnable)
+             70 CALL_METHOD              3
+             72 STORE_FAST               4 (b)
+
+159     >>   74 LOAD_FAST                4 (b)
+             76 LOAD_METHOD              3 (show)
+             78 CALL_METHOD              0
+             80 POP_TOP
+             82 LOAD_CONST               0 (None)
+             84 RETURN_VALUE
+
+Disassembly of <code object show_copied_to_clipboard at 0x000001C8104D55B0, file "bulletin.py", line 163>:
+166           0 LOAD_FAST                1 (message)
+              2 STORE_DEREF              1 (display_message)
+
+167           4 LOAD_DEREF               1 (display_message)
+              6 LOAD_CONST               1 (None)
+              8 COMPARE_OP               8 (is)
+             10 POP_JUMP_IF_FALSE       28
+
+168          12 LOAD_GLOBAL              0 (LocaleController)
+             14 LOAD_METHOD              1 (getString)
+             16 LOAD_CONST               2 ('TextCopied')
+             18 LOAD_GLOBAL              2 (R)
+             20 LOAD_ATTR                3 (string)
+             22 LOAD_ATTR                4 (TextCopied)
+             24 CALL_METHOD              2
+             26 STORE_DEREF              1 (display_message)
+
+170     >>   28 LOAD_CLOSURE             0 (cls)
+             30 LOAD_CLOSURE             1 (display_message)
+             32 LOAD_CLOSURE             2 (fragment)
+             34 BUILD_TUPLE              3
+             36 LOAD_CONST               3 (<code object _task at 0x000001C8104D5660, file "bulletin.py", line 170>)
+             38 LOAD_CONST               4 ('BulletinHelper.show_copied_to_clipboard.<locals>._task')
+             40 MAKE_FUNCTION            8 (closure)
+             42 STORE_FAST               3 (_task)
+
+176          44 LOAD_GLOBAL              5 (run_on_ui_thread)
+             46 LOAD_FAST                3 (_task)
+             48 CALL_FUNCTION            1
+             50 POP_TOP
+             52 LOAD_CONST               1 (None)
+             54 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104D5660, file "bulletin.py", line 170>:
+171           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               2 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (provider)
+
+172          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createCopyBulletin)
+             18 LOAD_DEREF               1 (display_message)
+             20 LOAD_FAST                1 (provider)
+             22 CALL_METHOD              2
+             24 STORE_FAST               2 (b)
+
+173          26 LOAD_GLOBAL              2 (isinstance)
+             28 LOAD_FAST                2 (b)
+             30 LOAD_GLOBAL              3 (Bulletin)
+             32 LOAD_ATTR                4 (EmptyBulletin)
+             34 CALL_FUNCTION            2
+             36 POP_JUMP_IF_TRUE        46
+
+174          38 LOAD_FAST                2 (b)
+             40 LOAD_METHOD              5 (show)
+             42 CALL_METHOD              0
+             44 POP_TOP
+        >>   46 LOAD_CONST               0 (None)
+             48 RETURN_VALUE
+
+Disassembly of <code object show_link_copied at 0x000001C8104D5920, file "bulletin.py", line 178>:
+182           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (is_private_link_info)
+              6 BUILD_TUPLE              3
+              8 LOAD_CONST               1 (<code object _task at 0x000001C8104D57C0, file "bulletin.py", line 182>)
+             10 LOAD_CONST               2 ('BulletinHelper.show_link_copied.<locals>._task')
+             12 MAKE_FUNCTION            8 (closure)
+             14 STORE_FAST               3 (_task)
+
+188          16 LOAD_GLOBAL              0 (run_on_ui_thread)
+             18 LOAD_FAST                3 (_task)
+             20 CALL_FUNCTION            1
+             22 POP_TOP
+             24 LOAD_CONST               3 (None)
+             26 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104D57C0, file "bulletin.py", line 182>:
+183           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+184          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createCopyLinkBulletin)
+             18 LOAD_DEREF               2 (is_private_link_info)
+             20 CALL_METHOD              1
+             22 STORE_FAST               2 (b)
+
+185          24 LOAD_GLOBAL              2 (isinstance)
+             26 LOAD_FAST                2 (b)
+             28 LOAD_GLOBAL              3 (Bulletin)
+             30 LOAD_ATTR                4 (EmptyBulletin)
+             32 CALL_FUNCTION            2
+             34 POP_JUMP_IF_TRUE        44
+
+186          36 LOAD_FAST                2 (b)
+             38 LOAD_METHOD              5 (show)
+             40 CALL_METHOD              0
+             42 POP_TOP
+        >>   44 LOAD_CONST               0 (None)
+             46 RETURN_VALUE
+
+Disassembly of <code object show_file_saved_to_gallery at 0x000001C8104D5A80, file "bulletin.py", line 190>:
+195           0 LOAD_CLOSURE             0 (amount)
+              2 LOAD_CLOSURE             1 (cls)
+              4 LOAD_CLOSURE             2 (fragment)
+              6 LOAD_CLOSURE             3 (is_video)
+              8 BUILD_TUPLE              4
+             10 LOAD_CONST               1 (<code object _task at 0x000001C8104D5870, file "bulletin.py", line 195>)
+             12 LOAD_CONST               2 ('BulletinHelper.show_file_saved_to_gallery.<locals>._task')
+             14 MAKE_FUNCTION            8 (closure)
+             16 STORE_FAST               4 (_task)
+
+206          18 LOAD_GLOBAL              0 (run_on_ui_thread)
+             20 LOAD_FAST                4 (_task)
+             22 CALL_FUNCTION            1
+             24 POP_TOP
+             26 LOAD_CONST               3 (None)
+             28 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104D5870, file "bulletin.py", line 195>:
+196           0 LOAD_DEREF               1 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               2 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (provider)
+
+198          14 LOAD_DEREF               3 (is_video)
+             16 POP_JUMP_IF_FALSE       44
+
+199          18 LOAD_DEREF               0 (amount)
+             20 LOAD_CONST               1 (1)
+             22 COMPARE_OP               4 (>)
+             24 POP_JUMP_IF_FALSE       34
+             26 LOAD_GLOBAL              1 (BulletinFactory)
+             28 LOAD_ATTR                2 (FileType)
+             30 LOAD_ATTR                3 (VIDEOS)
+             32 JUMP_FORWARD             6 (to 40)
+        >>   34 LOAD_GLOBAL              1 (BulletinFactory)
+             36 LOAD_ATTR                2 (FileType)
+             38 LOAD_ATTR                4 (VIDEO)
+        >>   40 STORE_FAST               2 (file_type_enum)
+             42 JUMP_FORWARD            24 (to 68)
+
+201     >>   44 LOAD_DEREF               0 (amount)
+             46 LOAD_CONST               1 (1)
+             48 COMPARE_OP               4 (>)
+             50 POP_JUMP_IF_FALSE       60
+             52 LOAD_GLOBAL              1 (BulletinFactory)
+             54 LOAD_ATTR                2 (FileType)
+             56 LOAD_ATTR                5 (PHOTOS)
+             58 JUMP_FORWARD             6 (to 66)
+        >>   60 LOAD_GLOBAL              1 (BulletinFactory)
+             62 LOAD_ATTR                2 (FileType)
+             64 LOAD_ATTR                6 (PHOTO)
+        >>   66 STORE_FAST               2 (file_type_enum)
+
+203     >>   68 LOAD_FAST                0 (factory)
+             70 LOAD_METHOD              7 (createDownloadBulletin)
+             72 LOAD_FAST                2 (file_type_enum)
+             74 LOAD_DEREF               0 (amount)
+             76 LOAD_FAST                1 (provider)
+             78 CALL_METHOD              3
+             80 STORE_FAST               3 (b)
+
+204          82 LOAD_FAST                3 (b)
+             84 LOAD_METHOD              8 (show)
+             86 CALL_METHOD              0
+             88 POP_TOP
+             90 LOAD_CONST               0 (None)
+             92 RETURN_VALUE
+
+Disassembly of <code object show_file_saved_to_downloads at 0x000001C8104D59D0, file "bulletin.py", line 208>:
+218           0 LOAD_CLOSURE             0 (amount)
+              2 LOAD_CLOSURE             1 (cls)
+              4 LOAD_CLOSURE             2 (file_type_enum_name)
+              6 LOAD_CLOSURE             3 (fragment)
+              8 BUILD_TUPLE              4
+             10 LOAD_CONST               1 (<code object _task at 0x000001C8104D5B30, file "bulletin.py", line 218>)
+             12 LOAD_CONST               2 ('BulletinHelper.show_file_saved_to_downloads.<locals>._task')
+             14 MAKE_FUNCTION            8 (closure)
+             16 STORE_FAST               4 (_task)
+
+238          18 LOAD_GLOBAL              0 (run_on_ui_thread)
+             20 LOAD_FAST                4 (_task)
+             22 CALL_FUNCTION            1
+             24 POP_TOP
+             26 LOAD_CONST               3 (None)
+             28 RETURN_VALUE
+
+Disassembly of <code object _task at 0x000001C8104D5B30, file "bulletin.py", line 218>:
+219           0 LOAD_DEREF               1 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               3 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (provider)
+
+220          14 SETUP_FINALLY           84 (to 100)
+
+221          16 LOAD_GLOBAL              1 (BulletinFactory)
+             18 LOAD_ATTR                2 (FileType)
+             20 STORE_FAST               2 (file_type_java_class)
+
+222          22 LOAD_GLOBAL              3 (getattr)
+             24 LOAD_FAST                2 (file_type_java_class)
+             26 LOAD_DEREF               2 (file_type_enum_name)
+             28 LOAD_METHOD              4 (upper)
+             30 CALL_METHOD              0
+             32 CALL_FUNCTION            2
+             34 STORE_FAST               3 (file_type_enum)
+
+224          36 LOAD_DEREF               0 (amount)
+             38 LOAD_CONST               1 (1)
+             40 COMPARE_OP               4 (>)
+             42 POP_JUMP_IF_FALSE       96
+
+225          44 LOAD_FAST                3 (file_type_enum)
+             46 LOAD_METHOD              5 (name)
+             48 CALL_METHOD              0
+             50 LOAD_CONST               2 ('S')
+             52 BINARY_ADD
+             54 STORE_FAST               4 (plural_name)
+
+226          56 LOAD_GLOBAL              6 (hasattr)
+             58 LOAD_FAST                2 (file_type_java_class)
+             60 LOAD_FAST                4 (plural_name)
+             62 CALL_FUNCTION            2
+             64 POP_JUMP_IF_FALSE       96
+
+227          66 LOAD_FAST                3 (file_type_enum)
+             68 LOAD_METHOD              7 (getText)
+             70 LOAD_CONST               3 (2)
+             72 CALL_METHOD              1
+             74 LOAD_FAST                3 (file_type_enum)
+             76 LOAD_METHOD              7 (getText)
+             78 LOAD_CONST               1 (1)
+             80 CALL_METHOD              1
+             82 COMPARE_OP               3 (!=)
+
+226          84 POP_JUMP_IF_FALSE       96
+
+228          86 LOAD_GLOBAL              3 (getattr)
+             88 LOAD_FAST                2 (file_type_java_class)
+             90 LOAD_FAST                4 (plural_name)
+             92 CALL_FUNCTION            2
+             94 STORE_FAST               3 (file_type_enum)
+        >>   96 POP_BLOCK
+             98 JUMP_FORWARD            44 (to 144)
+
+230     >>  100 DUP_TOP
+            102 LOAD_GLOBAL              8 (AttributeError)
+            104 COMPARE_OP              10 (exception match)
+            106 POP_JUMP_IF_FALSE      142
+            108 POP_TOP
+            110 POP_TOP
+            112 POP_TOP
+
+231         114 LOAD_GLOBAL              1 (BulletinFactory)
+            116 LOAD_ATTR                2 (FileType)
+            118 LOAD_ATTR                9 (UNKNOWN)
+            120 STORE_FAST               3 (file_type_enum)
+
+232         122 LOAD_DEREF               0 (amount)
+            124 LOAD_CONST               1 (1)
+            126 COMPARE_OP               4 (>)
+            128 POP_JUMP_IF_FALSE      138
+
+233         130 LOAD_GLOBAL              1 (BulletinFactory)
+            132 LOAD_ATTR                2 (FileType)
+            134 LOAD_ATTR               10 (UNKNOWNS)
+            136 STORE_FAST               3 (file_type_enum)
+        >>  138 POP_EXCEPT
+            140 JUMP_FORWARD             2 (to 144)
+        >>  142 END_FINALLY
+
+235     >>  144 LOAD_FAST                0 (factory)
+            146 LOAD_METHOD             11 (createDownloadBulletin)
+            148 LOAD_FAST                3 (file_type_enum)
+            150 LOAD_DEREF               0 (amount)
+            152 LOAD_FAST                1 (provider)
+            154 CALL_METHOD              3
+            156 STORE_FAST               5 (b)
+
+236         158 LOAD_FAST                5 (b)
+            160 LOAD_METHOD             12 (show)
+            162 CALL_METHOD              0
+            164 POP_TOP
+            166 LOAD_CONST               0 (None)
+            168 RETURN_VALUE

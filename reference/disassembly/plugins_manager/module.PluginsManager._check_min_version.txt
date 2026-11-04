@@ -1,0 +1,79 @@
+args: ('cls', 'metadata')
+consts: [None, 'Plugin requires app version ', ' or higher. Current version is ', '.', ('message', 'plugin_id'), 'Invalid version format. Current: ', ', Required: ']
+ 98           0 LOAD_GLOBAL              0 (BuildVars)
+              2 LOAD_ATTR                1 (BUILD_VERSION_STRING)
+              4 STORE_FAST               2 (current_version)
+
+ 99           6 LOAD_FAST                1 (metadata)
+              8 LOAD_ATTR                2 (min_version)
+             10 POP_JUMP_IF_TRUE        16
+
+100          12 LOAD_CONST               0 (None)
+             14 RETURN_VALUE
+
+102     >>   16 SETUP_FINALLY           60 (to 78)
+
+103          18 LOAD_GLOBAL              3 (version)
+             20 LOAD_METHOD              4 (parse)
+             22 LOAD_FAST                2 (current_version)
+             24 CALL_METHOD              1
+             26 LOAD_GLOBAL              3 (version)
+             28 LOAD_METHOD              4 (parse)
+             30 LOAD_FAST                1 (metadata)
+             32 LOAD_ATTR                2 (min_version)
+             34 CALL_METHOD              1
+             36 COMPARE_OP               0 (<)
+             38 POP_JUMP_IF_FALSE       74
+
+104          40 LOAD_CONST               1 ('Plugin requires app version ')
+             42 LOAD_FAST                1 (metadata)
+             44 LOAD_ATTR                2 (min_version)
+             46 FORMAT_VALUE             0
+             48 LOAD_CONST               2 (' or higher. Current version is ')
+             50 LOAD_FAST                2 (current_version)
+             52 FORMAT_VALUE             0
+             54 LOAD_CONST               3 ('.')
+             56 BUILD_STRING             5
+             58 STORE_FAST               3 (reason)
+
+105          60 LOAD_GLOBAL              5 (PluginError)
+             62 LOAD_FAST                3 (reason)
+             64 LOAD_FAST                1 (metadata)
+             66 LOAD_ATTR                6 (id)
+             68 LOAD_CONST               4 (('message', 'plugin_id'))
+             70 CALL_FUNCTION_KW         2
+             72 RAISE_VARARGS            1
+        >>   74 POP_BLOCK
+             76 JUMP_FORWARD            54 (to 132)
+
+106     >>   78 DUP_TOP
+             80 LOAD_GLOBAL              3 (version)
+             82 LOAD_ATTR                7 (InvalidVersion)
+             84 COMPARE_OP              10 (exception match)
+             86 POP_JUMP_IF_FALSE      130
+             88 POP_TOP
+             90 POP_TOP
+             92 POP_TOP
+
+107          94 LOAD_CONST               5 ('Invalid version format. Current: ')
+             96 LOAD_FAST                2 (current_version)
+             98 FORMAT_VALUE             0
+            100 LOAD_CONST               6 (', Required: ')
+            102 LOAD_FAST                1 (metadata)
+            104 LOAD_ATTR                2 (min_version)
+            106 FORMAT_VALUE             0
+            108 BUILD_STRING             4
+            110 STORE_FAST               3 (reason)
+
+108         112 LOAD_GLOBAL              5 (PluginError)
+            114 LOAD_FAST                3 (reason)
+            116 LOAD_FAST                1 (metadata)
+            118 LOAD_ATTR                6 (id)
+            120 LOAD_CONST               4 (('message', 'plugin_id'))
+            122 CALL_FUNCTION_KW         2
+            124 RAISE_VARARGS            1
+            126 POP_EXCEPT
+            128 JUMP_FORWARD             2 (to 132)
+        >>  130 END_FINALLY
+        >>  132 LOAD_CONST               0 (None)
+            134 RETURN_VALUE

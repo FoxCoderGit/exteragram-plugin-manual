@@ -1,0 +1,968 @@
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('Any', 'Optional'))
+              4 IMPORT_NAME              0 (typing)
+              6 IMPORT_FROM              1 (Any)
+              8 STORE_NAME               1 (Any)
+             10 IMPORT_FROM              2 (Optional)
+             12 STORE_NAME               2 (Optional)
+             14 POP_TOP
+
+  3          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               2 (('dynamic_proxy', 'static_proxy', 'cast', 'jint', 'jvoid', 'jarray', 'Override'))
+             20 IMPORT_NAME              3 (java)
+             22 IMPORT_FROM              4 (dynamic_proxy)
+             24 STORE_NAME               4 (dynamic_proxy)
+             26 IMPORT_FROM              5 (static_proxy)
+             28 STORE_NAME               5 (static_proxy)
+             30 IMPORT_FROM              6 (cast)
+             32 STORE_NAME               6 (cast)
+             34 IMPORT_FROM              7 (jint)
+             36 STORE_NAME               7 (jint)
+             38 IMPORT_FROM              8 (jvoid)
+             40 STORE_NAME               8 (jvoid)
+             42 IMPORT_FROM              9 (jarray)
+             44 STORE_NAME               9 (jarray)
+             46 IMPORT_FROM             10 (Override)
+             48 STORE_NAME              10 (Override)
+             50 POP_TOP
+
+  4          52 LOAD_CONST               0 (0)
+             54 LOAD_CONST               3 (('Object',))
+             56 IMPORT_NAME             11 (java.lang)
+             58 IMPORT_FROM             12 (Object)
+             60 STORE_NAME              12 (Object)
+             62 POP_TOP
+
+  5          64 LOAD_CONST               0 (0)
+             66 LOAD_CONST               4 (('ArrayList',))
+             68 IMPORT_NAME             13 (java.util)
+             70 IMPORT_FROM             14 (ArrayList)
+             72 STORE_NAME              14 (ArrayList)
+             74 POP_TOP
+
+  6          76 LOAD_CONST               0 (0)
+             78 LOAD_CONST               5 (('AccountInstance', 'MediaController', 'R', 'Utilities', 'DispatchQueue', 'UserConfig', 'NotificationCenter'))
+             80 IMPORT_NAME             15 (org.telegram.messenger)
+             82 IMPORT_FROM             16 (AccountInstance)
+             84 STORE_NAME              16 (AccountInstance)
+             86 IMPORT_FROM             17 (MediaController)
+             88 STORE_NAME              17 (MediaController)
+             90 IMPORT_FROM             18 (R)
+             92 STORE_NAME              18 (R)
+             94 IMPORT_FROM             19 (Utilities)
+             96 STORE_NAME              19 (Utilities)
+             98 IMPORT_FROM             20 (DispatchQueue)
+            100 STORE_NAME              20 (DispatchQueue)
+            102 IMPORT_FROM             21 (UserConfig)
+            104 STORE_NAME              21 (UserConfig)
+            106 IMPORT_FROM             22 (NotificationCenter)
+            108 STORE_NAME              22 (NotificationCenter)
+            110 POP_TOP
+
+  8         112 LOAD_CONST               0 (0)
+            114 LOAD_CONST               6 (('RequestDelegate', 'TLRPC', 'TLObject'))
+            116 IMPORT_NAME             23 (org.telegram.tgnet)
+            118 IMPORT_FROM             24 (RequestDelegate)
+            120 STORE_NAME              24 (RequestDelegate)
+            122 IMPORT_FROM             25 (TLRPC)
+            124 STORE_NAME              25 (TLRPC)
+            126 IMPORT_FROM             26 (TLObject)
+            128 STORE_NAME              26 (TLObject)
+            130 POP_TOP
+
+  9         132 LOAD_CONST               0 (0)
+            134 LOAD_CONST               7 (('LaunchActivity',))
+            136 IMPORT_NAME             27 (org.telegram.ui)
+            138 IMPORT_FROM             28 (LaunchActivity)
+            140 STORE_NAME              28 (LaunchActivity)
+            142 POP_TOP
+
+ 11         144 LOAD_CONST               0 (0)
+            146 LOAD_CONST               8 (('run_on_ui_thread', 'log', 'R'))
+            148 IMPORT_NAME             29 (android_utils)
+            150 IMPORT_FROM             30 (run_on_ui_thread)
+            152 STORE_NAME              30 (run_on_ui_thread)
+            154 IMPORT_FROM             31 (log)
+            156 STORE_NAME              31 (log)
+            158 IMPORT_FROM             18 (R)
+            160 STORE_NAME              32 (Runnable)
+            162 POP_TOP
+
+ 13         164 LOAD_CONST               9 ('stageQueue')
+            166 STORE_NAME              33 (STAGE_QUEUE)
+
+ 14         168 LOAD_CONST              10 ('globalQueue')
+            170 STORE_NAME              34 (GLOBAL_QUEUE)
+
+ 15         172 LOAD_CONST              11 ('cacheClearQueue')
+            174 STORE_NAME              35 (CACHE_CLEAR_QUEUE)
+
+ 16         176 LOAD_CONST              12 ('searchQueue')
+            178 STORE_NAME              36 (SEARCH_QUEUE)
+
+ 17         180 LOAD_CONST              13 ('phoneBookQueue')
+            182 STORE_NAME              37 (PHONE_BOOK_QUEUE)
+
+ 18         184 LOAD_CONST              14 ('themeQueue')
+            186 STORE_NAME              38 (THEME_QUEUE)
+
+ 19         188 LOAD_CONST              15 ('externalNetworkQueue')
+            190 STORE_NAME              39 (EXTERNAL_NETWORK_QUEUE)
+
+ 20         192 LOAD_CONST              16 ('pluginsQueue')
+            194 STORE_NAME              40 (PLUGINS_QUEUE)
+
+ 23         196 LOAD_NAME               41 (str)
+            198 LOAD_NAME                2 (Optional)
+            200 LOAD_NAME               20 (DispatchQueue)
+            202 BINARY_SUBSCR
+            204 LOAD_CONST              17 (('queue_name', 'return'))
+            206 BUILD_CONST_KEY_MAP      2
+            208 LOAD_CONST              18 (<code object get_queue_by_name at 0x000001C80EC9BC90, file "client_utils.py", line 23>)
+            210 LOAD_CONST              19 ('get_queue_by_name')
+            212 MAKE_FUNCTION            4 (annotations)
+            214 STORE_NAME              42 (get_queue_by_name)
+
+ 42         216 LOAD_NAME               40 (PLUGINS_QUEUE)
+            218 LOAD_CONST               0 (0)
+            220 BUILD_TUPLE              2
+            222 LOAD_NAME               43 (callable)
+            224 LOAD_NAME               41 (str)
+            226 LOAD_NAME               44 (int)
+            228 LOAD_CONST              20 (('fn', 'queue_name', 'delay'))
+            230 BUILD_CONST_KEY_MAP      3
+            232 LOAD_CONST              21 (<code object run_on_queue at 0x000001C80EC9E030, file "client_utils.py", line 42>)
+            234 LOAD_CONST              22 ('run_on_queue')
+            236 MAKE_FUNCTION            5 (defaults, annotations)
+            238 STORE_NAME              45 (run_on_queue)
+
+ 51         240 LOAD_BUILD_CLASS
+            242 LOAD_CONST              23 (<code object RequestCallback at 0x000001C80EC9E870, file "client_utils.py", line 51>)
+            244 LOAD_CONST              24 ('RequestCallback')
+            246 MAKE_FUNCTION            0
+            248 LOAD_CONST              24 ('RequestCallback')
+            250 LOAD_NAME                4 (dynamic_proxy)
+            252 LOAD_NAME               24 (RequestDelegate)
+            254 CALL_FUNCTION            1
+            256 CALL_FUNCTION            3
+            258 STORE_NAME              46 (RequestCallback)
+
+ 63         260 LOAD_NAME                1 (Any)
+            262 LOAD_NAME               43 (callable)
+            264 LOAD_NAME               44 (int)
+            266 LOAD_CONST              25 (('request', 'fn', 'return'))
+            268 BUILD_CONST_KEY_MAP      3
+            270 LOAD_CONST              26 (<code object send_request at 0x000001C810361870, file "client_utils.py", line 63>)
+            272 LOAD_CONST              27 ('send_request')
+            274 MAKE_FUNCTION            4 (annotations)
+            276 STORE_NAME              47 (send_request)
+
+ 67         278 LOAD_CONST              28 (<code object get_last_fragment at 0x000001C8103617C0, file "client_utils.py", line 67>)
+            280 LOAD_CONST              29 ('get_last_fragment')
+            282 MAKE_FUNCTION            0
+            284 STORE_NAME              48 (get_last_fragment)
+
+ 71         286 LOAD_CONST              30 (<code object get_account_instance at 0x000001C810361BE0, file "client_utils.py", line 71>)
+            288 LOAD_CONST              31 ('get_account_instance')
+            290 MAKE_FUNCTION            0
+            292 STORE_NAME              49 (get_account_instance)
+
+ 75         294 LOAD_CONST              32 (<code object get_messages_controller at 0x000001C810355500, file "client_utils.py", line 75>)
+            296 LOAD_CONST              33 ('get_messages_controller')
+            298 MAKE_FUNCTION            0
+            300 STORE_NAME              50 (get_messages_controller)
+
+ 79         302 LOAD_CONST              34 (<code object get_contacts_controller at 0x000001C810355660, file "client_utils.py", line 79>)
+            304 LOAD_CONST              35 ('get_contacts_controller')
+            306 MAKE_FUNCTION            0
+            308 STORE_NAME              51 (get_contacts_controller)
+
+ 83         310 LOAD_CONST              36 (<code object get_media_data_controller at 0x000001C810355710, file "client_utils.py", line 83>)
+            312 LOAD_CONST              37 ('get_media_data_controller')
+            314 MAKE_FUNCTION            0
+            316 STORE_NAME              52 (get_media_data_controller)
+
+ 87         318 LOAD_CONST              38 (<code object get_connections_manager at 0x000001C8104DD2F0, file "client_utils.py", line 87>)
+            320 LOAD_CONST              39 ('get_connections_manager')
+            322 MAKE_FUNCTION            0
+            324 STORE_NAME              53 (get_connections_manager)
+
+ 91         326 LOAD_CONST              40 (<code object get_location_controller at 0x000001C8104DD3A0, file "client_utils.py", line 91>)
+            328 LOAD_CONST              41 ('get_location_controller')
+            330 MAKE_FUNCTION            0
+            332 STORE_NAME              54 (get_location_controller)
+
+ 95         334 LOAD_CONST              42 (<code object get_notifications_controller at 0x000001C8104DD450, file "client_utils.py", line 95>)
+            336 LOAD_CONST              43 ('get_notifications_controller')
+            338 MAKE_FUNCTION            0
+            340 STORE_NAME              55 (get_notifications_controller)
+
+ 99         342 LOAD_CONST              44 (<code object get_messages_storage at 0x000001C8104DD500, file "client_utils.py", line 99>)
+            344 LOAD_CONST              45 ('get_messages_storage')
+            346 MAKE_FUNCTION            0
+            348 STORE_NAME              56 (get_messages_storage)
+
+103         350 LOAD_CONST              46 (<code object get_send_messages_helper at 0x000001C8104DD5B0, file "client_utils.py", line 103>)
+            352 LOAD_CONST              47 ('get_send_messages_helper')
+            354 MAKE_FUNCTION            0
+            356 STORE_NAME              57 (get_send_messages_helper)
+
+107         358 LOAD_CONST              48 (<code object get_file_loader at 0x000001C8104DD660, file "client_utils.py", line 107>)
+            360 LOAD_CONST              49 ('get_file_loader')
+            362 MAKE_FUNCTION            0
+            364 STORE_NAME              58 (get_file_loader)
+
+111         366 LOAD_CONST              50 (<code object get_secret_chat_helper at 0x000001C8104DD710, file "client_utils.py", line 111>)
+            368 LOAD_CONST              51 ('get_secret_chat_helper')
+            370 MAKE_FUNCTION            0
+            372 STORE_NAME              59 (get_secret_chat_helper)
+
+115         374 LOAD_CONST              52 (<code object get_download_controller at 0x000001C8104DD7C0, file "client_utils.py", line 115>)
+            376 LOAD_CONST              53 ('get_download_controller')
+            378 MAKE_FUNCTION            0
+            380 STORE_NAME              60 (get_download_controller)
+
+119         382 LOAD_CONST              54 (<code object get_notifications_settings at 0x000001C8104DD870, file "client_utils.py", line 119>)
+            384 LOAD_CONST              55 ('get_notifications_settings')
+            386 MAKE_FUNCTION            0
+            388 STORE_NAME              61 (get_notifications_settings)
+
+123         390 LOAD_CONST              56 (<code object get_notification_center at 0x000001C8104DD920, file "client_utils.py", line 123>)
+            392 LOAD_CONST              57 ('get_notification_center')
+            394 MAKE_FUNCTION            0
+            396 STORE_NAME              62 (get_notification_center)
+
+127         398 LOAD_CONST              58 (<code object get_media_controller at 0x000001C8104DD9D0, file "client_utils.py", line 127>)
+            400 LOAD_CONST              59 ('get_media_controller')
+            402 MAKE_FUNCTION            0
+            404 STORE_NAME              63 (get_media_controller)
+
+131         406 LOAD_CONST              60 (<code object get_user_config at 0x000001C8104DDA80, file "client_utils.py", line 131>)
+            408 LOAD_CONST              61 ('get_user_config')
+            410 MAKE_FUNCTION            0
+            412 STORE_NAME              64 (get_user_config)
+
+135         414 LOAD_CONST              62 (<code object send_message at 0x000001C8104DDD40, file "client_utils.py", line 135>)
+            416 LOAD_CONST              63 ('send_message')
+            418 MAKE_FUNCTION            0
+            420 STORE_NAME              65 (send_message)
+
+212         422 LOAD_BUILD_CLASS
+            424 LOAD_CONST              64 (<code object NotificationCenterDelegate at 0x000001C8104DDF50, file "client_utils.py", line 212>)
+            426 LOAD_CONST              65 ('NotificationCenterDelegate')
+            428 MAKE_FUNCTION            0
+            430 LOAD_CONST              65 ('NotificationCenterDelegate')
+            432 LOAD_NAME                5 (static_proxy)
+            434 LOAD_CONST              66 (None)
+            436 LOAD_NAME               22 (NotificationCenter)
+            438 LOAD_ATTR               66 (NotificationCenterDelegate)
+            440 CALL_FUNCTION            2
+            442 CALL_FUNCTION            3
+            444 STORE_NAME              66 (NotificationCenterDelegate)
+            446 LOAD_CONST              66 (None)
+            448 RETURN_VALUE
+
+Disassembly of <code object get_queue_by_name at 0x000001C80EC9BC90, file "client_utils.py", line 23>:
+ 24           0 SETUP_FINALLY           74 (to 76)
+
+ 25           2 LOAD_GLOBAL              0 (Utilities)
+              4 LOAD_METHOD              1 (getClass)
+              6 CALL_METHOD              0
+              8 LOAD_METHOD              2 (getField)
+             10 LOAD_FAST                0 (queue_name)
+             12 CALL_METHOD              1
+             14 STORE_FAST               1 (field)
+
+ 26          16 LOAD_FAST                1 (field)
+             18 LOAD_METHOD              3 (setAccessible)
+             20 LOAD_CONST               1 (True)
+             22 CALL_METHOD              1
+             24 POP_TOP
+
+ 27          26 LOAD_FAST                1 (field)
+             28 LOAD_METHOD              4 (get)
+             30 LOAD_CONST               0 (None)
+             32 CALL_METHOD              1
+             34 STORE_FAST               2 (queue_instance)
+
+ 29          36 LOAD_FAST                2 (queue_instance)
+             38 LOAD_CONST               0 (None)
+             40 COMPARE_OP               8 (is)
+             42 POP_JUMP_IF_FALSE       50
+
+ 30          44 POP_BLOCK
+             46 LOAD_CONST               0 (None)
+             48 RETURN_VALUE
+
+ 32     >>   50 LOAD_GLOBAL              5 (isinstance)
+             52 LOAD_FAST                2 (queue_instance)
+             54 LOAD_GLOBAL              6 (DispatchQueue)
+             56 CALL_FUNCTION            2
+             58 POP_JUMP_IF_FALSE       66
+
+ 33          60 LOAD_FAST                2 (queue_instance)
+             62 POP_BLOCK
+             64 RETURN_VALUE
+
+ 35     >>   66 POP_BLOCK
+             68 LOAD_CONST               0 (None)
+             70 RETURN_VALUE
+             72 POP_BLOCK
+             74 JUMP_FORWARD            60 (to 136)
+
+ 37     >>   76 DUP_TOP
+             78 LOAD_GLOBAL              7 (Exception)
+             80 COMPARE_OP              10 (exception match)
+             82 POP_JUMP_IF_FALSE      134
+             84 POP_TOP
+             86 STORE_FAST               3 (e)
+             88 POP_TOP
+             90 SETUP_FINALLY           30 (to 122)
+
+ 38          92 LOAD_GLOBAL              8 (log)
+             94 LOAD_CONST               2 ("Error getting queue '")
+             96 LOAD_FAST                0 (queue_name)
+             98 FORMAT_VALUE             0
+            100 LOAD_CONST               3 ("': ")
+            102 LOAD_FAST                3 (e)
+            104 FORMAT_VALUE             0
+            106 BUILD_STRING             4
+            108 CALL_FUNCTION            1
+            110 POP_TOP
+
+ 39         112 POP_BLOCK
+            114 POP_EXCEPT
+            116 CALL_FINALLY             4 (to 122)
+            118 LOAD_CONST               0 (None)
+            120 RETURN_VALUE
+        >>  122 LOAD_CONST               0 (None)
+            124 STORE_FAST               3 (e)
+            126 DELETE_FAST              3 (e)
+            128 END_FINALLY
+            130 POP_EXCEPT
+            132 JUMP_FORWARD             2 (to 136)
+        >>  134 END_FINALLY
+        >>  136 LOAD_CONST               0 (None)
+            138 RETURN_VALUE
+
+Disassembly of <code object run_on_queue at 0x000001C80EC9E030, file "client_utils.py", line 42>:
+ 43           0 LOAD_GLOBAL              0 (get_queue_by_name)
+              2 LOAD_FAST                1 (queue_name)
+              4 CALL_FUNCTION            1
+              6 STORE_FAST               3 (queue)
+
+ 44           8 LOAD_FAST                3 (queue)
+             10 POP_JUMP_IF_FALSE       88
+
+ 45          12 SETUP_FINALLY           20 (to 34)
+
+ 46          14 LOAD_FAST                3 (queue)
+             16 LOAD_METHOD              1 (postRunnable)
+             18 LOAD_GLOBAL              2 (Runnable)
+             20 LOAD_FAST                0 (fn)
+             22 CALL_FUNCTION            1
+             24 LOAD_FAST                2 (delay)
+             26 CALL_METHOD              2
+             28 POP_TOP
+             30 POP_BLOCK
+             32 JUMP_FORWARD            54 (to 88)
+
+ 47     >>   34 DUP_TOP
+             36 LOAD_GLOBAL              3 (Exception)
+             38 COMPARE_OP              10 (exception match)
+             40 POP_JUMP_IF_FALSE       86
+             42 POP_TOP
+             44 STORE_FAST               4 (e)
+             46 POP_TOP
+             48 SETUP_FINALLY           24 (to 74)
+
+ 48          50 LOAD_GLOBAL              4 (log)
+             52 LOAD_CONST               1 ("Error posting runnable to queue '")
+             54 LOAD_FAST                1 (queue_name)
+             56 FORMAT_VALUE             0
+             58 LOAD_CONST               2 ("': ")
+             60 LOAD_FAST                4 (e)
+             62 FORMAT_VALUE             0
+             64 BUILD_STRING             4
+             66 CALL_FUNCTION            1
+             68 POP_TOP
+             70 POP_BLOCK
+             72 BEGIN_FINALLY
+        >>   74 LOAD_CONST               0 (None)
+             76 STORE_FAST               4 (e)
+             78 DELETE_FAST              4 (e)
+             80 END_FINALLY
+             82 POP_EXCEPT
+             84 JUMP_FORWARD             2 (to 88)
+        >>   86 END_FINALLY
+        >>   88 LOAD_CONST               0 (None)
+             90 RETURN_VALUE
+
+Disassembly of <code object RequestCallback at 0x000001C80EC9E870, file "client_utils.py", line 51>:
+ 51           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('RequestCallback')
+              6 STORE_NAME               2 (__qualname__)
+
+ 52           8 LOAD_NAME                3 (callable)
+             10 LOAD_CONST               1 (('fn',))
+             12 BUILD_CONST_KEY_MAP      1
+             14 LOAD_CLOSURE             0 (__class__)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object __init__ at 0x000001C80EC9E240, file "client_utils.py", line 52>)
+             20 LOAD_CONST               3 ('RequestCallback.__init__')
+             22 MAKE_FUNCTION           12 (annotations, closure)
+             24 STORE_NAME               4 (__init__)
+
+ 56          26 LOAD_NAME                5 (TLObject)
+             28 LOAD_NAME                6 (TLRPC)
+             30 LOAD_ATTR                7 (TL_error)
+             32 LOAD_CONST               4 (('response', 'error'))
+             34 BUILD_CONST_KEY_MAP      2
+             36 LOAD_CONST               5 (<code object run at 0x000001C80EC9E500, file "client_utils.py", line 56>)
+             38 LOAD_CONST               6 ('RequestCallback.run')
+             40 MAKE_FUNCTION            4 (annotations)
+             42 STORE_NAME               8 (run)
+             44 LOAD_CLOSURE             0 (__class__)
+             46 DUP_TOP
+             48 STORE_NAME               9 (__classcell__)
+             50 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C80EC9E240, file "client_utils.py", line 52>:
+ 53           0 LOAD_GLOBAL              0 (super)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (__init__)
+              6 CALL_METHOD              0
+              8 POP_TOP
+
+ 54          10 LOAD_FAST                1 (fn)
+             12 LOAD_FAST                0 (self)
+             14 STORE_ATTR               2 (_fn)
+             16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+Disassembly of <code object run at 0x000001C80EC9E500, file "client_utils.py", line 56>:
+ 57           0 SETUP_FINALLY           16 (to 18)
+
+ 58           2 LOAD_FAST                0 (self)
+              4 LOAD_METHOD              0 (_fn)
+              6 LOAD_FAST                1 (response)
+              8 LOAD_FAST                2 (error)
+             10 CALL_METHOD              2
+             12 POP_TOP
+             14 POP_BLOCK
+             16 JUMP_FORWARD            48 (to 66)
+
+ 59     >>   18 DUP_TOP
+             20 LOAD_GLOBAL              1 (Exception)
+             22 COMPARE_OP              10 (exception match)
+             24 POP_JUMP_IF_FALSE       64
+             26 POP_TOP
+             28 STORE_FAST               3 (e)
+             30 POP_TOP
+             32 SETUP_FINALLY           18 (to 52)
+
+ 60          34 LOAD_GLOBAL              2 (log)
+             36 LOAD_CONST               1 ('Error in RequestDelegate: ')
+             38 LOAD_FAST                3 (e)
+             40 FORMAT_VALUE             0
+             42 BUILD_STRING             2
+             44 CALL_FUNCTION            1
+             46 POP_TOP
+             48 POP_BLOCK
+             50 BEGIN_FINALLY
+        >>   52 LOAD_CONST               0 (None)
+             54 STORE_FAST               3 (e)
+             56 DELETE_FAST              3 (e)
+             58 END_FINALLY
+             60 POP_EXCEPT
+             62 JUMP_FORWARD             2 (to 66)
+        >>   64 END_FINALLY
+        >>   66 LOAD_CONST               0 (None)
+             68 RETURN_VALUE
+
+Disassembly of <code object send_request at 0x000001C810361870, file "client_utils.py", line 63>:
+ 64           0 LOAD_GLOBAL              0 (get_connections_manager)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (sendRequest)
+              6 LOAD_FAST                0 (request)
+              8 LOAD_GLOBAL              2 (RequestCallback)
+             10 LOAD_FAST                1 (fn)
+             12 CALL_FUNCTION            1
+             14 CALL_METHOD              2
+             16 RETURN_VALUE
+
+Disassembly of <code object get_last_fragment at 0x000001C8103617C0, file "client_utils.py", line 67>:
+ 68           0 LOAD_GLOBAL              0 (LaunchActivity)
+              2 LOAD_METHOD              1 (getSafeLastFragment)
+              4 CALL_METHOD              0
+              6 RETURN_VALUE
+
+Disassembly of <code object get_account_instance at 0x000001C810361BE0, file "client_utils.py", line 71>:
+ 72           0 LOAD_GLOBAL              0 (AccountInstance)
+              2 LOAD_METHOD              1 (getInstance)
+              4 LOAD_GLOBAL              2 (UserConfig)
+              6 LOAD_ATTR                3 (selectedAccount)
+              8 CALL_METHOD              1
+             10 RETURN_VALUE
+
+Disassembly of <code object get_messages_controller at 0x000001C810355500, file "client_utils.py", line 75>:
+ 76           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getMessagesController)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_contacts_controller at 0x000001C810355660, file "client_utils.py", line 79>:
+ 80           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getContactsController)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_media_data_controller at 0x000001C810355710, file "client_utils.py", line 83>:
+ 84           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getMediaDataController)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_connections_manager at 0x000001C8104DD2F0, file "client_utils.py", line 87>:
+ 88           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getConnectionsManager)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_location_controller at 0x000001C8104DD3A0, file "client_utils.py", line 91>:
+ 92           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getLocationController)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_notifications_controller at 0x000001C8104DD450, file "client_utils.py", line 95>:
+ 96           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getNotificationsController)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_messages_storage at 0x000001C8104DD500, file "client_utils.py", line 99>:
+100           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getMessagesStorage)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_send_messages_helper at 0x000001C8104DD5B0, file "client_utils.py", line 103>:
+104           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getSendMessagesHelper)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_file_loader at 0x000001C8104DD660, file "client_utils.py", line 107>:
+108           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getFileLoader)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_secret_chat_helper at 0x000001C8104DD710, file "client_utils.py", line 111>:
+112           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getSecretChatHelper)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_download_controller at 0x000001C8104DD7C0, file "client_utils.py", line 115>:
+116           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getDownloadController)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_notifications_settings at 0x000001C8104DD870, file "client_utils.py", line 119>:
+120           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getNotificationsSettings)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_notification_center at 0x000001C8104DD920, file "client_utils.py", line 123>:
+124           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getNotificationCenter)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object get_media_controller at 0x000001C8104DD9D0, file "client_utils.py", line 127>:
+128           0 LOAD_GLOBAL              0 (MediaController)
+              2 LOAD_METHOD              1 (getInstance)
+              4 CALL_METHOD              0
+              6 RETURN_VALUE
+
+Disassembly of <code object get_user_config at 0x000001C8104DDA80, file "client_utils.py", line 131>:
+132           0 LOAD_GLOBAL              0 (get_account_instance)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (getUserConfig)
+              6 CALL_METHOD              0
+              8 RETURN_VALUE
+
+Disassembly of <code object send_message at 0x000001C8104DDD40, file "client_utils.py", line 135>:
+136           0 LOAD_GLOBAL              0 (get_send_messages_helper)
+              2 CALL_FUNCTION            0
+              4 STORE_DEREF              2 (send_messages_helper)
+
+138           6 LOAD_CONST              46 ((None,))
+              8 LOAD_CLOSURE             1 (params)
+             10 BUILD_TUPLE              1
+             12 LOAD_CONST               1 (<code object get_param at 0x000001C8104DDB30, file "client_utils.py", line 138>)
+             14 LOAD_CONST               2 ('send_message.<locals>.get_param')
+             16 MAKE_FUNCTION            9 (defaults, closure)
+             18 STORE_FAST               1 (get_param)
+
+141          20 LOAD_CONST               3 (<code object cast_to_array_list at 0x000001C8104DDBE0, file "client_utils.py", line 141>)
+             22 LOAD_CONST               4 ('send_message.<locals>.cast_to_array_list')
+             24 MAKE_FUNCTION            0
+             26 STORE_FAST               2 (cast_to_array_list)
+
+151          28 LOAD_DEREF               2 (send_messages_helper)
+             30 LOAD_ATTR                1 (SendMessageParams)
+             32 LOAD_METHOD              2 (of)
+
+152          34 LOAD_FAST                1 (get_param)
+             36 LOAD_CONST               5 ('message')
+             38 CALL_FUNCTION            1
+
+153          40 LOAD_FAST                1 (get_param)
+             42 LOAD_CONST               6 ('caption')
+             44 CALL_FUNCTION            1
+
+154          46 LOAD_FAST                1 (get_param)
+             48 LOAD_CONST               7 ('location')
+             50 CALL_FUNCTION            1
+
+155          52 LOAD_FAST                1 (get_param)
+             54 LOAD_CONST               8 ('photo')
+             56 CALL_FUNCTION            1
+
+156          58 LOAD_FAST                1 (get_param)
+             60 LOAD_CONST               9 ('videoEditedInfo')
+             62 CALL_FUNCTION            1
+
+157          64 LOAD_FAST                1 (get_param)
+             66 LOAD_CONST              10 ('user')
+             68 CALL_FUNCTION            1
+
+158          70 LOAD_FAST                1 (get_param)
+             72 LOAD_CONST              11 ('document')
+             74 CALL_FUNCTION            1
+
+159          76 LOAD_FAST                1 (get_param)
+             78 LOAD_CONST              12 ('game')
+             80 CALL_FUNCTION            1
+
+160          82 LOAD_FAST                1 (get_param)
+             84 LOAD_CONST              13 ('poll')
+             86 CALL_FUNCTION            1
+
+161          88 LOAD_FAST                1 (get_param)
+             90 LOAD_CONST              14 ('invoice')
+             92 CALL_FUNCTION            1
+
+162          94 LOAD_FAST                1 (get_param)
+             96 LOAD_CONST              15 ('peer')
+             98 CALL_FUNCTION            1
+
+163         100 LOAD_FAST                1 (get_param)
+            102 LOAD_CONST              16 ('path')
+            104 CALL_FUNCTION            1
+
+164         106 LOAD_FAST                1 (get_param)
+            108 LOAD_CONST              17 ('replyToMsg')
+            110 CALL_FUNCTION            1
+
+165         112 LOAD_FAST                1 (get_param)
+            114 LOAD_CONST              18 ('replyToTopMsg')
+            116 CALL_FUNCTION            1
+
+166         118 LOAD_FAST                1 (get_param)
+            120 LOAD_CONST              19 ('webPage')
+            122 CALL_FUNCTION            1
+
+167         124 LOAD_FAST                1 (get_param)
+            126 LOAD_CONST              20 ('searchLinks')
+            128 LOAD_CONST              21 (True)
+            130 CALL_FUNCTION            2
+
+168         132 LOAD_FAST                1 (get_param)
+            134 LOAD_CONST              22 ('retryMessageObject')
+            136 CALL_FUNCTION            1
+
+169         138 LOAD_FAST                2 (cast_to_array_list)
+            140 LOAD_FAST                1 (get_param)
+            142 LOAD_CONST              23 ('entities')
+            144 CALL_FUNCTION            1
+            146 CALL_FUNCTION            1
+
+170         148 LOAD_FAST                1 (get_param)
+            150 LOAD_CONST              24 ('replyMarkup')
+            152 CALL_FUNCTION            1
+
+171         154 LOAD_FAST                1 (get_param)
+            156 LOAD_CONST              25 ('params')
+            158 CALL_FUNCTION            1
+
+172         160 LOAD_FAST                1 (get_param)
+            162 LOAD_CONST              26 ('notify')
+            164 LOAD_CONST              21 (True)
+            166 CALL_FUNCTION            2
+
+173         168 LOAD_FAST                1 (get_param)
+            170 LOAD_CONST              27 ('scheduleDate')
+            172 LOAD_CONST              28 (0)
+            174 CALL_FUNCTION            2
+
+174         176 LOAD_FAST                1 (get_param)
+            178 LOAD_CONST              29 ('ttl')
+            180 LOAD_CONST              28 (0)
+            182 CALL_FUNCTION            2
+
+175         184 LOAD_FAST                1 (get_param)
+            186 LOAD_CONST              30 ('parentObject')
+            188 CALL_FUNCTION            1
+
+176         190 LOAD_FAST                1 (get_param)
+            192 LOAD_CONST              31 ('sendAnimationData')
+            194 CALL_FUNCTION            1
+
+177         196 LOAD_FAST                1 (get_param)
+            198 LOAD_CONST              32 ('updateStickersOrder')
+            200 LOAD_CONST              33 (False)
+            202 CALL_FUNCTION            2
+
+178         204 LOAD_FAST                1 (get_param)
+            206 LOAD_CONST              34 ('hasMediaSpoilers')
+            208 LOAD_CONST              33 (False)
+            210 CALL_FUNCTION            2
+
+151         212 CALL_METHOD             27
+            214 STORE_DEREF              0 (message_params)
+
+181         216 LOAD_FAST                1 (get_param)
+            218 LOAD_CONST              35 ('replyToStoryItem')
+            220 CALL_FUNCTION            1
+            222 STORE_FAST               3 (reply_to_story_item)
+
+182         224 LOAD_FAST                1 (get_param)
+            226 LOAD_CONST              36 ('sendingStory')
+            228 CALL_FUNCTION            1
+            230 STORE_FAST               4 (sending_story)
+
+183         232 LOAD_FAST                1 (get_param)
+            234 LOAD_CONST              37 ('replyQuote')
+            236 CALL_FUNCTION            1
+            238 STORE_FAST               5 (reply_quote)
+
+185         240 LOAD_FAST                3 (reply_to_story_item)
+            242 POP_JUMP_IF_FALSE      250
+
+186         244 LOAD_FAST                3 (reply_to_story_item)
+            246 LOAD_DEREF               0 (message_params)
+            248 STORE_ATTR               3 (replyToStoryItem)
+
+188     >>  250 LOAD_FAST                4 (sending_story)
+            252 EXTENDED_ARG             1
+            254 POP_JUMP_IF_FALSE      262
+
+189         256 LOAD_FAST                4 (sending_story)
+            258 LOAD_DEREF               0 (message_params)
+            260 STORE_ATTR               4 (sendingStory)
+
+191     >>  262 LOAD_FAST                5 (reply_quote)
+            264 EXTENDED_ARG             1
+            266 POP_JUMP_IF_FALSE      274
+
+192         268 LOAD_FAST                5 (reply_quote)
+            270 LOAD_DEREF               0 (message_params)
+            272 STORE_ATTR               5 (replyQuote)
+
+194     >>  274 LOAD_FAST                1 (get_param)
+            276 LOAD_CONST              38 ('quick_reply_shortcut')
+            278 CALL_FUNCTION            1
+            280 DUP_TOP
+            282 STORE_FAST               6 (quick_reply_shortcut)
+            284 LOAD_CONST               0 (None)
+            286 COMPARE_OP               9 (is not)
+            288 EXTENDED_ARG             1
+            290 POP_JUMP_IF_FALSE      298
+
+195         292 LOAD_FAST                6 (quick_reply_shortcut)
+            294 LOAD_DEREF               0 (message_params)
+            296 STORE_ATTR               6 (quick_reply_shortcut)
+
+197     >>  298 LOAD_FAST                1 (get_param)
+            300 LOAD_CONST              39 ('quick_reply_shortcut_id')
+            302 CALL_FUNCTION            1
+            304 DUP_TOP
+            306 STORE_FAST               7 (quick_reply_shortcut_id)
+            308 LOAD_CONST               0 (None)
+            310 COMPARE_OP               9 (is not)
+            312 EXTENDED_ARG             1
+            314 POP_JUMP_IF_FALSE      322
+
+198         316 LOAD_FAST                7 (quick_reply_shortcut_id)
+            318 LOAD_DEREF               0 (message_params)
+            320 STORE_ATTR               7 (quick_reply_shortcut_id)
+
+200     >>  322 LOAD_FAST                1 (get_param)
+            324 LOAD_CONST              40 ('effect_id')
+            326 CALL_FUNCTION            1
+            328 DUP_TOP
+            330 STORE_FAST               8 (effect_id)
+            332 LOAD_CONST               0 (None)
+            334 COMPARE_OP               9 (is not)
+            336 EXTENDED_ARG             1
+            338 POP_JUMP_IF_FALSE      346
+
+201         340 LOAD_FAST                8 (effect_id)
+            342 LOAD_DEREF               0 (message_params)
+            344 STORE_ATTR               8 (effect_id)
+
+203     >>  346 LOAD_FAST                1 (get_param)
+            348 LOAD_CONST              41 ('stars')
+            350 CALL_FUNCTION            1
+            352 DUP_TOP
+            354 STORE_FAST               9 (stars)
+            356 LOAD_CONST               0 (None)
+            358 COMPARE_OP               9 (is not)
+            360 EXTENDED_ARG             1
+            362 POP_JUMP_IF_FALSE      370
+
+204         364 LOAD_FAST                9 (stars)
+            366 LOAD_DEREF               0 (message_params)
+            368 STORE_ATTR               9 (stars)
+
+206     >>  370 LOAD_FAST                1 (get_param)
+            372 LOAD_CONST              42 ('invert_media')
+            374 LOAD_CONST              33 (False)
+            376 CALL_FUNCTION            2
+            378 LOAD_DEREF               0 (message_params)
+            380 STORE_ATTR              10 (invert_media)
+
+207         382 LOAD_FAST                1 (get_param)
+            384 LOAD_CONST              43 ('mediaWebPage')
+            386 CALL_FUNCTION            1
+            388 LOAD_DEREF               0 (message_params)
+            390 STORE_ATTR              11 (mediaWebPage)
+
+209         392 LOAD_GLOBAL             12 (run_on_ui_thread)
+            394 LOAD_CLOSURE             0 (message_params)
+            396 LOAD_CLOSURE             2 (send_messages_helper)
+            398 BUILD_TUPLE              2
+            400 LOAD_CONST              44 (<code object <lambda> at 0x000001C8104DDC90, file "client_utils.py", line 209>)
+            402 LOAD_CONST              45 ('send_message.<locals>.<lambda>')
+            404 MAKE_FUNCTION            8 (closure)
+            406 CALL_FUNCTION            1
+            408 POP_TOP
+            410 LOAD_CONST               0 (None)
+            412 RETURN_VALUE
+
+Disassembly of <code object get_param at 0x000001C8104DDB30, file "client_utils.py", line 138>:
+139           0 LOAD_DEREF               0 (params)
+              2 LOAD_METHOD              0 (get)
+              4 LOAD_FAST                0 (key)
+              6 LOAD_FAST                1 (default)
+              8 CALL_METHOD              2
+             10 RETURN_VALUE
+
+Disassembly of <code object cast_to_array_list at 0x000001C8104DDBE0, file "client_utils.py", line 141>:
+142           0 LOAD_FAST                0 (value)
+              2 POP_JUMP_IF_TRUE         8
+
+143           4 LOAD_CONST               0 (None)
+              6 RETURN_VALUE
+
+145     >>    8 LOAD_GLOBAL              0 (ArrayList)
+             10 LOAD_GLOBAL              1 (len)
+             12 LOAD_FAST                0 (value)
+             14 CALL_FUNCTION            1
+             16 CALL_FUNCTION            1
+             18 STORE_FAST               1 (arr)
+
+146          20 LOAD_FAST                0 (value)
+             22 GET_ITER
+        >>   24 FOR_ITER                14 (to 40)
+             26 STORE_FAST               2 (item)
+
+147          28 LOAD_FAST                1 (arr)
+             30 LOAD_METHOD              2 (add)
+             32 LOAD_FAST                2 (item)
+             34 CALL_METHOD              1
+             36 POP_TOP
+             38 JUMP_ABSOLUTE           24
+
+149     >>   40 LOAD_FAST                1 (arr)
+             42 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001C8104DDC90, file "client_utils.py", line 209>:
+209           0 LOAD_DEREF               1 (send_messages_helper)
+              2 LOAD_METHOD              0 (sendMessage)
+              4 LOAD_DEREF               0 (message_params)
+              6 CALL_METHOD              1
+              8 RETURN_VALUE
+
+Disassembly of <code object NotificationCenterDelegate at 0x000001C8104DDF50, file "client_utils.py", line 212>:
+212           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('NotificationCenterDelegate')
+              6 STORE_NAME               2 (__qualname__)
+
+213           8 LOAD_CLOSURE             0 (__class__)
+             10 BUILD_TUPLE              1
+             12 LOAD_CONST               1 (<code object __init__ at 0x000001C8104DDDF0, file "client_utils.py", line 213>)
+             14 LOAD_CONST               2 ('NotificationCenterDelegate.__init__')
+             16 MAKE_FUNCTION            8 (closure)
+             18 STORE_NAME               3 (__init__)
+
+216          20 LOAD_NAME                4 (Override)
+             22 LOAD_NAME                5 (jvoid)
+             24 LOAD_NAME                6 (jint)
+             26 LOAD_NAME                6 (jint)
+             28 LOAD_NAME                7 (jarray)
+             30 LOAD_NAME                8 (Object)
+             32 CALL_FUNCTION            1
+             34 BUILD_LIST               3
+             36 CALL_FUNCTION            2
+
+217          38 LOAD_NAME                9 (int)
+             40 LOAD_NAME                9 (int)
+             42 LOAD_NAME                7 (jarray)
+             44 LOAD_NAME                8 (Object)
+             46 CALL_FUNCTION            1
+             48 LOAD_CONST               3 (('id', 'account', 'args'))
+             50 BUILD_CONST_KEY_MAP      3
+             52 LOAD_CONST               4 (<code object didReceivedNotification at 0x000001C8104DDEA0, file "client_utils.py", line 216>)
+             54 LOAD_CONST               5 ('NotificationCenterDelegate.didReceivedNotification')
+             56 MAKE_FUNCTION            4 (annotations)
+             58 CALL_FUNCTION            1
+             60 STORE_NAME              10 (didReceivedNotification)
+             62 LOAD_CLOSURE             0 (__class__)
+             64 DUP_TOP
+             66 STORE_NAME              11 (__classcell__)
+             68 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C8104DDDF0, file "client_utils.py", line 213>:
+214           0 LOAD_GLOBAL              0 (super)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (__init__)
+              6 CALL_METHOD              0
+              8 POP_TOP
+             10 LOAD_CONST               0 (None)
+             12 RETURN_VALUE
+
+Disassembly of <code object didReceivedNotification at 0x000001C8104DDEA0, file "client_utils.py", line 216>:
+218           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE

@@ -1,0 +1,20 @@
+args: ('self', 'cancel')
+consts: ["Sets whether the dialog is canceled when touched outside its window's bounds.", 'AlertDialogBuilder: set_canceled_on_touch_outside is best called after create() or show().', None]
+275           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_alert_dialog)
+              4 POP_JUMP_IF_FALSE       20
+
+276           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (_alert_dialog)
+             10 LOAD_METHOD              1 (setCanceledOnTouchOutside)
+             12 LOAD_FAST                1 (cancel)
+             14 CALL_METHOD              1
+             16 POP_TOP
+             18 JUMP_FORWARD             8 (to 28)
+
+278     >>   20 LOAD_GLOBAL              2 (log)
+             22 LOAD_CONST               1 ('AlertDialogBuilder: set_canceled_on_touch_outside is best called after create() or show().')
+             24 CALL_FUNCTION            1
+             26 POP_TOP
+        >>   28 LOAD_CONST               2 (None)
+             30 RETURN_VALUE

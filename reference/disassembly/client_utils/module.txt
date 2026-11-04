@@ -1,0 +1,265 @@
+args: ()
+consts: [0, ('Any', 'Optional'), ('dynamic_proxy', 'static_proxy', 'cast', 'jint', 'jvoid', 'jarray', 'Override'), ('Object',), ('ArrayList',), ('AccountInstance', 'MediaController', 'R', 'Utilities', 'DispatchQueue', 'UserConfig', 'NotificationCenter'), ('RequestDelegate', 'TLRPC', 'TLObject'), ('LaunchActivity',), ('run_on_ui_thread', 'log', 'R'), 'stageQueue', 'globalQueue', 'cacheClearQueue', 'searchQueue', 'phoneBookQueue', 'themeQueue', 'externalNetworkQueue', 'pluginsQueue', ('queue_name', 'return'), 'get_queue_by_name', ('fn', 'queue_name', 'delay'), 'run_on_queue', 'RequestCallback', ('request', 'fn', 'return'), 'send_request', 'get_last_fragment', 'get_account_instance', 'get_messages_controller', 'get_contacts_controller', 'get_media_data_controller', 'get_connections_manager', 'get_location_controller', 'get_notifications_controller', 'get_messages_storage', 'get_send_messages_helper', 'get_file_loader', 'get_secret_chat_helper', 'get_download_controller', 'get_notifications_settings', 'get_notification_center', 'get_media_controller', 'get_user_config', 'send_message', 'NotificationCenterDelegate', None]
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('Any', 'Optional'))
+              4 IMPORT_NAME              0 (typing)
+              6 IMPORT_FROM              1 (Any)
+              8 STORE_NAME               1 (Any)
+             10 IMPORT_FROM              2 (Optional)
+             12 STORE_NAME               2 (Optional)
+             14 POP_TOP
+
+  3          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               2 (('dynamic_proxy', 'static_proxy', 'cast', 'jint', 'jvoid', 'jarray', 'Override'))
+             20 IMPORT_NAME              3 (java)
+             22 IMPORT_FROM              4 (dynamic_proxy)
+             24 STORE_NAME               4 (dynamic_proxy)
+             26 IMPORT_FROM              5 (static_proxy)
+             28 STORE_NAME               5 (static_proxy)
+             30 IMPORT_FROM              6 (cast)
+             32 STORE_NAME               6 (cast)
+             34 IMPORT_FROM              7 (jint)
+             36 STORE_NAME               7 (jint)
+             38 IMPORT_FROM              8 (jvoid)
+             40 STORE_NAME               8 (jvoid)
+             42 IMPORT_FROM              9 (jarray)
+             44 STORE_NAME               9 (jarray)
+             46 IMPORT_FROM             10 (Override)
+             48 STORE_NAME              10 (Override)
+             50 POP_TOP
+
+  4          52 LOAD_CONST               0 (0)
+             54 LOAD_CONST               3 (('Object',))
+             56 IMPORT_NAME             11 (java.lang)
+             58 IMPORT_FROM             12 (Object)
+             60 STORE_NAME              12 (Object)
+             62 POP_TOP
+
+  5          64 LOAD_CONST               0 (0)
+             66 LOAD_CONST               4 (('ArrayList',))
+             68 IMPORT_NAME             13 (java.util)
+             70 IMPORT_FROM             14 (ArrayList)
+             72 STORE_NAME              14 (ArrayList)
+             74 POP_TOP
+
+  6          76 LOAD_CONST               0 (0)
+             78 LOAD_CONST               5 (('AccountInstance', 'MediaController', 'R', 'Utilities', 'DispatchQueue', 'UserConfig', 'NotificationCenter'))
+             80 IMPORT_NAME             15 (org.telegram.messenger)
+             82 IMPORT_FROM             16 (AccountInstance)
+             84 STORE_NAME              16 (AccountInstance)
+             86 IMPORT_FROM             17 (MediaController)
+             88 STORE_NAME              17 (MediaController)
+             90 IMPORT_FROM             18 (R)
+             92 STORE_NAME              18 (R)
+             94 IMPORT_FROM             19 (Utilities)
+             96 STORE_NAME              19 (Utilities)
+             98 IMPORT_FROM             20 (DispatchQueue)
+            100 STORE_NAME              20 (DispatchQueue)
+            102 IMPORT_FROM             21 (UserConfig)
+            104 STORE_NAME              21 (UserConfig)
+            106 IMPORT_FROM             22 (NotificationCenter)
+            108 STORE_NAME              22 (NotificationCenter)
+            110 POP_TOP
+
+  8         112 LOAD_CONST               0 (0)
+            114 LOAD_CONST               6 (('RequestDelegate', 'TLRPC', 'TLObject'))
+            116 IMPORT_NAME             23 (org.telegram.tgnet)
+            118 IMPORT_FROM             24 (RequestDelegate)
+            120 STORE_NAME              24 (RequestDelegate)
+            122 IMPORT_FROM             25 (TLRPC)
+            124 STORE_NAME              25 (TLRPC)
+            126 IMPORT_FROM             26 (TLObject)
+            128 STORE_NAME              26 (TLObject)
+            130 POP_TOP
+
+  9         132 LOAD_CONST               0 (0)
+            134 LOAD_CONST               7 (('LaunchActivity',))
+            136 IMPORT_NAME             27 (org.telegram.ui)
+            138 IMPORT_FROM             28 (LaunchActivity)
+            140 STORE_NAME              28 (LaunchActivity)
+            142 POP_TOP
+
+ 11         144 LOAD_CONST               0 (0)
+            146 LOAD_CONST               8 (('run_on_ui_thread', 'log', 'R'))
+            148 IMPORT_NAME             29 (android_utils)
+            150 IMPORT_FROM             30 (run_on_ui_thread)
+            152 STORE_NAME              30 (run_on_ui_thread)
+            154 IMPORT_FROM             31 (log)
+            156 STORE_NAME              31 (log)
+            158 IMPORT_FROM             18 (R)
+            160 STORE_NAME              32 (Runnable)
+            162 POP_TOP
+
+ 13         164 LOAD_CONST               9 ('stageQueue')
+            166 STORE_NAME              33 (STAGE_QUEUE)
+
+ 14         168 LOAD_CONST              10 ('globalQueue')
+            170 STORE_NAME              34 (GLOBAL_QUEUE)
+
+ 15         172 LOAD_CONST              11 ('cacheClearQueue')
+            174 STORE_NAME              35 (CACHE_CLEAR_QUEUE)
+
+ 16         176 LOAD_CONST              12 ('searchQueue')
+            178 STORE_NAME              36 (SEARCH_QUEUE)
+
+ 17         180 LOAD_CONST              13 ('phoneBookQueue')
+            182 STORE_NAME              37 (PHONE_BOOK_QUEUE)
+
+ 18         184 LOAD_CONST              14 ('themeQueue')
+            186 STORE_NAME              38 (THEME_QUEUE)
+
+ 19         188 LOAD_CONST              15 ('externalNetworkQueue')
+            190 STORE_NAME              39 (EXTERNAL_NETWORK_QUEUE)
+
+ 20         192 LOAD_CONST              16 ('pluginsQueue')
+            194 STORE_NAME              40 (PLUGINS_QUEUE)
+
+ 23         196 LOAD_NAME               41 (str)
+            198 LOAD_NAME                2 (Optional)
+            200 LOAD_NAME               20 (DispatchQueue)
+            202 BINARY_SUBSCR
+            204 LOAD_CONST              17 (('queue_name', 'return'))
+            206 BUILD_CONST_KEY_MAP      2
+            208 LOAD_CONST              18 (<code object get_queue_by_name at 0x000001C80EC9BC90, file "client_utils.py", line 23>)
+            210 LOAD_CONST              19 ('get_queue_by_name')
+            212 MAKE_FUNCTION            4 (annotations)
+            214 STORE_NAME              42 (get_queue_by_name)
+
+ 42         216 LOAD_NAME               40 (PLUGINS_QUEUE)
+            218 LOAD_CONST               0 (0)
+            220 BUILD_TUPLE              2
+            222 LOAD_NAME               43 (callable)
+            224 LOAD_NAME               41 (str)
+            226 LOAD_NAME               44 (int)
+            228 LOAD_CONST              20 (('fn', 'queue_name', 'delay'))
+            230 BUILD_CONST_KEY_MAP      3
+            232 LOAD_CONST              21 (<code object run_on_queue at 0x000001C80EC9E030, file "client_utils.py", line 42>)
+            234 LOAD_CONST              22 ('run_on_queue')
+            236 MAKE_FUNCTION            5 (defaults, annotations)
+            238 STORE_NAME              45 (run_on_queue)
+
+ 51         240 LOAD_BUILD_CLASS
+            242 LOAD_CONST              23 (<code object RequestCallback at 0x000001C80EC9E870, file "client_utils.py", line 51>)
+            244 LOAD_CONST              24 ('RequestCallback')
+            246 MAKE_FUNCTION            0
+            248 LOAD_CONST              24 ('RequestCallback')
+            250 LOAD_NAME                4 (dynamic_proxy)
+            252 LOAD_NAME               24 (RequestDelegate)
+            254 CALL_FUNCTION            1
+            256 CALL_FUNCTION            3
+            258 STORE_NAME              46 (RequestCallback)
+
+ 63         260 LOAD_NAME                1 (Any)
+            262 LOAD_NAME               43 (callable)
+            264 LOAD_NAME               44 (int)
+            266 LOAD_CONST              25 (('request', 'fn', 'return'))
+            268 BUILD_CONST_KEY_MAP      3
+            270 LOAD_CONST              26 (<code object send_request at 0x000001C810361870, file "client_utils.py", line 63>)
+            272 LOAD_CONST              27 ('send_request')
+            274 MAKE_FUNCTION            4 (annotations)
+            276 STORE_NAME              47 (send_request)
+
+ 67         278 LOAD_CONST              28 (<code object get_last_fragment at 0x000001C8103617C0, file "client_utils.py", line 67>)
+            280 LOAD_CONST              29 ('get_last_fragment')
+            282 MAKE_FUNCTION            0
+            284 STORE_NAME              48 (get_last_fragment)
+
+ 71         286 LOAD_CONST              30 (<code object get_account_instance at 0x000001C810361BE0, file "client_utils.py", line 71>)
+            288 LOAD_CONST              31 ('get_account_instance')
+            290 MAKE_FUNCTION            0
+            292 STORE_NAME              49 (get_account_instance)
+
+ 75         294 LOAD_CONST              32 (<code object get_messages_controller at 0x000001C810355500, file "client_utils.py", line 75>)
+            296 LOAD_CONST              33 ('get_messages_controller')
+            298 MAKE_FUNCTION            0
+            300 STORE_NAME              50 (get_messages_controller)
+
+ 79         302 LOAD_CONST              34 (<code object get_contacts_controller at 0x000001C810355660, file "client_utils.py", line 79>)
+            304 LOAD_CONST              35 ('get_contacts_controller')
+            306 MAKE_FUNCTION            0
+            308 STORE_NAME              51 (get_contacts_controller)
+
+ 83         310 LOAD_CONST              36 (<code object get_media_data_controller at 0x000001C810355710, file "client_utils.py", line 83>)
+            312 LOAD_CONST              37 ('get_media_data_controller')
+            314 MAKE_FUNCTION            0
+            316 STORE_NAME              52 (get_media_data_controller)
+
+ 87         318 LOAD_CONST              38 (<code object get_connections_manager at 0x000001C8104DD2F0, file "client_utils.py", line 87>)
+            320 LOAD_CONST              39 ('get_connections_manager')
+            322 MAKE_FUNCTION            0
+            324 STORE_NAME              53 (get_connections_manager)
+
+ 91         326 LOAD_CONST              40 (<code object get_location_controller at 0x000001C8104DD3A0, file "client_utils.py", line 91>)
+            328 LOAD_CONST              41 ('get_location_controller')
+            330 MAKE_FUNCTION            0
+            332 STORE_NAME              54 (get_location_controller)
+
+ 95         334 LOAD_CONST              42 (<code object get_notifications_controller at 0x000001C8104DD450, file "client_utils.py", line 95>)
+            336 LOAD_CONST              43 ('get_notifications_controller')
+            338 MAKE_FUNCTION            0
+            340 STORE_NAME              55 (get_notifications_controller)
+
+ 99         342 LOAD_CONST              44 (<code object get_messages_storage at 0x000001C8104DD500, file "client_utils.py", line 99>)
+            344 LOAD_CONST              45 ('get_messages_storage')
+            346 MAKE_FUNCTION            0
+            348 STORE_NAME              56 (get_messages_storage)
+
+103         350 LOAD_CONST              46 (<code object get_send_messages_helper at 0x000001C8104DD5B0, file "client_utils.py", line 103>)
+            352 LOAD_CONST              47 ('get_send_messages_helper')
+            354 MAKE_FUNCTION            0
+            356 STORE_NAME              57 (get_send_messages_helper)
+
+107         358 LOAD_CONST              48 (<code object get_file_loader at 0x000001C8104DD660, file "client_utils.py", line 107>)
+            360 LOAD_CONST              49 ('get_file_loader')
+            362 MAKE_FUNCTION            0
+            364 STORE_NAME              58 (get_file_loader)
+
+111         366 LOAD_CONST              50 (<code object get_secret_chat_helper at 0x000001C8104DD710, file "client_utils.py", line 111>)
+            368 LOAD_CONST              51 ('get_secret_chat_helper')
+            370 MAKE_FUNCTION            0
+            372 STORE_NAME              59 (get_secret_chat_helper)
+
+115         374 LOAD_CONST              52 (<code object get_download_controller at 0x000001C8104DD7C0, file "client_utils.py", line 115>)
+            376 LOAD_CONST              53 ('get_download_controller')
+            378 MAKE_FUNCTION            0
+            380 STORE_NAME              60 (get_download_controller)
+
+119         382 LOAD_CONST              54 (<code object get_notifications_settings at 0x000001C8104DD870, file "client_utils.py", line 119>)
+            384 LOAD_CONST              55 ('get_notifications_settings')
+            386 MAKE_FUNCTION            0
+            388 STORE_NAME              61 (get_notifications_settings)
+
+123         390 LOAD_CONST              56 (<code object get_notification_center at 0x000001C8104DD920, file "client_utils.py", line 123>)
+            392 LOAD_CONST              57 ('get_notification_center')
+            394 MAKE_FUNCTION            0
+            396 STORE_NAME              62 (get_notification_center)
+
+127         398 LOAD_CONST              58 (<code object get_media_controller at 0x000001C8104DD9D0, file "client_utils.py", line 127>)
+            400 LOAD_CONST              59 ('get_media_controller')
+            402 MAKE_FUNCTION            0
+            404 STORE_NAME              63 (get_media_controller)
+
+131         406 LOAD_CONST              60 (<code object get_user_config at 0x000001C8104DDA80, file "client_utils.py", line 131>)
+            408 LOAD_CONST              61 ('get_user_config')
+            410 MAKE_FUNCTION            0
+            412 STORE_NAME              64 (get_user_config)
+
+135         414 LOAD_CONST              62 (<code object send_message at 0x000001C8104DDD40, file "client_utils.py", line 135>)
+            416 LOAD_CONST              63 ('send_message')
+            418 MAKE_FUNCTION            0
+            420 STORE_NAME              65 (send_message)
+
+212         422 LOAD_BUILD_CLASS
+            424 LOAD_CONST              64 (<code object NotificationCenterDelegate at 0x000001C8104DDF50, file "client_utils.py", line 212>)
+            426 LOAD_CONST              65 ('NotificationCenterDelegate')
+            428 MAKE_FUNCTION            0
+            430 LOAD_CONST              65 ('NotificationCenterDelegate')
+            432 LOAD_NAME                5 (static_proxy)
+            434 LOAD_CONST              66 (None)
+            436 LOAD_NAME               22 (NotificationCenter)
+            438 LOAD_ATTR               66 (NotificationCenterDelegate)
+            440 CALL_FUNCTION            2
+            442 CALL_FUNCTION            3
+            444 STORE_NAME              66 (NotificationCenterDelegate)
+            446 LOAD_CONST              66 (None)
+            448 RETURN_VALUE

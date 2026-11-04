@@ -1,0 +1,35 @@
+args: ()
+consts: ['TLEntityType', 'code', 'pre', 'strikethrough', 'text_link', 'bold', 'italic', 'underline', 'spoiler', 'custom_emoji', None]
+ 11           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('TLEntityType')
+              6 STORE_NAME               2 (__qualname__)
+
+ 12           8 LOAD_CONST               1 ('code')
+             10 STORE_NAME               3 (CODE)
+
+ 13          12 LOAD_CONST               2 ('pre')
+             14 STORE_NAME               4 (PRE)
+
+ 14          16 LOAD_CONST               3 ('strikethrough')
+             18 STORE_NAME               5 (STRIKETHROUGH)
+
+ 15          20 LOAD_CONST               4 ('text_link')
+             22 STORE_NAME               6 (TEXT_LINK)
+
+ 16          24 LOAD_CONST               5 ('bold')
+             26 STORE_NAME               7 (BOLD)
+
+ 17          28 LOAD_CONST               6 ('italic')
+             30 STORE_NAME               8 (ITALIC)
+
+ 18          32 LOAD_CONST               7 ('underline')
+             34 STORE_NAME               9 (UNDERLINE)
+
+ 19          36 LOAD_CONST               8 ('spoiler')
+             38 STORE_NAME              10 (SPOILER)
+
+ 20          40 LOAD_CONST               9 ('custom_emoji')
+             42 STORE_NAME              11 (CUSTOM_EMOJI)
+             44 LOAD_CONST              10 (None)
+             46 RETURN_VALUE

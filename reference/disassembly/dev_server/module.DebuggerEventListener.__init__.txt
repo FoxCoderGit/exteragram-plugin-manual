@@ -1,0 +1,37 @@
+args: ('self', 'host', 'port', 'platform')
+consts: [None, 'debugger_event_listener', 'Debugger Event Listener', True]
+ 25           0 LOAD_GLOBAL              0 (super)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (__init__)
+              6 CALL_METHOD              0
+              8 POP_TOP
+
+ 27          10 LOAD_CONST               1 ('debugger_event_listener')
+             12 LOAD_FAST                0 (self)
+             14 STORE_ATTR               2 (id)
+
+ 28          16 LOAD_CONST               2 ('Debugger Event Listener')
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               3 (name)
+
+ 29          22 LOAD_CONST               3 (True)
+             24 LOAD_FAST                0 (self)
+             26 STORE_ATTR               4 (enabled)
+
+ 30          28 LOAD_CONST               3 (True)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               5 (initialized)
+
+ 32          34 LOAD_FAST                1 (host)
+             36 LOAD_FAST                0 (self)
+             38 STORE_ATTR               6 (host)
+
+ 33          40 LOAD_FAST                2 (port)
+             42 LOAD_FAST                0 (self)
+             44 STORE_ATTR               7 (port)
+
+ 34          46 LOAD_FAST                3 (platform)
+             48 LOAD_FAST                0 (self)
+             50 STORE_ATTR               8 (platform)
+             52 LOAD_CONST               0 (None)
+             54 RETURN_VALUE

@@ -1,0 +1,142 @@
+args: ('cls',)
+consts: [None, 'Shutting down plugin system...', False, ('keep_entry',), 'Error unloading plugin ', ' during shutdown:\n', 'Unexpected error unloading plugin ', 'Plugin system shut down.']
+607           0 LOAD_GLOBAL              0 (android_utils)
+              2 LOAD_METHOD              1 (log)
+              4 LOAD_CONST               1 ('Shutting down plugin system...')
+              6 CALL_METHOD              1
+              8 POP_TOP
+
+608          10 LOAD_GLOBAL              2 (list)
+             12 LOAD_FAST                0 (cls)
+             14 LOAD_ATTR                3 (_plugins)
+             16 LOAD_METHOD              4 (keys)
+             18 CALL_METHOD              0
+             20 CALL_FUNCTION            1
+             22 STORE_FAST               1 (plugin_ids)
+
+609          24 LOAD_FAST                1 (plugin_ids)
+             26 GET_ITER
+        >>   28 FOR_ITER               128 (to 158)
+             30 STORE_FAST               2 (plugin_id)
+
+610          32 SETUP_FINALLY           18 (to 52)
+
+611          34 LOAD_FAST                0 (cls)
+             36 LOAD_ATTR                5 (unload_plugin)
+             38 LOAD_FAST                2 (plugin_id)
+             40 LOAD_CONST               2 (False)
+             42 LOAD_CONST               3 (('keep_entry',))
+             44 CALL_FUNCTION_KW         2
+             46 POP_TOP
+             48 POP_BLOCK
+             50 JUMP_ABSOLUTE           28
+
+612     >>   52 DUP_TOP
+             54 LOAD_GLOBAL              6 (PluginError)
+             56 COMPARE_OP              10 (exception match)
+             58 POP_JUMP_IF_FALSE      106
+             60 POP_TOP
+             62 STORE_FAST               3 (e)
+             64 POP_TOP
+             66 SETUP_FINALLY           26 (to 94)
+
+613          68 LOAD_GLOBAL              0 (android_utils)
+             70 LOAD_METHOD              1 (log)
+             72 LOAD_CONST               4 ('Error unloading plugin ')
+             74 LOAD_FAST                2 (plugin_id)
+             76 FORMAT_VALUE             0
+             78 LOAD_CONST               5 (' during shutdown:\n')
+             80 LOAD_FAST                3 (e)
+             82 FORMAT_VALUE             0
+             84 BUILD_STRING             4
+             86 CALL_METHOD              1
+             88 POP_TOP
+             90 POP_BLOCK
+             92 BEGIN_FINALLY
+        >>   94 LOAD_CONST               0 (None)
+             96 STORE_FAST               3 (e)
+             98 DELETE_FAST              3 (e)
+            100 END_FINALLY
+            102 POP_EXCEPT
+            104 JUMP_ABSOLUTE           28
+
+614     >>  106 DUP_TOP
+            108 LOAD_GLOBAL              7 (Exception)
+            110 COMPARE_OP              10 (exception match)
+            112 POP_JUMP_IF_FALSE      154
+            114 POP_TOP
+            116 POP_TOP
+            118 POP_TOP
+
+615         120 LOAD_GLOBAL              8 (traceback)
+            122 LOAD_METHOD              9 (format_exc)
+            124 CALL_METHOD              0
+            126 STORE_FAST               4 (tb_str)
+
+616         128 LOAD_GLOBAL              0 (android_utils)
+            130 LOAD_METHOD              1 (log)
+            132 LOAD_CONST               6 ('Unexpected error unloading plugin ')
+            134 LOAD_FAST                2 (plugin_id)
+            136 FORMAT_VALUE             0
+            138 LOAD_CONST               5 (' during shutdown:\n')
+            140 LOAD_FAST                4 (tb_str)
+            142 FORMAT_VALUE             0
+            144 BUILD_STRING             4
+            146 CALL_METHOD              1
+            148 POP_TOP
+            150 POP_EXCEPT
+            152 JUMP_ABSOLUTE           28
+        >>  154 END_FINALLY
+            156 JUMP_ABSOLUTE           28
+
+618     >>  158 LOAD_FAST                0 (cls)
+            160 LOAD_ATTR                3 (_plugins)
+            162 LOAD_METHOD             10 (clear)
+            164 CALL_METHOD              0
+            166 POP_TOP
+
+620         168 LOAD_FAST                0 (cls)
+            170 LOAD_ATTR               11 (_plugins_dir)
+            172 POP_JUMP_IF_FALSE      226
+            174 LOAD_FAST                0 (cls)
+            176 LOAD_ATTR               11 (_plugins_dir)
+            178 LOAD_GLOBAL             12 (sys)
+            180 LOAD_ATTR               13 (path)
+            182 COMPARE_OP               6 (in)
+            184 POP_JUMP_IF_FALSE      226
+
+621         186 SETUP_FINALLY           18 (to 206)
+
+622         188 LOAD_GLOBAL             12 (sys)
+            190 LOAD_ATTR               13 (path)
+            192 LOAD_METHOD             14 (remove)
+            194 LOAD_FAST                0 (cls)
+            196 LOAD_ATTR               11 (_plugins_dir)
+            198 CALL_METHOD              1
+            200 POP_TOP
+            202 POP_BLOCK
+            204 JUMP_FORWARD            20 (to 226)
+
+623     >>  206 DUP_TOP
+            208 LOAD_GLOBAL             15 (ValueError)
+            210 COMPARE_OP              10 (exception match)
+            212 POP_JUMP_IF_FALSE      224
+            214 POP_TOP
+            216 POP_TOP
+            218 POP_TOP
+
+624         220 POP_EXCEPT
+            222 JUMP_FORWARD             2 (to 226)
+        >>  224 END_FINALLY
+
+625     >>  226 LOAD_CONST               0 (None)
+            228 LOAD_FAST                0 (cls)
+            230 STORE_ATTR              11 (_plugins_dir)
+
+626         232 LOAD_GLOBAL              0 (android_utils)
+            234 LOAD_METHOD              1 (log)
+            236 LOAD_CONST               7 ('Plugin system shut down.')
+            238 CALL_METHOD              1
+            240 POP_TOP
+            242 LOAD_CONST               0 (None)
+            244 RETURN_VALUE

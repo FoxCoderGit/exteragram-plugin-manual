@@ -1,0 +1,24 @@
+args: ()
+consts: [None]
+102           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               1 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+103          14 LOAD_FAST                0 (factory)
+             16 LOAD_METHOD              1 (createSimpleBulletin)
+             18 LOAD_DEREF               2 (icon_res_id)
+             20 LOAD_DEREF               4 (title)
+             22 LOAD_DEREF               3 (subtitle)
+             24 CALL_METHOD              3
+             26 STORE_FAST               2 (b)
+
+104          28 LOAD_FAST                2 (b)
+             30 LOAD_METHOD              2 (show)
+             32 CALL_METHOD              0
+             34 POP_TOP
+             36 LOAD_CONST               0 (None)
+             38 RETURN_VALUE

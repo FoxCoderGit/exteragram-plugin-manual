@@ -1,0 +1,40 @@
+args: ()
+consts: ['NotificationCenterDelegate', 'NotificationCenterDelegate.__init__', ('id', 'account', 'args'), 'NotificationCenterDelegate.didReceivedNotification']
+212           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('NotificationCenterDelegate')
+              6 STORE_NAME               2 (__qualname__)
+
+213           8 LOAD_CLOSURE             0 (__class__)
+             10 BUILD_TUPLE              1
+             12 LOAD_CONST               1 (<code object __init__ at 0x000001C8104DDDF0, file "client_utils.py", line 213>)
+             14 LOAD_CONST               2 ('NotificationCenterDelegate.__init__')
+             16 MAKE_FUNCTION            8 (closure)
+             18 STORE_NAME               3 (__init__)
+
+216          20 LOAD_NAME                4 (Override)
+             22 LOAD_NAME                5 (jvoid)
+             24 LOAD_NAME                6 (jint)
+             26 LOAD_NAME                6 (jint)
+             28 LOAD_NAME                7 (jarray)
+             30 LOAD_NAME                8 (Object)
+             32 CALL_FUNCTION            1
+             34 BUILD_LIST               3
+             36 CALL_FUNCTION            2
+
+217          38 LOAD_NAME                9 (int)
+             40 LOAD_NAME                9 (int)
+             42 LOAD_NAME                7 (jarray)
+             44 LOAD_NAME                8 (Object)
+             46 CALL_FUNCTION            1
+             48 LOAD_CONST               3 (('id', 'account', 'args'))
+             50 BUILD_CONST_KEY_MAP      3
+             52 LOAD_CONST               4 (<code object didReceivedNotification at 0x000001C8104DDEA0, file "client_utils.py", line 216>)
+             54 LOAD_CONST               5 ('NotificationCenterDelegate.didReceivedNotification')
+             56 MAKE_FUNCTION            4 (annotations)
+             58 CALL_FUNCTION            1
+             60 STORE_NAME              10 (didReceivedNotification)
+             62 LOAD_CLOSURE             0 (__class__)
+             64 DUP_TOP
+             66 STORE_NAME              11 (__classcell__)
+             68 RETURN_VALUE

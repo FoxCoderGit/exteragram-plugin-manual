@@ -1,0 +1,54 @@
+JADX source: org/telegram/ui/Adapters/DrawerLayoutAdapter.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+2: 
+3: import android.content.Context;
+4: import android.view.View;
+5: import android.view.ViewGroup;
+6: import androidx.recyclerview.widget.RecyclerView;
+7: import com.exteragram.messenger.ExteraConfig;
+8: import com.exteragram.messenger.plugins.PluginsConstants;
+9: import com.exteragram.messenger.plugins.PluginsController;
+10: import com.exteragram.messenger.plugins.hooks.MenuItemRecord;
+11: import com.exteragram.messenger.plugins.utils.MenuContextBuilder;
+12: import com.exteragram.messenger.utils.ChatUtils;
+13: import java.util.ArrayList;
+14: import java.util.Collections;
+15: import java.util.Comparator;
+16: import java.util.List;
+17: import java.util.Map;
+18: import org.telegram.messenger.AndroidUtilities;
+19: import org.telegram.messenger.FileLog;
+20: import org.telegram.messenger.LocaleController;
+21: import org.telegram.messenger.MediaDataController;
+22: import org.telegram.messenger.MessagesController;
+23: import org.telegram.messenger.R;
+24: import org.telegram.messenger.UserConfig;
+25: import org.telegram.tgnet.TLRPC;
+
+[...]
+226:         Collections.sort(this.accountNumbers, new Comparator() { // from class: org.telegram.ui.Adapters.DrawerLayoutAdapter$$ExternalSyntheticLambda0
+227:             /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+228:             @Override // java.util.Comparator
+229:             public final int compare(Object obj, Object obj2) {
+230:                 return DrawerLayoutAdapter.$r8$lambda$DPSN6neiw4rCZmjHk8KNUA1aKYA((Integer) obj, (Integer) obj2);
+231:             }
+232:         });
+233:         final Map<String, Object> mapBuild = MenuContextBuilder.create().withAccount(UserConfig.selectedAccount).withContext(this.mContext).withUser(UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser()).build();
+234:         final List<MenuItemRecord> menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.DRAWER_MENU, mapBuild);
+235:         this.items.clear();
+236:         if (UserConfig.getInstance(UserConfig.selectedAccount).isClientActivated()) {
+237:             int eventType = Theme.getEventType();
+238:             int i9 = R.drawable.msg_archive;
+239:             int i10 = R.drawable.msg_qrcode;
+240:             if (eventType == 0) {
+241:                 i = R.drawable.msg_groups_ny;
+242:                 i2 = R.drawable.msg_secret_ny;
+243:                 i3 = R.drawable.msg_channel_ny;
+244:                 i4 = R.drawable.msg_contacts_ny;
+245:                 i5 = R.drawable.msg_calls_ny;
+246:                 i6 = R.drawable.msg_saved_ny;
+247:                 i7 = R.drawable.msg_settings_ny;
+248:             } else if (eventType == 1) {

@@ -1,0 +1,38 @@
+args: ('text', 'python_char_index')
+consts: [None, 0, 65535, 2, 1]
+ 68           0 LOAD_CONST               1 (0)
+              2 STORE_FAST               2 (utf16_offset)
+
+ 69           4 LOAD_GLOBAL              0 (range)
+              6 LOAD_FAST                1 (python_char_index)
+              8 CALL_FUNCTION            1
+             10 GET_ITER
+        >>   12 FOR_ITER                42 (to 56)
+             14 STORE_FAST               3 (i)
+
+ 70          16 LOAD_GLOBAL              1 (ord)
+             18 LOAD_FAST                0 (text)
+             20 LOAD_FAST                3 (i)
+             22 BINARY_SUBSCR
+             24 CALL_FUNCTION            1
+             26 STORE_FAST               4 (char_code)
+
+ 71          28 LOAD_FAST                4 (char_code)
+             30 LOAD_CONST               2 (65535)
+             32 COMPARE_OP               4 (>)
+             34 POP_JUMP_IF_FALSE       46
+
+ 72          36 LOAD_FAST                2 (utf16_offset)
+             38 LOAD_CONST               3 (2)
+             40 INPLACE_ADD
+             42 STORE_FAST               2 (utf16_offset)
+             44 JUMP_ABSOLUTE           12
+
+ 74     >>   46 LOAD_FAST                2 (utf16_offset)
+             48 LOAD_CONST               4 (1)
+             50 INPLACE_ADD
+             52 STORE_FAST               2 (utf16_offset)
+             54 JUMP_ABSOLUTE           12
+
+ 75     >>   56 LOAD_FAST                2 (utf16_offset)
+             58 RETURN_VALUE

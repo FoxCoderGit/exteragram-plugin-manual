@@ -1,0 +1,14 @@
+args: ('.0',)
+consts: [1, None]
+601           0 LOAD_FAST                0 (.0)
+        >>    2 FOR_ITER                16 (to 20)
+              4 STORE_FAST               1 (p)
+              6 LOAD_FAST                1 (p)
+              8 LOAD_ATTR                0 (error_message)
+             10 POP_JUMP_IF_FALSE        2
+             12 LOAD_CONST               0 (1)
+             14 YIELD_VALUE
+             16 POP_TOP
+             18 JUMP_ABSOLUTE            2
+        >>   20 LOAD_CONST               1 (None)
+             22 RETURN_VALUE

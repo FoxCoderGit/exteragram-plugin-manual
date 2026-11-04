@@ -1,0 +1,14 @@
+args: ()
+consts: ['DebuggerPlatform', 'pycharm', 'vscode', None]
+ 18           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('DebuggerPlatform')
+              6 STORE_NAME               2 (__qualname__)
+
+ 19           8 LOAD_CONST               1 ('pycharm')
+             10 STORE_NAME               3 (PyCharm)
+
+ 20          12 LOAD_CONST               2 ('vscode')
+             14 STORE_NAME               4 (VSCode)
+             16 LOAD_CONST               3 (None)
+             18 RETURN_VALUE

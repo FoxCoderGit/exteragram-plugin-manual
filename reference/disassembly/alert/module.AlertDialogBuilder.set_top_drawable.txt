@@ -1,0 +1,12 @@
+args: ('self', 'drawable', 'background_color')
+consts: ['Sets a drawable at the top of the dialog.']
+180           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_java_builder)
+              4 LOAD_METHOD              1 (setTopImage)
+              6 LOAD_FAST                1 (drawable)
+              8 LOAD_FAST                2 (background_color)
+             10 CALL_METHOD              2
+             12 POP_TOP
+
+181          14 LOAD_FAST                0 (self)
+             16 RETURN_VALUE

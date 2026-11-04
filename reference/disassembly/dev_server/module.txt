@@ -1,0 +1,115 @@
+args: ()
+consts: [0, None, ('Dict', 'Any', 'Optional'), ('PluginsController',), ('FileLoader',), ('run_on_ui_thread', 'log'), ('BasePlugin', 'AppEvent'), ('PluginsManager',), 'DebuggerPlatform', 'DebuggerEventListener', 'DevServer']
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (None)
+              4 IMPORT_NAME              0 (enum)
+              6 STORE_NAME               0 (enum)
+
+  2           8 LOAD_CONST               0 (0)
+             10 LOAD_CONST               1 (None)
+             12 IMPORT_NAME              1 (json)
+             14 STORE_NAME               1 (json)
+
+  3          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               1 (None)
+             20 IMPORT_NAME              2 (os)
+             22 STORE_NAME               2 (os)
+
+  4          24 LOAD_CONST               0 (0)
+             26 LOAD_CONST               1 (None)
+             28 IMPORT_NAME              3 (socket)
+             30 STORE_NAME               3 (socket)
+
+  5          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               1 (None)
+             36 IMPORT_NAME              4 (sys)
+             38 STORE_NAME               4 (sys)
+
+  6          40 LOAD_CONST               0 (0)
+             42 LOAD_CONST               1 (None)
+             44 IMPORT_NAME              5 (tempfile)
+             46 STORE_NAME               5 (tempfile)
+
+  7          48 LOAD_CONST               0 (0)
+             50 LOAD_CONST               1 (None)
+             52 IMPORT_NAME              6 (threading)
+             54 STORE_NAME               6 (threading)
+
+  8          56 LOAD_CONST               0 (0)
+             58 LOAD_CONST               2 (('Dict', 'Any', 'Optional'))
+             60 IMPORT_NAME              7 (typing)
+             62 IMPORT_FROM              8 (Dict)
+             64 STORE_NAME               8 (Dict)
+             66 IMPORT_FROM              9 (Any)
+             68 STORE_NAME               9 (Any)
+             70 IMPORT_FROM             10 (Optional)
+             72 STORE_NAME              10 (Optional)
+             74 POP_TOP
+
+ 10          76 LOAD_CONST               0 (0)
+             78 LOAD_CONST               3 (('PluginsController',))
+             80 IMPORT_NAME             11 (com.exteragram.messenger.plugins)
+             82 IMPORT_FROM             12 (PluginsController)
+             84 STORE_NAME              12 (PluginsController)
+             86 POP_TOP
+
+ 11          88 LOAD_CONST               0 (0)
+             90 LOAD_CONST               4 (('FileLoader',))
+             92 IMPORT_NAME             13 (org.telegram.messenger)
+             94 IMPORT_FROM             14 (FileLoader)
+             96 STORE_NAME              14 (FileLoader)
+             98 POP_TOP
+
+ 13         100 LOAD_CONST               0 (0)
+            102 LOAD_CONST               5 (('run_on_ui_thread', 'log'))
+            104 IMPORT_NAME             15 (android_utils)
+            106 IMPORT_FROM             16 (run_on_ui_thread)
+            108 STORE_NAME              16 (run_on_ui_thread)
+            110 IMPORT_FROM             17 (log)
+            112 STORE_NAME              17 (log)
+            114 POP_TOP
+
+ 14         116 LOAD_CONST               0 (0)
+            118 LOAD_CONST               6 (('BasePlugin', 'AppEvent'))
+            120 IMPORT_NAME             18 (base_plugin)
+            122 IMPORT_FROM             19 (BasePlugin)
+            124 STORE_NAME              19 (BasePlugin)
+            126 IMPORT_FROM             20 (AppEvent)
+            128 STORE_NAME              20 (AppEvent)
+            130 POP_TOP
+
+ 15         132 LOAD_CONST               0 (0)
+            134 LOAD_CONST               7 (('PluginsManager',))
+            136 IMPORT_NAME             21 (plugins_manager)
+            138 IMPORT_FROM             22 (PluginsManager)
+            140 STORE_NAME              22 (PluginsManager)
+            142 POP_TOP
+
+ 18         144 LOAD_BUILD_CLASS
+            146 LOAD_CONST               8 (<code object DebuggerPlatform at 0x000001C80EC9BDF0, file "dev_server.py", line 18>)
+            148 LOAD_CONST               9 ('DebuggerPlatform')
+            150 MAKE_FUNCTION            0
+            152 LOAD_CONST               9 ('DebuggerPlatform')
+            154 LOAD_NAME                0 (enum)
+            156 LOAD_ATTR               23 (Enum)
+            158 CALL_FUNCTION            3
+            160 STORE_NAME              24 (DebuggerPlatform)
+
+ 23         162 LOAD_BUILD_CLASS
+            164 LOAD_CONST              10 (<code object DebuggerEventListener at 0x000001C8104C7B30, file "dev_server.py", line 23>)
+            166 LOAD_CONST              11 ('DebuggerEventListener')
+            168 MAKE_FUNCTION            0
+            170 LOAD_CONST              11 ('DebuggerEventListener')
+            172 LOAD_NAME               19 (BasePlugin)
+            174 CALL_FUNCTION            3
+            176 STORE_NAME              25 (DebuggerEventListener)
+
+ 46         178 LOAD_BUILD_CLASS
+            180 LOAD_CONST              12 (<code object DevServer at 0x000001C8104E10E0, file "dev_server.py", line 46>)
+            182 LOAD_CONST              13 ('DevServer')
+            184 MAKE_FUNCTION            0
+            186 LOAD_CONST              13 ('DevServer')
+            188 CALL_FUNCTION            2
+            190 STORE_NAME              26 (DevServer)
+            192 LOAD_CONST               1 (None)
+            194 RETURN_VALUE

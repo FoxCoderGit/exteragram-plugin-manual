@@ -1,0 +1,170 @@
+args: ('cls', 'file_path')
+consts: [None, 'Plugin file not found: ', ('message',), 'Validating plugin from: ', '...', 'rb', ('message', 'plugin_id')]
+145           0 LOAD_CONST               0 (None)
+              2 STORE_FAST               2 (metadata)
+
+146           4 SETUP_FINALLY          150 (to 156)
+
+147           6 LOAD_GLOBAL              0 (os)
+              8 LOAD_ATTR                1 (path)
+             10 LOAD_METHOD              2 (exists)
+             12 LOAD_FAST                1 (file_path)
+             14 CALL_METHOD              1
+             16 POP_JUMP_IF_TRUE        34
+
+148          18 LOAD_GLOBAL              3 (PluginError)
+             20 LOAD_CONST               1 ('Plugin file not found: ')
+             22 LOAD_FAST                1 (file_path)
+             24 FORMAT_VALUE             0
+             26 BUILD_STRING             2
+             28 LOAD_CONST               2 (('message',))
+             30 CALL_FUNCTION_KW         1
+             32 RAISE_VARARGS            1
+
+150     >>   34 LOAD_GLOBAL              4 (android_utils)
+             36 LOAD_METHOD              5 (log)
+             38 LOAD_CONST               3 ('Validating plugin from: ')
+             40 LOAD_FAST                1 (file_path)
+             42 FORMAT_VALUE             0
+             44 LOAD_CONST               4 ('...')
+             46 BUILD_STRING             3
+             48 CALL_METHOD              1
+             50 POP_TOP
+
+151          52 LOAD_GLOBAL              6 (open)
+             54 LOAD_FAST                1 (file_path)
+             56 LOAD_CONST               5 ('rb')
+             58 CALL_FUNCTION            2
+             60 SETUP_WITH              24 (to 86)
+             62 STORE_FAST               3 (file)
+
+152          64 LOAD_FAST                3 (file)
+             66 LOAD_METHOD              7 (read)
+             68 CALL_METHOD              0
+             70 STORE_FAST               4 (content)
+
+153          72 LOAD_FAST                0 (cls)
+             74 LOAD_METHOD              8 (_parse_metadata)
+             76 LOAD_FAST                4 (content)
+             78 CALL_METHOD              1
+             80 STORE_FAST               2 (metadata)
+             82 POP_BLOCK
+             84 BEGIN_FINALLY
+        >>   86 WITH_CLEANUP_START
+             88 WITH_CLEANUP_FINISH
+             90 END_FINALLY
+
+155          92 LOAD_FAST                0 (cls)
+             94 LOAD_METHOD              9 (_check_min_version)
+             96 LOAD_FAST                2 (metadata)
+             98 CALL_METHOD              1
+            100 POP_TOP
+
+158         102 LOAD_GLOBAL             10 (PluginsConstants)
+            104 LOAD_ATTR               11 (PLUGIN_ID)
+            106 LOAD_FAST                2 (metadata)
+            108 LOAD_ATTR               12 (id)
+
+159         110 LOAD_GLOBAL             10 (PluginsConstants)
+            112 LOAD_ATTR               13 (PLUGIN_NAME)
+            114 LOAD_FAST                2 (metadata)
+            116 LOAD_ATTR               14 (name)
+
+160         118 LOAD_GLOBAL             10 (PluginsConstants)
+            120 LOAD_ATTR               15 (PLUGIN_DESCRIPTION)
+            122 LOAD_FAST                2 (metadata)
+            124 LOAD_ATTR               16 (description)
+
+161         126 LOAD_GLOBAL             10 (PluginsConstants)
+            128 LOAD_ATTR               17 (PLUGIN_AUTHOR)
+            130 LOAD_FAST                2 (metadata)
+            132 LOAD_ATTR               18 (author)
+
+162         134 LOAD_GLOBAL             10 (PluginsConstants)
+            136 LOAD_ATTR               19 (PLUGIN_VERSION)
+            138 LOAD_FAST                2 (metadata)
+            140 LOAD_ATTR               20 (version)
+
+163         142 LOAD_GLOBAL             10 (PluginsConstants)
+            144 LOAD_ATTR               21 (PLUGIN_ICON)
+            146 LOAD_FAST                2 (metadata)
+            148 LOAD_ATTR               22 (icon)
+
+157         150 BUILD_MAP                6
+            152 POP_BLOCK
+            154 RETURN_VALUE
+
+165     >>  156 DUP_TOP
+            158 LOAD_GLOBAL             23 (Exception)
+            160 COMPARE_OP              10 (exception match)
+            162 EXTENDED_ARG             1
+            164 POP_JUMP_IF_FALSE      278
+            166 POP_TOP
+            168 STORE_FAST               5 (e)
+            170 POP_TOP
+            172 SETUP_FINALLY           92 (to 266)
+
+166         174 LOAD_CONST               0 (None)
+            176 STORE_FAST               6 (plugin_id)
+
+167         178 LOAD_FAST                2 (metadata)
+            180 POP_JUMP_IF_FALSE      190
+
+168         182 LOAD_FAST                2 (metadata)
+            184 LOAD_ATTR               12 (id)
+            186 STORE_FAST               6 (plugin_id)
+            188 JUMP_FORWARD            22 (to 212)
+
+169     >>  190 LOAD_GLOBAL             24 (isinstance)
+            192 LOAD_FAST                5 (e)
+            194 LOAD_GLOBAL              3 (PluginError)
+            196 CALL_FUNCTION            2
+            198 POP_JUMP_IF_FALSE      212
+            200 LOAD_FAST                5 (e)
+            202 LOAD_ATTR               25 (plugin_id)
+            204 POP_JUMP_IF_FALSE      212
+
+170         206 LOAD_FAST                5 (e)
+            208 LOAD_ATTR               25 (plugin_id)
+            210 STORE_FAST               6 (plugin_id)
+
+172     >>  212 LOAD_GLOBAL             24 (isinstance)
+            214 LOAD_FAST                5 (e)
+            216 LOAD_GLOBAL              3 (PluginError)
+            218 CALL_FUNCTION            2
+            220 POP_JUMP_IF_FALSE      244
+
+173         222 LOAD_FAST                5 (e)
+            224 LOAD_ATTR               25 (plugin_id)
+            226 POP_JUMP_IF_TRUE       238
+            228 LOAD_FAST                6 (plugin_id)
+            230 POP_JUMP_IF_FALSE      238
+
+174         232 LOAD_FAST                6 (plugin_id)
+            234 LOAD_FAST                5 (e)
+            236 STORE_ATTR              25 (plugin_id)
+
+175     >>  238 LOAD_FAST                5 (e)
+            240 RAISE_VARARGS            1
+            242 JUMP_FORWARD            18 (to 262)
+
+177     >>  244 LOAD_GLOBAL              3 (PluginError)
+            246 LOAD_GLOBAL             26 (traceback)
+            248 LOAD_METHOD             27 (format_exc)
+            250 CALL_METHOD              0
+            252 LOAD_FAST                6 (plugin_id)
+            254 LOAD_CONST               6 (('message', 'plugin_id'))
+            256 CALL_FUNCTION_KW         2
+            258 LOAD_FAST                5 (e)
+            260 RAISE_VARARGS            2
+        >>  262 POP_BLOCK
+            264 BEGIN_FINALLY
+        >>  266 LOAD_CONST               0 (None)
+            268 STORE_FAST               5 (e)
+            270 DELETE_FAST              5 (e)
+            272 END_FINALLY
+            274 POP_EXCEPT
+            276 JUMP_FORWARD             2 (to 280)
+        >>  278 END_FINALLY
+        >>  280 LOAD_CONST               0 (None)
+            282 RETURN_VALUE

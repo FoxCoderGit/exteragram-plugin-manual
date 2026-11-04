@@ -1,0 +1,15 @@
+args: ('text_to_flush',)
+consts: [None]
+ 93           0 LOAD_DEREF               0 (message)
+              2 LOAD_FAST                0 (text_to_flush)
+              4 INPLACE_ADD
+              6 STORE_DEREF              0 (message)
+
+ 94           8 LOAD_DEREF               1 (message_len)
+             10 LOAD_GLOBAL              0 (len)
+             12 LOAD_FAST                0 (text_to_flush)
+             14 CALL_FUNCTION            1
+             16 INPLACE_ADD
+             18 STORE_DEREF              1 (message_len)
+             20 LOAD_CONST               0 (None)
+             22 RETURN_VALUE

@@ -1,0 +1,397 @@
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (None)
+              4 IMPORT_NAME              0 (traceback)
+              6 STORE_NAME               0 (traceback)
+
+  2           8 LOAD_CONST               0 (0)
+             10 LOAD_CONST               2 (('Any',))
+             12 IMPORT_NAME              1 (typing)
+             14 IMPORT_FROM              2 (Any)
+             16 STORE_NAME               2 (Any)
+             18 POP_TOP
+
+  4          20 LOAD_CONST               0 (0)
+             22 LOAD_CONST               3 (('View',))
+             24 IMPORT_NAME              3 (android.view)
+             26 IMPORT_FROM              4 (View)
+             28 STORE_NAME               4 (View)
+             30 POP_TOP
+
+  5          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               4 (('AppUtils',))
+             36 IMPORT_NAME              5 (com.exteragram.messenger.utils)
+             38 IMPORT_FROM              6 (AppUtils)
+             40 STORE_NAME               6 (AppUtils)
+             42 POP_TOP
+
+  6          44 LOAD_CONST               0 (0)
+             46 LOAD_CONST               5 (('dynamic_proxy', 'static_proxy', 'Override', 'jvoid', 'jclass'))
+             48 IMPORT_NAME              7 (java)
+             50 IMPORT_FROM              8 (dynamic_proxy)
+             52 STORE_NAME               8 (dynamic_proxy)
+             54 IMPORT_FROM              9 (static_proxy)
+             56 STORE_NAME               9 (static_proxy)
+             58 IMPORT_FROM             10 (Override)
+             60 STORE_NAME              10 (Override)
+             62 IMPORT_FROM             11 (jvoid)
+             64 STORE_NAME              11 (jvoid)
+             66 IMPORT_FROM             12 (jclass)
+             68 STORE_NAME              12 (jclass)
+             70 POP_TOP
+
+  7          72 LOAD_CONST               0 (0)
+             74 LOAD_CONST               6 (('Runnable',))
+             76 IMPORT_NAME             13 (java.lang)
+             78 IMPORT_FROM             14 (Runnable)
+             80 STORE_NAME              14 (Runnable)
+             82 POP_TOP
+
+  8          84 LOAD_CONST               0 (0)
+             86 LOAD_CONST               7 (('AndroidUtilities',))
+             88 IMPORT_NAME             15 (org.telegram.messenger)
+             90 IMPORT_FROM             16 (AndroidUtilities)
+             92 STORE_NAME              16 (AndroidUtilities)
+             94 POP_TOP
+
+ 11          96 LOAD_BUILD_CLASS
+             98 LOAD_CONST               8 (<code object OnClickListener at 0x000001C80EC9BDF0, file "android_utils.py", line 11>)
+            100 LOAD_CONST               9 ('OnClickListener')
+            102 MAKE_FUNCTION            0
+            104 LOAD_CONST               9 ('OnClickListener')
+            106 LOAD_NAME                8 (dynamic_proxy)
+            108 LOAD_NAME                4 (View)
+            110 LOAD_ATTR               17 (OnClickListener)
+            112 CALL_FUNCTION            1
+            114 CALL_FUNCTION            3
+            116 STORE_NAME              17 (OnClickListener)
+
+ 23         118 LOAD_BUILD_CLASS
+            120 LOAD_CONST              10 (<code object OnLongClickListener at 0x000001C80EC9E500, file "android_utils.py", line 23>)
+            122 LOAD_CONST              11 ('OnLongClickListener')
+            124 MAKE_FUNCTION            0
+            126 LOAD_CONST              11 ('OnLongClickListener')
+            128 LOAD_NAME                8 (dynamic_proxy)
+            130 LOAD_NAME                4 (View)
+            132 LOAD_ATTR               18 (OnLongClickListener)
+            134 CALL_FUNCTION            1
+            136 CALL_FUNCTION            3
+            138 STORE_NAME              18 (OnLongClickListener)
+
+ 37         140 LOAD_CONST              20 ((0,))
+            142 LOAD_NAME               19 (callable)
+            144 LOAD_CONST              12 (('func',))
+            146 BUILD_CONST_KEY_MAP      1
+            148 LOAD_CONST              13 (<code object run_on_ui_thread at 0x000001C80EC9E870, file "android_utils.py", line 37>)
+            150 LOAD_CONST              14 ('run_on_ui_thread')
+            152 MAKE_FUNCTION            5 (defaults, annotations)
+            154 STORE_NAME              20 (run_on_ui_thread)
+
+ 41         156 LOAD_NAME                2 (Any)
+            158 LOAD_CONST              15 (('data',))
+            160 BUILD_CONST_KEY_MAP      1
+            162 LOAD_CONST              16 (<code object log at 0x000001C810355500, file "android_utils.py", line 41>)
+            164 LOAD_CONST              17 ('log')
+            166 MAKE_FUNCTION            4 (annotations)
+            168 STORE_NAME              21 (log)
+
+ 48         170 LOAD_BUILD_CLASS
+            172 LOAD_CONST              18 (<code object R at 0x000001C810361BE0, file "android_utils.py", line 48>)
+            174 LOAD_CONST              19 ('R')
+            176 MAKE_FUNCTION            0
+            178 LOAD_CONST              19 ('R')
+            180 LOAD_NAME                9 (static_proxy)
+            182 LOAD_CONST               1 (None)
+            184 LOAD_NAME               14 (Runnable)
+            186 CALL_FUNCTION            2
+            188 CALL_FUNCTION            3
+            190 STORE_NAME              22 (R)
+            192 LOAD_CONST               1 (None)
+            194 RETURN_VALUE
+
+Disassembly of <code object OnClickListener at 0x000001C80EC9BDF0, file "android_utils.py", line 11>:
+ 11           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('OnClickListener')
+              6 STORE_NAME               2 (__qualname__)
+
+ 12           8 LOAD_NAME                3 (callable)
+             10 LOAD_CONST               1 (('fn',))
+             12 BUILD_CONST_KEY_MAP      1
+             14 LOAD_CLOSURE             0 (__class__)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object __init__ at 0x000001C80EC9B870, file "android_utils.py", line 12>)
+             20 LOAD_CONST               3 ('OnClickListener.__init__')
+             22 MAKE_FUNCTION           12 (annotations, closure)
+             24 STORE_NAME               4 (__init__)
+
+ 16          26 LOAD_CONST               4 (<code object onClick at 0x000001C80EC9BC90, file "android_utils.py", line 16>)
+             28 LOAD_CONST               5 ('OnClickListener.onClick')
+             30 MAKE_FUNCTION            0
+             32 STORE_NAME               5 (onClick)
+             34 LOAD_CLOSURE             0 (__class__)
+             36 DUP_TOP
+             38 STORE_NAME               6 (__classcell__)
+             40 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C80EC9B870, file "android_utils.py", line 12>:
+ 13           0 LOAD_GLOBAL              0 (super)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (__init__)
+              6 CALL_METHOD              0
+              8 POP_TOP
+
+ 14          10 LOAD_FAST                1 (fn)
+             12 LOAD_FAST                0 (self)
+             14 STORE_ATTR               2 (_fn)
+             16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+Disassembly of <code object onClick at 0x000001C80EC9BC90, file "android_utils.py", line 16>:
+ 17           0 SETUP_FINALLY           12 (to 14)
+
+ 18           2 LOAD_FAST                0 (self)
+              4 LOAD_METHOD              0 (_fn)
+              6 CALL_METHOD              0
+              8 POP_TOP
+             10 POP_BLOCK
+             12 JUMP_FORWARD            48 (to 62)
+
+ 19     >>   14 DUP_TOP
+             16 LOAD_GLOBAL              1 (Exception)
+             18 COMPARE_OP              10 (exception match)
+             20 POP_JUMP_IF_FALSE       60
+             22 POP_TOP
+             24 STORE_FAST               2 (e)
+             26 POP_TOP
+             28 SETUP_FINALLY           18 (to 48)
+
+ 20          30 LOAD_GLOBAL              2 (log)
+             32 LOAD_CONST               1 ('Error in onClick listener: ')
+             34 LOAD_FAST                2 (e)
+             36 FORMAT_VALUE             0
+             38 BUILD_STRING             2
+             40 CALL_FUNCTION            1
+             42 POP_TOP
+             44 POP_BLOCK
+             46 BEGIN_FINALLY
+        >>   48 LOAD_CONST               0 (None)
+             50 STORE_FAST               2 (e)
+             52 DELETE_FAST              2 (e)
+             54 END_FINALLY
+             56 POP_EXCEPT
+             58 JUMP_FORWARD             2 (to 62)
+        >>   60 END_FINALLY
+        >>   62 LOAD_CONST               0 (None)
+             64 RETURN_VALUE
+
+Disassembly of <code object OnLongClickListener at 0x000001C80EC9E500, file "android_utils.py", line 23>:
+ 23           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('OnLongClickListener')
+              6 STORE_NAME               2 (__qualname__)
+
+ 24           8 LOAD_NAME                3 (callable)
+             10 LOAD_CONST               1 (('fn',))
+             12 BUILD_CONST_KEY_MAP      1
+             14 LOAD_CLOSURE             0 (__class__)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object __init__ at 0x000001C80EC9E030, file "android_utils.py", line 24>)
+             20 LOAD_CONST               3 ('OnLongClickListener.__init__')
+             22 MAKE_FUNCTION           12 (annotations, closure)
+             24 STORE_NAME               4 (__init__)
+
+ 28          26 LOAD_CONST               4 (<code object onLongClick at 0x000001C80EC9E240, file "android_utils.py", line 28>)
+             28 LOAD_CONST               5 ('OnLongClickListener.onLongClick')
+             30 MAKE_FUNCTION            0
+             32 STORE_NAME               5 (onLongClick)
+             34 LOAD_CLOSURE             0 (__class__)
+             36 DUP_TOP
+             38 STORE_NAME               6 (__classcell__)
+             40 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C80EC9E030, file "android_utils.py", line 24>:
+ 25           0 LOAD_GLOBAL              0 (super)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (__init__)
+              6 CALL_METHOD              0
+              8 POP_TOP
+
+ 26          10 LOAD_FAST                1 (fn)
+             12 LOAD_FAST                0 (self)
+             14 STORE_ATTR               2 (_fn)
+             16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+Disassembly of <code object onLongClick at 0x000001C80EC9E240, file "android_utils.py", line 28>:
+ 29           0 SETUP_FINALLY           14 (to 16)
+
+ 30           2 LOAD_FAST                0 (self)
+              4 LOAD_METHOD              0 (_fn)
+              6 CALL_METHOD              0
+              8 POP_TOP
+
+ 31          10 POP_BLOCK
+             12 LOAD_CONST               1 (True)
+             14 RETURN_VALUE
+
+ 32     >>   16 DUP_TOP
+             18 LOAD_GLOBAL              1 (Exception)
+             20 COMPARE_OP              10 (exception match)
+             22 POP_JUMP_IF_FALSE       68
+             24 POP_TOP
+             26 STORE_FAST               2 (e)
+             28 POP_TOP
+             30 SETUP_FINALLY           24 (to 56)
+
+ 33          32 LOAD_GLOBAL              2 (log)
+             34 LOAD_CONST               2 ('Error in onLongClick listener: ')
+             36 LOAD_FAST                2 (e)
+             38 FORMAT_VALUE             0
+             40 BUILD_STRING             2
+             42 CALL_FUNCTION            1
+             44 POP_TOP
+
+ 34          46 POP_BLOCK
+             48 POP_EXCEPT
+             50 CALL_FINALLY             4 (to 56)
+             52 LOAD_CONST               3 (False)
+             54 RETURN_VALUE
+        >>   56 LOAD_CONST               0 (None)
+             58 STORE_FAST               2 (e)
+             60 DELETE_FAST              2 (e)
+             62 END_FINALLY
+             64 POP_EXCEPT
+             66 JUMP_FORWARD             2 (to 70)
+        >>   68 END_FINALLY
+        >>   70 LOAD_CONST               0 (None)
+             72 RETURN_VALUE
+
+Disassembly of <code object run_on_ui_thread at 0x000001C80EC9E870, file "android_utils.py", line 37>:
+ 38           0 LOAD_GLOBAL              0 (AndroidUtilities)
+              2 LOAD_METHOD              1 (runOnUIThread)
+              4 LOAD_GLOBAL              2 (R)
+              6 LOAD_FAST                0 (func)
+              8 CALL_FUNCTION            1
+             10 LOAD_FAST                1 (delay)
+             12 CALL_METHOD              2
+             14 POP_TOP
+             16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+Disassembly of <code object log at 0x000001C810355500, file "android_utils.py", line 41>:
+ 42           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (data)
+              4 LOAD_GLOBAL              1 (str)
+              6 LOAD_GLOBAL              2 (int)
+              8 LOAD_GLOBAL              3 (float)
+             10 LOAD_GLOBAL              4 (bool)
+             12 BUILD_TUPLE              4
+             14 CALL_FUNCTION            2
+             16 POP_JUMP_IF_TRUE        26
+             18 LOAD_FAST                0 (data)
+             20 LOAD_CONST               0 (None)
+             22 COMPARE_OP               8 (is)
+             24 POP_JUMP_IF_FALSE       42
+
+ 43     >>   26 LOAD_GLOBAL              5 (AppUtils)
+             28 LOAD_METHOD              6 (log)
+             30 LOAD_GLOBAL              1 (str)
+             32 LOAD_FAST                0 (data)
+             34 CALL_FUNCTION            1
+             36 CALL_METHOD              1
+             38 POP_TOP
+             40 JUMP_FORWARD            10 (to 52)
+
+ 45     >>   42 LOAD_GLOBAL              5 (AppUtils)
+             44 LOAD_METHOD              7 (printObjectDetails)
+             46 LOAD_FAST                0 (data)
+             48 CALL_METHOD              1
+             50 POP_TOP
+        >>   52 LOAD_CONST               0 (None)
+             54 RETURN_VALUE
+
+Disassembly of <code object R at 0x000001C810361BE0, file "android_utils.py", line 48>:
+ 48           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('R')
+              6 STORE_NAME               2 (__qualname__)
+
+ 49           8 LOAD_CLOSURE             0 (__class__)
+             10 BUILD_TUPLE              1
+             12 LOAD_CONST               1 (<code object __init__ at 0x000001C810355660, file "android_utils.py", line 49>)
+             14 LOAD_CONST               2 ('R.__init__')
+             16 MAKE_FUNCTION            8 (closure)
+             18 STORE_NAME               3 (__init__)
+
+ 53          20 LOAD_NAME                4 (Override)
+             22 LOAD_NAME                5 (jvoid)
+             24 BUILD_LIST               0
+             26 CALL_FUNCTION            2
+
+ 54          28 LOAD_CONST               3 (<code object run at 0x000001C810355710, file "android_utils.py", line 53>)
+             30 LOAD_CONST               4 ('R.run')
+             32 MAKE_FUNCTION            0
+             34 CALL_FUNCTION            1
+             36 STORE_NAME               6 (run)
+             38 LOAD_CLOSURE             0 (__class__)
+             40 DUP_TOP
+             42 STORE_NAME               7 (__classcell__)
+             44 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C810355660, file "android_utils.py", line 49>:
+ 50           0 LOAD_GLOBAL              0 (super)
+              2 LOAD_GLOBAL              1 (R)
+              4 LOAD_FAST                0 (self)
+              6 CALL_FUNCTION            2
+              8 LOAD_METHOD              2 (__init__)
+             10 CALL_METHOD              0
+             12 POP_TOP
+
+ 51          14 LOAD_FAST                1 (fn)
+             16 LOAD_FAST                0 (self)
+             18 STORE_ATTR               3 (_fn)
+             20 LOAD_CONST               0 (None)
+             22 RETURN_VALUE
+
+Disassembly of <code object run at 0x000001C810355710, file "android_utils.py", line 53>:
+ 55           0 SETUP_FINALLY           12 (to 14)
+
+ 56           2 LOAD_FAST                0 (self)
+              4 LOAD_METHOD              0 (_fn)
+              6 CALL_METHOD              0
+              8 POP_TOP
+             10 POP_BLOCK
+             12 JUMP_FORWARD            58 (to 72)
+
+ 57     >>   14 DUP_TOP
+             16 LOAD_GLOBAL              1 (Exception)
+             18 COMPARE_OP              10 (exception match)
+             20 POP_JUMP_IF_FALSE       70
+             22 POP_TOP
+             24 STORE_FAST               1 (e)
+             26 POP_TOP
+             28 SETUP_FINALLY           28 (to 58)
+
+ 58          30 LOAD_GLOBAL              2 (log)
+             32 LOAD_CONST               1 ('Error in runnable: ')
+             34 LOAD_FAST                1 (e)
+             36 FORMAT_VALUE             0
+             38 LOAD_CONST               2 ('\n')
+             40 LOAD_GLOBAL              3 (traceback)
+             42 LOAD_METHOD              4 (format_exc)
+             44 CALL_METHOD              0
+             46 FORMAT_VALUE             0
+             48 BUILD_STRING             4
+             50 CALL_FUNCTION            1
+             52 POP_TOP
+             54 POP_BLOCK
+             56 BEGIN_FINALLY
+        >>   58 LOAD_CONST               0 (None)
+             60 STORE_FAST               1 (e)
+             62 DELETE_FAST              1 (e)
+             64 END_FINALLY
+             66 POP_EXCEPT
+             68 JUMP_FORWARD             2 (to 72)
+        >>   70 END_FINALLY
+        >>   72 LOAD_CONST               0 (None)
+             74 RETURN_VALUE

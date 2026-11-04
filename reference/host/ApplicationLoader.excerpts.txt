@@ -1,0 +1,85 @@
+JADX source: org/telegram/messenger/ApplicationLoader.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+22: import android.util.Log;
+23: import android.view.ViewGroup;
+24: import androidx.multidex.MultiDex;
+25: import com.exteragram.messenger.ExteraConfig;
+26: import com.exteragram.messenger.camera.CameraXUtils;
+27: import com.exteragram.messenger.maps.yandex.YandexLocationProvider;
+28: import com.exteragram.messenger.maps.yandex.YandexMapsProvider;
+29: import com.exteragram.messenger.plugins.PluginsController;
+30: import com.exteragram.messenger.updater.UpdateAppAlertDialog;
+31: import com.exteragram.messenger.updater.UpdateLayout;
+32: import com.exteragram.messenger.updater.UpdaterUtils;
+33: import com.exteragram.messenger.utils.ChatUtils;
+34: import com.exteragram.messenger.utils.RemoteUtils;
+35: import com.google.android.gms.common.GooglePlayServicesUtil;
+36: import com.google.firebase.analytics.FirebaseAnalytics;
+37: import com.google.firebase.crashlytics.FirebaseCrashlytics;
+38: import java.io.File;
+39: import java.util.ArrayList;
+40: import java.util.Locale;
+41: import org.json.JSONObject;
+42: import org.telegram.messenger.voip.VideoCapturerDevice;
+43: import org.telegram.tgnet.ConnectionsManager;
+
+[...]
+346:                         ApplicationLoader.ensureCurrentNetworkGet(true);
+347:                     }
+348:                 }
+349:             };
+350:             if (BuildVars.LOGS_ENABLED) {
+351:                 FileLog.d("load libs time = " + (SystemClock.elapsedRealtime() - startTime));
+352:             }
+353:             if (BuildVars.DEBUG_VERSION || ExteraConfig.pluginsEngine) {
+354:                 final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+355:                 Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() { // from class: org.telegram.messenger.ApplicationLoader$$ExternalSyntheticLambda2
+356:                     /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+357:                     @Override // java.lang.Thread.UncaughtExceptionHandler
+358:                     public final void uncaughtException(Thread thread, Throwable th) {
+359:                         ApplicationLoader.$r8$lambda$NY8LiAdXEiNm7oQtKqIv0_Zxl0c(defaultUncaughtExceptionHandler, thread, th);
+360:                     }
+361:                 });
+362:             }
+363:             applicationHandler = new Handler(applicationContext.getMainLooper());
+364:             RemoteUtils.initCached();
+365:             AndroidUtilities.runOnUIThread(new Runnable() { // from class: org.telegram.messenger.ApplicationLoader$$ExternalSyntheticLambda3
+366:                 /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+367:                 @Override // java.lang.Runnable
+
+[...]
+376:             throw new RuntimeException("can't load native libraries " + Build.CPU_ABI + " lookup folder " + NativeLoader.getAbiFolder());
+377:         }
+378:     }
+379: 
+380:     public static /* synthetic */ void $r8$lambda$NY8LiAdXEiNm7oQtKqIv0_Zxl0c(Thread.UncaughtExceptionHandler uncaughtExceptionHandler, Thread thread, Throwable th) {
+381:         String stackTraceString = Log.getStackTraceString(th);
+382:         try {
+383:             if (ExteraConfig.pluginsEngine) {
+384:                 SharedPreferences.Editor editorEdit = PluginsController.getInstance().preferences.edit();
+385:                 editorEdit.putBoolean("had_crash", true).apply();
+386:                 String str = null;
+387:                 for (String str2 : PluginsController.getInstance().plugins.keySet()) {
+388:                     if (stackTraceString.contains(str2)) {
+389:                         str = str2;
+390:                     }
+391:                 }
+392:                 if (str != null) {
+393:                     editorEdit.putString("crashed_plugin_id", str).apply();
+394:                     FileLog.e("Plugin crash detected for plugin: " + str);
+395:                 }
+396:             }
+397:             ((ClipboardManager) applicationContext.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stackTraceString));
+398:         } catch (Exception e) {
+399:             FileLog.e(e);
+400:         }
+401:         FileLog.e(stackTraceString);
+402:         if (uncaughtExceptionHandler != null) {
+403:             uncaughtExceptionHandler.uncaughtException(thread, th);
+404:         }
+405:     }
+406: 
+407:     public static void startPushService() {

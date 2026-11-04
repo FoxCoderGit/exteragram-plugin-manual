@@ -1,0 +1,90 @@
+args: ('cls', 'host', 'port')
+consts: [None, 'Server already running on ', ':', ('target', 'args'), True, 'Server started in background thread on ']
+ 66           0 LOAD_FAST                1 (host)
+              2 LOAD_CONST               0 (None)
+              4 COMPARE_OP               8 (is)
+              6 POP_JUMP_IF_FALSE       14
+
+ 67           8 LOAD_FAST                0 (cls)
+             10 LOAD_ATTR                0 (DEFAULT_HOST)
+             12 STORE_FAST               1 (host)
+
+ 68     >>   14 LOAD_FAST                2 (port)
+             16 LOAD_CONST               0 (None)
+             18 COMPARE_OP               8 (is)
+             20 POP_JUMP_IF_FALSE       28
+
+ 69          22 LOAD_FAST                0 (cls)
+             24 LOAD_ATTR                1 (DEFAULT_PORT)
+             26 STORE_FAST               2 (port)
+
+ 71     >>   28 LOAD_FAST                0 (cls)
+             30 LOAD_ATTR                2 (_is_running)
+             32 POP_JUMP_IF_FALSE       76
+             34 LOAD_FAST                0 (cls)
+             36 LOAD_ATTR                3 (_server_thread)
+             38 POP_JUMP_IF_FALSE       76
+             40 LOAD_FAST                0 (cls)
+             42 LOAD_ATTR                3 (_server_thread)
+             44 LOAD_METHOD              4 (is_alive)
+             46 CALL_METHOD              0
+             48 POP_JUMP_IF_FALSE       76
+
+ 72          50 LOAD_GLOBAL              5 (log)
+             52 LOAD_CONST               1 ('Server already running on ')
+             54 LOAD_FAST                1 (host)
+             56 FORMAT_VALUE             0
+             58 LOAD_CONST               2 (':')
+             60 LOAD_FAST                2 (port)
+             62 FORMAT_VALUE             0
+             64 BUILD_STRING             4
+             66 CALL_FUNCTION            1
+             68 POP_TOP
+
+ 73          70 LOAD_FAST                0 (cls)
+             72 LOAD_ATTR                3 (_server_thread)
+             74 RETURN_VALUE
+
+ 75     >>   76 LOAD_GLOBAL              6 (threading)
+             78 LOAD_ATTR                7 (Thread)
+
+ 76          80 LOAD_FAST                0 (cls)
+             82 LOAD_ATTR                8 (_server_thread_function)
+             84 LOAD_FAST                1 (host)
+             86 LOAD_FAST                2 (port)
+             88 BUILD_TUPLE              2
+
+ 75          90 LOAD_CONST               3 (('target', 'args'))
+             92 CALL_FUNCTION_KW         2
+             94 LOAD_FAST                0 (cls)
+             96 STORE_ATTR               3 (_server_thread)
+
+ 78          98 LOAD_CONST               4 (True)
+            100 LOAD_FAST                0 (cls)
+            102 LOAD_ATTR                3 (_server_thread)
+            104 STORE_ATTR               9 (daemon)
+
+ 79         106 LOAD_FAST                0 (cls)
+            108 LOAD_ATTR                3 (_server_thread)
+            110 LOAD_METHOD             10 (start)
+            112 CALL_METHOD              0
+            114 POP_TOP
+
+ 80         116 LOAD_CONST               4 (True)
+            118 LOAD_FAST                0 (cls)
+            120 STORE_ATTR               2 (_is_running)
+
+ 81         122 LOAD_GLOBAL              5 (log)
+            124 LOAD_CONST               5 ('Server started in background thread on ')
+            126 LOAD_FAST                1 (host)
+            128 FORMAT_VALUE             0
+            130 LOAD_CONST               2 (':')
+            132 LOAD_FAST                2 (port)
+            134 FORMAT_VALUE             0
+            136 BUILD_STRING             4
+            138 CALL_FUNCTION            1
+            140 POP_TOP
+
+ 82         142 LOAD_FAST                0 (cls)
+            144 LOAD_ATTR                3 (_server_thread)
+            146 RETURN_VALUE

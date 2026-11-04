@@ -1,0 +1,21 @@
+args: ('self', 'listener')
+consts: ['Sets a listener to be invoked when the dialog is dismissed.', None]
+162           0 LOAD_FAST                1 (listener)
+              2 POP_JUMP_IF_FALSE       14
+              4 LOAD_GLOBAL              0 (_DismissListenerProxy)
+              6 LOAD_FAST                1 (listener)
+              8 LOAD_FAST                0 (self)
+             10 CALL_FUNCTION            2
+             12 JUMP_FORWARD             2 (to 16)
+        >>   14 LOAD_CONST               1 (None)
+        >>   16 STORE_FAST               2 (java_listener)
+
+163          18 LOAD_FAST                0 (self)
+             20 LOAD_ATTR                1 (_java_builder)
+             22 LOAD_METHOD              2 (setOnDismissListener)
+             24 LOAD_FAST                2 (java_listener)
+             26 CALL_METHOD              1
+             28 POP_TOP
+
+164          30 LOAD_FAST                0 (self)
+             32 RETURN_VALUE

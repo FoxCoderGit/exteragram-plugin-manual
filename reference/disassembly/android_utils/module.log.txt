@@ -1,0 +1,32 @@
+args: ('data',)
+consts: [None]
+ 42           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (data)
+              4 LOAD_GLOBAL              1 (str)
+              6 LOAD_GLOBAL              2 (int)
+              8 LOAD_GLOBAL              3 (float)
+             10 LOAD_GLOBAL              4 (bool)
+             12 BUILD_TUPLE              4
+             14 CALL_FUNCTION            2
+             16 POP_JUMP_IF_TRUE        26
+             18 LOAD_FAST                0 (data)
+             20 LOAD_CONST               0 (None)
+             22 COMPARE_OP               8 (is)
+             24 POP_JUMP_IF_FALSE       42
+
+ 43     >>   26 LOAD_GLOBAL              5 (AppUtils)
+             28 LOAD_METHOD              6 (log)
+             30 LOAD_GLOBAL              1 (str)
+             32 LOAD_FAST                0 (data)
+             34 CALL_FUNCTION            1
+             36 CALL_METHOD              1
+             38 POP_TOP
+             40 JUMP_FORWARD            10 (to 52)
+
+ 45     >>   42 LOAD_GLOBAL              5 (AppUtils)
+             44 LOAD_METHOD              7 (printObjectDetails)
+             46 LOAD_FAST                0 (data)
+             48 CALL_METHOD              1
+             50 POP_TOP
+        >>   52 LOAD_CONST               0 (None)
+             54 RETURN_VALUE

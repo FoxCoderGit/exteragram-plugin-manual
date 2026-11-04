@@ -1,0 +1,32 @@
+args: ()
+consts: ['PluginError', 'plugin_id', None, ('message', 'plugin_id'), 'PluginError.__init__', (None,)]
+ 44           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('PluginError')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 45          10 LOAD_NAME                3 (Optional)
+             12 LOAD_NAME                4 (str)
+             14 BINARY_SUBSCR
+             16 LOAD_NAME                5 (__annotations__)
+             18 LOAD_CONST               1 ('plugin_id')
+             20 STORE_SUBSCR
+
+ 47          22 LOAD_CONST               6 ((None,))
+             24 LOAD_NAME                4 (str)
+             26 LOAD_NAME                3 (Optional)
+             28 LOAD_NAME                4 (str)
+             30 BINARY_SUBSCR
+             32 LOAD_CONST               3 (('message', 'plugin_id'))
+             34 BUILD_CONST_KEY_MAP      2
+             36 LOAD_CLOSURE             0 (__class__)
+             38 BUILD_TUPLE              1
+             40 LOAD_CONST               4 (<code object __init__ at 0x000001C8104C7A80, file "base_plugin.py", line 47>)
+             42 LOAD_CONST               5 ('PluginError.__init__')
+             44 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             46 STORE_NAME               6 (__init__)
+             48 LOAD_CLOSURE             0 (__class__)
+             50 DUP_TOP
+             52 STORE_NAME               7 (__classcell__)
+             54 RETURN_VALUE

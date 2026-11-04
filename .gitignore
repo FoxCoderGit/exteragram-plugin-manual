@@ -1,0 +1,22 @@
+# Local APK extraction and generated reports
+.local/
+*.apk
+*.apks
+*.aab
+*.dex
+*.so
+*.pyc
+*.pyo
+*.imy
+*.zip
+*.egg
+__pycache__/
+# Machine-specific configuration and credentials
+.env
+.env.*
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

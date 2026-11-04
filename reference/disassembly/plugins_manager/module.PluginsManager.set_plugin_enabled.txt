@@ -1,0 +1,364 @@
+args: ('cls', 'plugin_id', 'enabled')
+consts: [None, 'Plugin ', ' not found, cannot set enabled state.', ('message', 'plugin_id'), False, 'plugin_enabled_', 'Cannot enable broken plugin ', '. See previous error:\n', ' is already enabled and initialized.', True, 'Initializing plugin ', '...', ('handle_exceptions',), ' enabled and initialized.', ' is already disabled.', 'Unloading resources for plugin ', ' disabled and resources released.', 'Error enabling plugin ', ', rolling back state:\n', 'Error disabling plugin ', ':\n']
+503           0 LOAD_FAST                1 (plugin_id)
+              2 LOAD_FAST                0 (cls)
+              4 LOAD_ATTR                0 (_plugins)
+              6 COMPARE_OP               7 (not in)
+              8 POP_JUMP_IF_FALSE       30
+
+504          10 LOAD_GLOBAL              1 (PluginError)
+             12 LOAD_CONST               1 ('Plugin ')
+             14 LOAD_FAST                1 (plugin_id)
+             16 FORMAT_VALUE             0
+             18 LOAD_CONST               2 (' not found, cannot set enabled state.')
+             20 BUILD_STRING             3
+
+505          22 LOAD_FAST                1 (plugin_id)
+
+504          24 LOAD_CONST               3 (('message', 'plugin_id'))
+             26 CALL_FUNCTION_KW         2
+             28 RAISE_VARARGS            1
+
+507     >>   30 LOAD_FAST                0 (cls)
+             32 LOAD_ATTR                0 (_plugins)
+             34 LOAD_FAST                1 (plugin_id)
+             36 BINARY_SUBSCR
+             38 STORE_FAST               3 (plugin_instance)
+
+509          40 LOAD_FAST                2 (enabled)
+             42 POP_JUMP_IF_FALSE      110
+             44 LOAD_FAST                3 (plugin_instance)
+             46 LOAD_ATTR                2 (error_message)
+             48 POP_JUMP_IF_FALSE      110
+
+510          50 LOAD_CONST               4 (False)
+             52 LOAD_FAST                3 (plugin_instance)
+             54 STORE_ATTR               3 (enabled)
+
+511          56 LOAD_GLOBAL              4 (ExteraConfig)
+             58 LOAD_ATTR                5 (editor)
+             60 LOAD_METHOD              6 (putBoolean)
+             62 LOAD_CONST               5 ('plugin_enabled_')
+             64 LOAD_FAST                1 (plugin_id)
+             66 FORMAT_VALUE             0
+             68 BUILD_STRING             2
+             70 LOAD_CONST               4 (False)
+             72 CALL_METHOD              2
+             74 LOAD_METHOD              7 (apply)
+             76 CALL_METHOD              0
+             78 POP_TOP
+
+512          80 LOAD_CONST               6 ('Cannot enable broken plugin ')
+             82 LOAD_FAST                1 (plugin_id)
+             84 FORMAT_VALUE             0
+             86 LOAD_CONST               7 ('. See previous error:\n')
+             88 LOAD_FAST                3 (plugin_instance)
+             90 LOAD_ATTR                2 (error_message)
+             92 FORMAT_VALUE             0
+             94 BUILD_STRING             4
+             96 STORE_FAST               4 (reason)
+
+513          98 LOAD_GLOBAL              1 (PluginError)
+            100 LOAD_FAST                4 (reason)
+            102 LOAD_FAST                1 (plugin_id)
+            104 LOAD_CONST               3 (('message', 'plugin_id'))
+            106 CALL_FUNCTION_KW         2
+            108 RAISE_VARARGS            1
+
+515     >>  110 EXTENDED_ARG             1
+            112 SETUP_FINALLY          272 (to 386)
+
+516         114 LOAD_FAST                2 (enabled)
+            116 POP_JUMP_IF_FALSE      244
+
+517         118 LOAD_FAST                3 (plugin_instance)
+            120 LOAD_ATTR                3 (enabled)
+            122 POP_JUMP_IF_FALSE      154
+            124 LOAD_FAST                3 (plugin_instance)
+            126 LOAD_ATTR                8 (initialized)
+            128 POP_JUMP_IF_FALSE      154
+
+518         130 LOAD_GLOBAL              9 (android_utils)
+            132 LOAD_METHOD             10 (log)
+            134 LOAD_CONST               1 ('Plugin ')
+            136 LOAD_FAST                1 (plugin_id)
+            138 FORMAT_VALUE             0
+            140 LOAD_CONST               8 (' is already enabled and initialized.')
+            142 BUILD_STRING             3
+            144 CALL_METHOD              1
+            146 POP_TOP
+
+519         148 POP_BLOCK
+            150 LOAD_CONST               9 (True)
+            152 RETURN_VALUE
+
+521     >>  154 LOAD_CONST               9 (True)
+            156 LOAD_FAST                3 (plugin_instance)
+            158 STORE_ATTR               3 (enabled)
+
+523         160 LOAD_FAST                3 (plugin_instance)
+            162 LOAD_ATTR                8 (initialized)
+            164 POP_JUMP_IF_TRUE       242
+
+524         166 LOAD_GLOBAL              9 (android_utils)
+            168 LOAD_METHOD             10 (log)
+            170 LOAD_CONST              10 ('Initializing plugin ')
+            172 LOAD_FAST                1 (plugin_id)
+            174 FORMAT_VALUE             0
+            176 LOAD_CONST              11 ('...')
+            178 BUILD_STRING             3
+            180 CALL_METHOD              1
+            182 POP_TOP
+
+525         184 LOAD_FAST                0 (cls)
+            186 LOAD_METHOD             11 (cleanup_plugin)
+            188 LOAD_FAST                1 (plugin_id)
+            190 CALL_METHOD              1
+            192 POP_TOP
+
+526         194 LOAD_FAST                0 (cls)
+            196 LOAD_ATTR               12 (_safe_execute)
+            198 LOAD_FAST                3 (plugin_instance)
+            200 LOAD_GLOBAL             13 (PluginsConstants)
+            202 LOAD_ATTR               14 (ON_PLUGIN_LOAD)
+            204 LOAD_CONST               4 (False)
+            206 LOAD_CONST              12 (('handle_exceptions',))
+            208 CALL_FUNCTION_KW         3
+            210 POP_TOP
+
+527         212 LOAD_CONST               9 (True)
+            214 LOAD_FAST                3 (plugin_instance)
+            216 STORE_ATTR               8 (initialized)
+
+528         218 LOAD_CONST               0 (None)
+            220 LOAD_FAST                3 (plugin_instance)
+            222 STORE_ATTR               2 (error_message)
+
+529         224 LOAD_GLOBAL              9 (android_utils)
+            226 LOAD_METHOD             10 (log)
+            228 LOAD_CONST               1 ('Plugin ')
+            230 LOAD_FAST                1 (plugin_id)
+            232 FORMAT_VALUE             0
+            234 LOAD_CONST              13 (' enabled and initialized.')
+            236 BUILD_STRING             3
+            238 CALL_METHOD              1
+            240 POP_TOP
+        >>  242 JUMP_FORWARD           112 (to 356)
+
+531     >>  244 LOAD_FAST                3 (plugin_instance)
+            246 LOAD_ATTR                3 (enabled)
+            248 EXTENDED_ARG             1
+            250 POP_JUMP_IF_TRUE       276
+
+532         252 LOAD_GLOBAL              9 (android_utils)
+            254 LOAD_METHOD             10 (log)
+            256 LOAD_CONST               1 ('Plugin ')
+            258 LOAD_FAST                1 (plugin_id)
+            260 FORMAT_VALUE             0
+            262 LOAD_CONST              14 (' is already disabled.')
+            264 BUILD_STRING             3
+            266 CALL_METHOD              1
+            268 POP_TOP
+
+533         270 POP_BLOCK
+            272 LOAD_CONST               9 (True)
+            274 RETURN_VALUE
+
+535     >>  276 LOAD_FAST                3 (plugin_instance)
+            278 LOAD_ATTR                8 (initialized)
+            280 EXTENDED_ARG             1
+            282 POP_JUMP_IF_FALSE      322
+
+536         284 LOAD_GLOBAL              9 (android_utils)
+            286 LOAD_METHOD             10 (log)
+            288 LOAD_CONST              15 ('Unloading resources for plugin ')
+            290 LOAD_FAST                1 (plugin_id)
+            292 FORMAT_VALUE             0
+            294 LOAD_CONST              11 ('...')
+            296 BUILD_STRING             3
+            298 CALL_METHOD              1
+            300 POP_TOP
+
+537         302 LOAD_FAST                0 (cls)
+            304 LOAD_METHOD             12 (_safe_execute)
+            306 LOAD_FAST                3 (plugin_instance)
+            308 LOAD_GLOBAL             13 (PluginsConstants)
+            310 LOAD_ATTR               15 (ON_PLUGIN_UNLOAD)
+            312 CALL_METHOD              2
+            314 POP_TOP
+
+538         316 LOAD_CONST               4 (False)
+            318 LOAD_FAST                3 (plugin_instance)
+            320 STORE_ATTR               8 (initialized)
+
+540     >>  322 LOAD_CONST               4 (False)
+            324 LOAD_FAST                3 (plugin_instance)
+            326 STORE_ATTR               3 (enabled)
+
+542         328 LOAD_FAST                0 (cls)
+            330 LOAD_METHOD             11 (cleanup_plugin)
+            332 LOAD_FAST                1 (plugin_id)
+            334 CALL_METHOD              1
+            336 POP_TOP
+
+544         338 LOAD_GLOBAL              9 (android_utils)
+            340 LOAD_METHOD             10 (log)
+            342 LOAD_CONST               1 ('Plugin ')
+            344 LOAD_FAST                1 (plugin_id)
+            346 FORMAT_VALUE             0
+            348 LOAD_CONST              16 (' disabled and resources released.')
+            350 BUILD_STRING             3
+            352 CALL_METHOD              1
+            354 POP_TOP
+
+546     >>  356 LOAD_GLOBAL              4 (ExteraConfig)
+            358 LOAD_ATTR                5 (editor)
+            360 LOAD_METHOD              6 (putBoolean)
+            362 LOAD_CONST               5 ('plugin_enabled_')
+            364 LOAD_FAST                1 (plugin_id)
+            366 FORMAT_VALUE             0
+            368 BUILD_STRING             2
+            370 LOAD_FAST                2 (enabled)
+            372 CALL_METHOD              2
+            374 LOAD_METHOD              7 (apply)
+            376 CALL_METHOD              0
+            378 POP_TOP
+
+547         380 POP_BLOCK
+            382 LOAD_CONST               9 (True)
+            384 RETURN_VALUE
+
+549     >>  386 DUP_TOP
+            388 LOAD_GLOBAL             16 (Exception)
+            390 COMPARE_OP              10 (exception match)
+            392 EXTENDED_ARG             2
+            394 POP_JUMP_IF_FALSE      614
+            396 POP_TOP
+            398 STORE_FAST               5 (e)
+            400 POP_TOP
+            402 SETUP_FINALLY          198 (to 602)
+
+550         404 LOAD_GLOBAL             17 (traceback)
+            406 LOAD_METHOD             18 (format_exc)
+            408 CALL_METHOD              0
+            410 STORE_FAST               6 (tb_str)
+
+551         412 LOAD_FAST                2 (enabled)
+            414 EXTENDED_ARG             1
+            416 POP_JUMP_IF_FALSE      494
+
+552         418 LOAD_CONST               4 (False)
+            420 LOAD_FAST                3 (plugin_instance)
+            422 STORE_ATTR               3 (enabled)
+
+553         424 LOAD_CONST               4 (False)
+            426 LOAD_FAST                3 (plugin_instance)
+            428 STORE_ATTR               8 (initialized)
+
+554         430 LOAD_FAST                6 (tb_str)
+            432 LOAD_FAST                3 (plugin_instance)
+            434 STORE_ATTR               2 (error_message)
+
+555         436 LOAD_FAST                0 (cls)
+            438 LOAD_METHOD             11 (cleanup_plugin)
+            440 LOAD_FAST                1 (plugin_id)
+            442 CALL_METHOD              1
+            444 POP_TOP
+
+556         446 LOAD_GLOBAL              4 (ExteraConfig)
+            448 LOAD_ATTR                5 (editor)
+            450 LOAD_METHOD              6 (putBoolean)
+            452 LOAD_CONST               5 ('plugin_enabled_')
+            454 LOAD_FAST                1 (plugin_id)
+            456 FORMAT_VALUE             0
+            458 BUILD_STRING             2
+            460 LOAD_CONST               4 (False)
+            462 CALL_METHOD              2
+            464 LOAD_METHOD              7 (apply)
+            466 CALL_METHOD              0
+            468 POP_TOP
+
+557         470 LOAD_GLOBAL              9 (android_utils)
+            472 LOAD_METHOD             10 (log)
+            474 LOAD_CONST              17 ('Error enabling plugin ')
+            476 LOAD_FAST                1 (plugin_id)
+            478 FORMAT_VALUE             0
+            480 LOAD_CONST              18 (', rolling back state:\n')
+            482 LOAD_FAST                6 (tb_str)
+            484 FORMAT_VALUE             0
+            486 BUILD_STRING             4
+            488 CALL_METHOD              1
+            490 POP_TOP
+            492 JUMP_FORWARD            58 (to 552)
+
+559     >>  494 LOAD_CONST               4 (False)
+            496 LOAD_FAST                3 (plugin_instance)
+            498 STORE_ATTR               3 (enabled)
+
+560         500 LOAD_CONST               4 (False)
+            502 LOAD_FAST                3 (plugin_instance)
+            504 STORE_ATTR               8 (initialized)
+
+561         506 LOAD_GLOBAL              4 (ExteraConfig)
+            508 LOAD_ATTR                5 (editor)
+            510 LOAD_METHOD              6 (putBoolean)
+            512 LOAD_CONST               5 ('plugin_enabled_')
+            514 LOAD_FAST                1 (plugin_id)
+            516 FORMAT_VALUE             0
+            518 BUILD_STRING             2
+            520 LOAD_CONST               4 (False)
+            522 CALL_METHOD              2
+            524 LOAD_METHOD              7 (apply)
+            526 CALL_METHOD              0
+            528 POP_TOP
+
+562         530 LOAD_GLOBAL              9 (android_utils)
+            532 LOAD_METHOD             10 (log)
+            534 LOAD_CONST              19 ('Error disabling plugin ')
+            536 LOAD_FAST                1 (plugin_id)
+            538 FORMAT_VALUE             0
+            540 LOAD_CONST              20 (':\n')
+            542 LOAD_FAST                6 (tb_str)
+            544 FORMAT_VALUE             0
+            546 BUILD_STRING             4
+            548 CALL_METHOD              1
+            550 POP_TOP
+
+564     >>  552 LOAD_GLOBAL             19 (isinstance)
+            554 LOAD_FAST                5 (e)
+            556 LOAD_GLOBAL              1 (PluginError)
+            558 CALL_FUNCTION            2
+            560 EXTENDED_ARG             2
+            562 POP_JUMP_IF_FALSE      584
+
+565         564 LOAD_FAST                5 (e)
+            566 LOAD_ATTR               20 (plugin_id)
+            568 EXTENDED_ARG             2
+            570 POP_JUMP_IF_TRUE       578
+
+566         572 LOAD_FAST                1 (plugin_id)
+            574 LOAD_FAST                5 (e)
+            576 STORE_ATTR              20 (plugin_id)
+
+567     >>  578 LOAD_FAST                5 (e)
+            580 RAISE_VARARGS            1
+            582 JUMP_FORWARD            14 (to 598)
+
+569     >>  584 LOAD_GLOBAL              1 (PluginError)
+            586 LOAD_FAST                6 (tb_str)
+            588 LOAD_FAST                1 (plugin_id)
+            590 LOAD_CONST               3 (('message', 'plugin_id'))
+            592 CALL_FUNCTION_KW         2
+            594 LOAD_FAST                5 (e)
+            596 RAISE_VARARGS            2
+        >>  598 POP_BLOCK
+            600 BEGIN_FINALLY
+        >>  602 LOAD_CONST               0 (None)
+            604 STORE_FAST               5 (e)
+            606 DELETE_FAST              5 (e)
+            608 END_FINALLY
+            610 POP_EXCEPT
+            612 JUMP_FORWARD             2 (to 616)
+        >>  614 END_FINALLY
+        >>  616 LOAD_CONST               0 (None)
+            618 RETURN_VALUE

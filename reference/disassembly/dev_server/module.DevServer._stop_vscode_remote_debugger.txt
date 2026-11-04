@@ -1,0 +1,79 @@
+args: ('cls',)
+consts: [None, 0, 'Stopping VS Code remote debugger', 'VS Code remote debugger stopped successfully', True, 'VS Code debugger module not found', False, 'Error stopping VS Code remote debugger: ']
+535           0 SETUP_FINALLY           44 (to 46)
+
+536           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               0 (None)
+              6 IMPORT_NAME              0 (debugpy._vendored.pydevd.pydevd)
+              8 STORE_FAST               1 (debugpy)
+
+538          10 LOAD_GLOBAL              1 (log)
+             12 LOAD_CONST               2 ('Stopping VS Code remote debugger')
+             14 CALL_FUNCTION            1
+             16 POP_TOP
+
+539          18 LOAD_FAST                1 (debugpy)
+             20 LOAD_ATTR                2 (_vendored)
+             22 LOAD_ATTR                3 (pydevd)
+             24 LOAD_ATTR                3 (pydevd)
+             26 LOAD_METHOD              4 (stoptrace)
+             28 CALL_METHOD              0
+             30 POP_TOP
+
+540          32 LOAD_GLOBAL              1 (log)
+             34 LOAD_CONST               3 ('VS Code remote debugger stopped successfully')
+             36 CALL_FUNCTION            1
+             38 POP_TOP
+
+541          40 POP_BLOCK
+             42 LOAD_CONST               4 (True)
+             44 RETURN_VALUE
+
+542     >>   46 DUP_TOP
+             48 LOAD_GLOBAL              5 (ImportError)
+             50 COMPARE_OP              10 (exception match)
+             52 POP_JUMP_IF_FALSE       74
+             54 POP_TOP
+             56 POP_TOP
+             58 POP_TOP
+
+543          60 LOAD_GLOBAL              1 (log)
+             62 LOAD_CONST               5 ('VS Code debugger module not found')
+             64 CALL_FUNCTION            1
+             66 POP_TOP
+
+544          68 POP_EXCEPT
+             70 LOAD_CONST               6 (False)
+             72 RETURN_VALUE
+
+545     >>   74 DUP_TOP
+             76 LOAD_GLOBAL              6 (Exception)
+             78 COMPARE_OP              10 (exception match)
+             80 POP_JUMP_IF_FALSE      126
+             82 POP_TOP
+             84 STORE_FAST               2 (e)
+             86 POP_TOP
+             88 SETUP_FINALLY           24 (to 114)
+
+546          90 LOAD_GLOBAL              1 (log)
+             92 LOAD_CONST               7 ('Error stopping VS Code remote debugger: ')
+             94 LOAD_FAST                2 (e)
+             96 FORMAT_VALUE             0
+             98 BUILD_STRING             2
+            100 CALL_FUNCTION            1
+            102 POP_TOP
+
+547         104 POP_BLOCK
+            106 POP_EXCEPT
+            108 CALL_FINALLY             4 (to 114)
+            110 LOAD_CONST               6 (False)
+            112 RETURN_VALUE
+        >>  114 LOAD_CONST               0 (None)
+            116 STORE_FAST               2 (e)
+            118 DELETE_FAST              2 (e)
+            120 END_FINALLY
+            122 POP_EXCEPT
+            124 JUMP_FORWARD             2 (to 128)
+        >>  126 END_FINALLY
+        >>  128 LOAD_CONST               0 (None)
+            130 RETURN_VALUE

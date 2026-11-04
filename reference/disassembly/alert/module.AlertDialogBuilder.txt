@@ -1,0 +1,413 @@
+args: ()
+consts: ['AlertDialogBuilder', 0, 2, 3, -1, -2, -3, None, ('context', 'progress_style', 'resources_provider'), 'AlertDialogBuilder.__init__', ('return',), 'AlertDialogBuilder.get_context', ('title', 'return'), 'AlertDialogBuilder.set_title', ('message', 'return'), 'AlertDialogBuilder.set_message', ('clickable', 'return'), 'AlertDialogBuilder.set_message_text_view_clickable', ('text', 'listener', 'return'), 'AlertDialogBuilder.set_positive_button', 'AlertDialogBuilder.set_negative_button', 'AlertDialogBuilder.set_neutral_button', ('button_type', 'return'), 'AlertDialogBuilder.make_button_red', ('listener', 'return'), 'AlertDialogBuilder.set_on_back_button_listener', ('view', 'height', 'return'), 'AlertDialogBuilder.set_view', ('items', 'listener', 'icons', 'return'), 'AlertDialogBuilder.set_items', 'AlertDialogBuilder.set_on_dismiss_listener', 'AlertDialogBuilder.set_on_cancel_listener', ('res_id', 'background_color', 'return'), 'AlertDialogBuilder.set_top_image', ('drawable', 'background_color', 'return'), 'AlertDialogBuilder.set_top_drawable', ('res_id', 'size', 'auto_repeat', 'background_color', 'layer_colors', 'return'), 'AlertDialogBuilder.set_top_animation', ('is_new', 'return'), 'AlertDialogBuilder.set_top_animation_is_new', ('enabled', 'return'), 'AlertDialogBuilder.set_dim_enabled', ('theme_key', 'return'), 'AlertDialogBuilder.set_dialog_button_color_key', True, ('blur', 'blur_behind_if_possible', 'return'), 'AlertDialogBuilder.set_blurred_background', 'AlertDialogBuilder.create', 'AlertDialogBuilder.show', 'AlertDialogBuilder._apply_red_buttons', 'AlertDialogBuilder.dismiss', 'AlertDialogBuilder.get_dialog', 'AlertDialogBuilder.get_button', ('progress',), 'AlertDialogBuilder.set_progress', ('cancelable',), 'AlertDialogBuilder.set_cancelable', ('cancel',), 'AlertDialogBuilder.set_canceled_on_touch_outside', (None,), (None,), (None,), (None,), (-2,), (None, None), (None,), (None,), (None,), (True,)]
+ 71           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('AlertDialogBuilder')
+              6 STORE_NAME               2 (__qualname__)
+
+ 72           8 LOAD_CONST               1 (0)
+             10 STORE_NAME               3 (ALERT_TYPE_MESSAGE)
+
+ 73          12 LOAD_CONST               2 (2)
+             14 STORE_NAME               4 (ALERT_TYPE_LOADING)
+
+ 74          16 LOAD_CONST               3 (3)
+             18 STORE_NAME               5 (ALERT_TYPE_SPINNER)
+
+ 76          20 LOAD_CONST               4 (-1)
+             22 STORE_NAME               6 (BUTTON_POSITIVE)
+
+ 77          24 LOAD_CONST               5 (-2)
+             26 STORE_NAME               7 (BUTTON_NEGATIVE)
+
+ 78          28 LOAD_CONST               6 (-3)
+             30 STORE_NAME               8 (BUTTON_NEUTRAL)
+
+ 80          32 LOAD_NAME                3 (ALERT_TYPE_MESSAGE)
+
+ 81          34 LOAD_CONST               7 (None)
+
+ 80          36 BUILD_TUPLE              2
+             38 LOAD_NAME                9 (Context)
+             40 LOAD_NAME               10 (int)
+
+ 81          42 LOAD_NAME               11 (Optional)
+             44 LOAD_NAME               12 (Theme)
+             46 LOAD_ATTR               13 (ResourcesProvider)
+             48 BINARY_SUBSCR
+
+ 80          50 LOAD_CONST               8 (('context', 'progress_style', 'resources_provider'))
+             52 BUILD_CONST_KEY_MAP      3
+             54 LOAD_CONST               9 (<code object __init__ at 0x000001C8104E65B0, file "alert.py", line 80>)
+             56 LOAD_CONST              10 ('AlertDialogBuilder.__init__')
+             58 MAKE_FUNCTION            5 (defaults, annotations)
+             60 STORE_NAME              14 (__init__)
+
+ 88          62 LOAD_NAME                9 (Context)
+             64 LOAD_CONST              11 (('return',))
+             66 BUILD_CONST_KEY_MAP      1
+             68 LOAD_CONST              12 (<code object get_context at 0x000001C8104E6660, file "alert.py", line 88>)
+             70 LOAD_CONST              13 ('AlertDialogBuilder.get_context')
+             72 MAKE_FUNCTION            4 (annotations)
+             74 STORE_NAME              15 (get_context)
+
+ 92          76 LOAD_NAME               16 (str)
+             78 LOAD_CONST               0 ('AlertDialogBuilder')
+             80 LOAD_CONST              14 (('title', 'return'))
+             82 BUILD_CONST_KEY_MAP      2
+             84 LOAD_CONST              15 (<code object set_title at 0x000001C8104E6710, file "alert.py", line 92>)
+             86 LOAD_CONST              16 ('AlertDialogBuilder.set_title')
+             88 MAKE_FUNCTION            4 (annotations)
+             90 STORE_NAME              17 (set_title)
+
+ 97          92 LOAD_NAME               16 (str)
+             94 LOAD_CONST               0 ('AlertDialogBuilder')
+             96 LOAD_CONST              17 (('message', 'return'))
+             98 BUILD_CONST_KEY_MAP      2
+            100 LOAD_CONST              18 (<code object set_message at 0x000001C8104E67C0, file "alert.py", line 97>)
+            102 LOAD_CONST              19 ('AlertDialogBuilder.set_message')
+            104 MAKE_FUNCTION            4 (annotations)
+            106 STORE_NAME              18 (set_message)
+
+102         108 LOAD_NAME               19 (bool)
+            110 LOAD_CONST               0 ('AlertDialogBuilder')
+            112 LOAD_CONST              20 (('clickable', 'return'))
+            114 BUILD_CONST_KEY_MAP      2
+            116 LOAD_CONST              21 (<code object set_message_text_view_clickable at 0x000001C8104E6870, file "alert.py", line 102>)
+            118 LOAD_CONST              22 ('AlertDialogBuilder.set_message_text_view_clickable')
+            120 MAKE_FUNCTION            4 (annotations)
+            122 STORE_NAME              20 (set_message_text_view_clickable)
+
+107         124 LOAD_CONST              89 ((None,))
+            126 LOAD_NAME               16 (str)
+            128 LOAD_NAME               11 (Optional)
+
+108         130 LOAD_NAME               21 (Callable)
+            132 LOAD_CONST               0 ('AlertDialogBuilder')
+            134 LOAD_NAME               10 (int)
+            136 BUILD_LIST               2
+            138 LOAD_CONST               7 (None)
+            140 BUILD_TUPLE              2
+            142 BINARY_SUBSCR
+
+107         144 BINARY_SUBSCR
+
+108         146 LOAD_CONST               0 ('AlertDialogBuilder')
+
+107         148 LOAD_CONST              23 (('text', 'listener', 'return'))
+            150 BUILD_CONST_KEY_MAP      3
+            152 LOAD_CONST              24 (<code object set_positive_button at 0x000001C8104E6920, file "alert.py", line 107>)
+            154 LOAD_CONST              25 ('AlertDialogBuilder.set_positive_button')
+            156 MAKE_FUNCTION            5 (defaults, annotations)
+            158 STORE_NAME              22 (set_positive_button)
+
+114         160 LOAD_CONST              90 ((None,))
+            162 LOAD_NAME               16 (str)
+            164 LOAD_NAME               11 (Optional)
+
+115         166 LOAD_NAME               21 (Callable)
+            168 LOAD_CONST               0 ('AlertDialogBuilder')
+            170 LOAD_NAME               10 (int)
+            172 BUILD_LIST               2
+            174 LOAD_CONST               7 (None)
+            176 BUILD_TUPLE              2
+            178 BINARY_SUBSCR
+
+114         180 BINARY_SUBSCR
+
+115         182 LOAD_CONST               0 ('AlertDialogBuilder')
+
+114         184 LOAD_CONST              23 (('text', 'listener', 'return'))
+            186 BUILD_CONST_KEY_MAP      3
+            188 LOAD_CONST              26 (<code object set_negative_button at 0x000001C8104E69D0, file "alert.py", line 114>)
+            190 LOAD_CONST              27 ('AlertDialogBuilder.set_negative_button')
+            192 MAKE_FUNCTION            5 (defaults, annotations)
+            194 STORE_NAME              23 (set_negative_button)
+
+121         196 LOAD_CONST              91 ((None,))
+            198 LOAD_NAME               16 (str)
+            200 LOAD_NAME               11 (Optional)
+
+122         202 LOAD_NAME               21 (Callable)
+            204 LOAD_CONST               0 ('AlertDialogBuilder')
+            206 LOAD_NAME               10 (int)
+            208 BUILD_LIST               2
+            210 LOAD_CONST               7 (None)
+            212 BUILD_TUPLE              2
+            214 BINARY_SUBSCR
+
+121         216 BINARY_SUBSCR
+
+122         218 LOAD_CONST               0 ('AlertDialogBuilder')
+
+121         220 LOAD_CONST              23 (('text', 'listener', 'return'))
+            222 BUILD_CONST_KEY_MAP      3
+            224 LOAD_CONST              28 (<code object set_neutral_button at 0x000001C8104E6A80, file "alert.py", line 121>)
+            226 LOAD_CONST              29 ('AlertDialogBuilder.set_neutral_button')
+            228 MAKE_FUNCTION            5 (defaults, annotations)
+            230 STORE_NAME              24 (set_neutral_button)
+
+128         232 LOAD_NAME               10 (int)
+            234 LOAD_CONST               0 ('AlertDialogBuilder')
+            236 LOAD_CONST              30 (('button_type', 'return'))
+            238 BUILD_CONST_KEY_MAP      2
+            240 LOAD_CONST              31 (<code object make_button_red at 0x000001C8104E6B30, file "alert.py", line 128>)
+            242 LOAD_CONST              32 ('AlertDialogBuilder.make_button_red')
+            244 MAKE_FUNCTION            4 (annotations)
+            246 STORE_NAME              25 (make_button_red)
+
+137         248 LOAD_CONST              92 ((None,))
+            250 LOAD_NAME               11 (Optional)
+
+138         252 LOAD_NAME               21 (Callable)
+            254 LOAD_CONST               0 ('AlertDialogBuilder')
+            256 LOAD_NAME               10 (int)
+            258 BUILD_LIST               2
+            260 LOAD_CONST               7 (None)
+            262 BUILD_TUPLE              2
+            264 BINARY_SUBSCR
+
+137         266 BINARY_SUBSCR
+
+138         268 LOAD_CONST               0 ('AlertDialogBuilder')
+
+137         270 LOAD_CONST              33 (('listener', 'return'))
+            272 BUILD_CONST_KEY_MAP      2
+            274 LOAD_CONST              34 (<code object set_on_back_button_listener at 0x000001C8104E6BE0, file "alert.py", line 137>)
+            276 LOAD_CONST              35 ('AlertDialogBuilder.set_on_back_button_listener')
+            278 MAKE_FUNCTION            5 (defaults, annotations)
+            280 STORE_NAME              26 (set_on_back_button_listener)
+
+144         282 LOAD_CONST              93 ((-2,))
+            284 LOAD_NAME               27 (View)
+            286 LOAD_NAME               10 (int)
+            288 LOAD_CONST               0 ('AlertDialogBuilder')
+            290 LOAD_CONST              36 (('view', 'height', 'return'))
+            292 BUILD_CONST_KEY_MAP      3
+            294 LOAD_CONST              37 (<code object set_view at 0x000001C8104E6C90, file "alert.py", line 144>)
+            296 LOAD_CONST              38 ('AlertDialogBuilder.set_view')
+            298 MAKE_FUNCTION            5 (defaults, annotations)
+            300 STORE_NAME              28 (set_view)
+
+149         302 LOAD_CONST              94 ((None, None))
+            304 LOAD_NAME               29 (List)
+            306 LOAD_NAME               16 (str)
+            308 BINARY_SUBSCR
+            310 LOAD_NAME               11 (Optional)
+            312 LOAD_NAME               21 (Callable)
+            314 LOAD_CONST               0 ('AlertDialogBuilder')
+            316 LOAD_NAME               10 (int)
+            318 BUILD_LIST               2
+            320 LOAD_CONST               7 (None)
+            322 BUILD_TUPLE              2
+            324 BINARY_SUBSCR
+            326 BINARY_SUBSCR
+
+150         328 LOAD_NAME               11 (Optional)
+            330 LOAD_NAME               29 (List)
+            332 LOAD_NAME               10 (int)
+            334 BINARY_SUBSCR
+            336 BINARY_SUBSCR
+            338 LOAD_CONST               0 ('AlertDialogBuilder')
+
+149         340 LOAD_CONST              39 (('items', 'listener', 'icons', 'return'))
+            342 BUILD_CONST_KEY_MAP      4
+            344 LOAD_CONST              40 (<code object set_items at 0x000001C8104E6D40, file "alert.py", line 149>)
+            346 LOAD_CONST              41 ('AlertDialogBuilder.set_items')
+            348 MAKE_FUNCTION            5 (defaults, annotations)
+            350 STORE_NAME              30 (set_items)
+
+159         352 LOAD_CONST              95 ((None,))
+            354 LOAD_NAME               11 (Optional)
+
+160         356 LOAD_NAME               21 (Callable)
+            358 LOAD_CONST               0 ('AlertDialogBuilder')
+            360 BUILD_LIST               1
+            362 LOAD_CONST               7 (None)
+            364 BUILD_TUPLE              2
+            366 BINARY_SUBSCR
+
+159         368 BINARY_SUBSCR
+
+160         370 LOAD_CONST               0 ('AlertDialogBuilder')
+
+159         372 LOAD_CONST              33 (('listener', 'return'))
+            374 BUILD_CONST_KEY_MAP      2
+            376 LOAD_CONST              42 (<code object set_on_dismiss_listener at 0x000001C8104E6DF0, file "alert.py", line 159>)
+            378 LOAD_CONST              43 ('AlertDialogBuilder.set_on_dismiss_listener')
+            380 MAKE_FUNCTION            5 (defaults, annotations)
+            382 STORE_NAME              31 (set_on_dismiss_listener)
+
+166         384 LOAD_CONST              96 ((None,))
+            386 LOAD_NAME               11 (Optional)
+
+167         388 LOAD_NAME               21 (Callable)
+            390 LOAD_CONST               0 ('AlertDialogBuilder')
+            392 BUILD_LIST               1
+            394 LOAD_CONST               7 (None)
+            396 BUILD_TUPLE              2
+            398 BINARY_SUBSCR
+
+166         400 BINARY_SUBSCR
+
+167         402 LOAD_CONST               0 ('AlertDialogBuilder')
+
+166         404 LOAD_CONST              33 (('listener', 'return'))
+            406 BUILD_CONST_KEY_MAP      2
+            408 LOAD_CONST              44 (<code object set_on_cancel_listener at 0x000001C8104E6EA0, file "alert.py", line 166>)
+            410 LOAD_CONST              45 ('AlertDialogBuilder.set_on_cancel_listener')
+            412 MAKE_FUNCTION            5 (defaults, annotations)
+            414 STORE_NAME              32 (set_on_cancel_listener)
+
+173         416 LOAD_NAME               10 (int)
+            418 LOAD_NAME               10 (int)
+            420 LOAD_CONST               0 ('AlertDialogBuilder')
+            422 LOAD_CONST              46 (('res_id', 'background_color', 'return'))
+            424 BUILD_CONST_KEY_MAP      3
+            426 LOAD_CONST              47 (<code object set_top_image at 0x000001C8104E6F50, file "alert.py", line 173>)
+            428 LOAD_CONST              48 ('AlertDialogBuilder.set_top_image')
+            430 MAKE_FUNCTION            4 (annotations)
+            432 STORE_NAME              33 (set_top_image)
+
+178         434 LOAD_NAME               34 (Drawable)
+            436 LOAD_NAME               10 (int)
+            438 LOAD_CONST               0 ('AlertDialogBuilder')
+            440 LOAD_CONST              49 (('drawable', 'background_color', 'return'))
+            442 BUILD_CONST_KEY_MAP      3
+            444 LOAD_CONST              50 (<code object set_top_drawable at 0x000001C8104EF030, file "alert.py", line 178>)
+            446 LOAD_CONST              51 ('AlertDialogBuilder.set_top_drawable')
+            448 MAKE_FUNCTION            4 (annotations)
+            450 STORE_NAME              35 (set_top_drawable)
+
+183         452 LOAD_CONST              97 ((None,))
+            454 LOAD_NAME               10 (int)
+            456 LOAD_NAME               10 (int)
+            458 LOAD_NAME               19 (bool)
+            460 LOAD_NAME               10 (int)
+
+184         462 LOAD_NAME               11 (Optional)
+            464 LOAD_NAME               36 (Dict)
+            466 LOAD_NAME               16 (str)
+            468 LOAD_NAME               10 (int)
+            470 BUILD_TUPLE              2
+            472 BINARY_SUBSCR
+            474 BINARY_SUBSCR
+            476 LOAD_CONST               0 ('AlertDialogBuilder')
+
+183         478 LOAD_CONST              52 (('res_id', 'size', 'auto_repeat', 'background_color', 'layer_colors', 'return'))
+            480 BUILD_CONST_KEY_MAP      6
+            482 LOAD_CONST              53 (<code object set_top_animation at 0x000001C8104EF0E0, file "alert.py", line 183>)
+            484 LOAD_CONST              54 ('AlertDialogBuilder.set_top_animation')
+            486 MAKE_FUNCTION            5 (defaults, annotations)
+            488 STORE_NAME              37 (set_top_animation)
+
+189         490 LOAD_NAME               19 (bool)
+            492 LOAD_CONST               0 ('AlertDialogBuilder')
+            494 LOAD_CONST              55 (('is_new', 'return'))
+            496 BUILD_CONST_KEY_MAP      2
+            498 LOAD_CONST              56 (<code object set_top_animation_is_new at 0x000001C8104EF190, file "alert.py", line 189>)
+            500 LOAD_CONST              57 ('AlertDialogBuilder.set_top_animation_is_new')
+            502 MAKE_FUNCTION            4 (annotations)
+            504 STORE_NAME              38 (set_top_animation_is_new)
+
+194         506 LOAD_NAME               19 (bool)
+            508 LOAD_CONST               0 ('AlertDialogBuilder')
+            510 LOAD_CONST              58 (('enabled', 'return'))
+            512 BUILD_CONST_KEY_MAP      2
+            514 LOAD_CONST              59 (<code object set_dim_enabled at 0x000001C8104EF240, file "alert.py", line 194>)
+            516 LOAD_CONST              60 ('AlertDialogBuilder.set_dim_enabled')
+            518 MAKE_FUNCTION            4 (annotations)
+            520 STORE_NAME              39 (set_dim_enabled)
+
+199         522 LOAD_NAME               10 (int)
+            524 LOAD_CONST               0 ('AlertDialogBuilder')
+            526 LOAD_CONST              61 (('theme_key', 'return'))
+            528 BUILD_CONST_KEY_MAP      2
+            530 LOAD_CONST              62 (<code object set_dialog_button_color_key at 0x000001C8104EF2F0, file "alert.py", line 199>)
+            532 LOAD_CONST              63 ('AlertDialogBuilder.set_dialog_button_color_key')
+            534 MAKE_FUNCTION            4 (annotations)
+            536 STORE_NAME              40 (set_dialog_button_color_key)
+
+204         538 LOAD_CONST              98 ((True,))
+            540 LOAD_NAME               19 (bool)
+            542 LOAD_NAME               19 (bool)
+            544 LOAD_CONST               0 ('AlertDialogBuilder')
+            546 LOAD_CONST              65 (('blur', 'blur_behind_if_possible', 'return'))
+            548 BUILD_CONST_KEY_MAP      3
+            550 LOAD_CONST              66 (<code object set_blurred_background at 0x000001C8104EF3A0, file "alert.py", line 204>)
+            552 LOAD_CONST              67 ('AlertDialogBuilder.set_blurred_background')
+            554 MAKE_FUNCTION            5 (defaults, annotations)
+            556 STORE_NAME              41 (set_blurred_background)
+
+215         558 LOAD_CONST               0 ('AlertDialogBuilder')
+            560 LOAD_CONST              11 (('return',))
+            562 BUILD_CONST_KEY_MAP      1
+            564 LOAD_CONST              68 (<code object create at 0x000001C8104EF450, file "alert.py", line 215>)
+            566 LOAD_CONST              69 ('AlertDialogBuilder.create')
+            568 MAKE_FUNCTION            4 (annotations)
+            570 STORE_NAME              42 (create)
+
+222         572 LOAD_CONST               0 ('AlertDialogBuilder')
+            574 LOAD_CONST              11 (('return',))
+            576 BUILD_CONST_KEY_MAP      1
+            578 LOAD_CONST              70 (<code object show at 0x000001C8104EF500, file "alert.py", line 222>)
+            580 LOAD_CONST              71 ('AlertDialogBuilder.show')
+            582 MAKE_FUNCTION            4 (annotations)
+            584 STORE_NAME              43 (show)
+
+232         586 LOAD_CONST              72 (<code object _apply_red_buttons at 0x000001C8104EF5B0, file "alert.py", line 232>)
+            588 LOAD_CONST              73 ('AlertDialogBuilder._apply_red_buttons')
+            590 MAKE_FUNCTION            0
+            592 STORE_NAME              44 (_apply_red_buttons)
+
+240         594 LOAD_CONST              74 (<code object dismiss at 0x000001C8104EF660, file "alert.py", line 240>)
+            596 LOAD_CONST              75 ('AlertDialogBuilder.dismiss')
+            598 MAKE_FUNCTION            0
+            600 STORE_NAME              45 (dismiss)
+
+245         602 LOAD_NAME               11 (Optional)
+            604 LOAD_NAME               46 (AlertDialog)
+            606 BINARY_SUBSCR
+            608 LOAD_CONST              11 (('return',))
+            610 BUILD_CONST_KEY_MAP      1
+            612 LOAD_CONST              76 (<code object get_dialog at 0x000001C8104EF710, file "alert.py", line 245>)
+            614 LOAD_CONST              77 ('AlertDialogBuilder.get_dialog')
+            616 MAKE_FUNCTION            4 (annotations)
+            618 STORE_NAME              47 (get_dialog)
+
+249         620 LOAD_NAME               10 (int)
+            622 LOAD_NAME               11 (Optional)
+            624 LOAD_NAME               27 (View)
+            626 BINARY_SUBSCR
+            628 LOAD_CONST              30 (('button_type', 'return'))
+            630 BUILD_CONST_KEY_MAP      2
+            632 LOAD_CONST              78 (<code object get_button at 0x000001C8104EF7C0, file "alert.py", line 249>)
+            634 LOAD_CONST              79 ('AlertDialogBuilder.get_button')
+            636 MAKE_FUNCTION            4 (annotations)
+            638 STORE_NAME              48 (get_button)
+
+259         640 LOAD_NAME               10 (int)
+            642 LOAD_CONST              80 (('progress',))
+            644 BUILD_CONST_KEY_MAP      1
+            646 LOAD_CONST              81 (<code object set_progress at 0x000001C8104EF870, file "alert.py", line 259>)
+            648 LOAD_CONST              82 ('AlertDialogBuilder.set_progress')
+            650 MAKE_FUNCTION            4 (annotations)
+            652 STORE_NAME              49 (set_progress)
+
+266         654 LOAD_NAME               19 (bool)
+            656 LOAD_CONST              83 (('cancelable',))
+            658 BUILD_CONST_KEY_MAP      1
+            660 LOAD_CONST              84 (<code object set_cancelable at 0x000001C8104EF920, file "alert.py", line 266>)
+            662 LOAD_CONST              85 ('AlertDialogBuilder.set_cancelable')
+            664 MAKE_FUNCTION            4 (annotations)
+            666 STORE_NAME              50 (set_cancelable)
+
+273         668 LOAD_NAME               19 (bool)
+            670 LOAD_CONST              86 (('cancel',))
+            672 BUILD_CONST_KEY_MAP      1
+            674 LOAD_CONST              87 (<code object set_canceled_on_touch_outside at 0x000001C8104EF9D0, file "alert.py", line 273>)
+            676 LOAD_CONST              88 ('AlertDialogBuilder.set_canceled_on_touch_outside')
+            678 MAKE_FUNCTION            4 (annotations)
+            680 STORE_NAME              51 (set_canceled_on_touch_outside)
+            682 LOAD_CONST               7 (None)
+            684 RETURN_VALUE

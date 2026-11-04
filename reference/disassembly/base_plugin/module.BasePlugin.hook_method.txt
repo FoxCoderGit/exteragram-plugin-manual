@@ -1,0 +1,210 @@
+args: ('self', 'method_or_constructor', 'xposed_hook', 'priority')
+consts: [None, 'xposed_hook cannot be None', 'Could not determine hook type for ', '.', 'Error while hooking method: ']
+174           0 LOAD_FAST                2 (xposed_hook)
+              2 LOAD_CONST               0 (None)
+              4 COMPARE_OP               8 (is)
+              6 POP_JUMP_IF_FALSE       16
+
+175           8 LOAD_GLOBAL              0 (TypeError)
+             10 LOAD_CONST               1 ('xposed_hook cannot be None')
+             12 CALL_FUNCTION            1
+             14 RAISE_VARARGS            1
+
+177     >>   16 LOAD_GLOBAL              1 (ExteraConfig)
+             18 LOAD_ATTR                2 (pluginsSafeMode)
+             20 POP_JUMP_IF_FALSE       26
+
+178          22 LOAD_CONST               0 (None)
+             24 RETURN_VALUE
+
+180     >>   26 EXTENDED_ARG             1
+             28 SETUP_FINALLY          264 (to 294)
+
+181          30 LOAD_CONST               0 (None)
+             32 STORE_FAST               4 (java_callback_instance)
+
+183          34 LOAD_GLOBAL              3 (isinstance)
+             36 LOAD_FAST                2 (xposed_hook)
+             38 LOAD_GLOBAL              4 (MethodReplacement)
+             40 CALL_FUNCTION            2
+             42 POP_JUMP_IF_FALSE       74
+
+184          44 LOAD_FAST                3 (priority)
+             46 LOAD_CONST               0 (None)
+             48 COMPARE_OP               9 (is not)
+             50 POP_JUMP_IF_FALSE       64
+
+185          52 LOAD_GLOBAL              5 (PyMethodReplacement)
+             54 LOAD_FAST                2 (xposed_hook)
+             56 LOAD_FAST                3 (priority)
+             58 CALL_FUNCTION            2
+             60 STORE_FAST               4 (java_callback_instance)
+             62 JUMP_ABSOLUTE          214
+
+187     >>   64 LOAD_GLOBAL              5 (PyMethodReplacement)
+             66 LOAD_FAST                2 (xposed_hook)
+             68 CALL_FUNCTION            1
+             70 STORE_FAST               4 (java_callback_instance)
+             72 JUMP_FORWARD           140 (to 214)
+
+188     >>   74 LOAD_GLOBAL              3 (isinstance)
+             76 LOAD_FAST                2 (xposed_hook)
+             78 LOAD_GLOBAL              6 (MethodHook)
+             80 CALL_FUNCTION            2
+             82 POP_JUMP_IF_FALSE      114
+
+189          84 LOAD_FAST                3 (priority)
+             86 LOAD_CONST               0 (None)
+             88 COMPARE_OP               9 (is not)
+             90 POP_JUMP_IF_FALSE      104
+
+190          92 LOAD_GLOBAL              7 (PyMethodHook)
+             94 LOAD_FAST                2 (xposed_hook)
+             96 LOAD_FAST                3 (priority)
+             98 CALL_FUNCTION            2
+            100 STORE_FAST               4 (java_callback_instance)
+            102 JUMP_ABSOLUTE          214
+
+192     >>  104 LOAD_GLOBAL              7 (PyMethodHook)
+            106 LOAD_FAST                2 (xposed_hook)
+            108 CALL_FUNCTION            1
+            110 STORE_FAST               4 (java_callback_instance)
+            112 JUMP_FORWARD           100 (to 214)
+
+193     >>  114 LOAD_GLOBAL              8 (hasattr)
+            116 LOAD_FAST                2 (xposed_hook)
+            118 LOAD_GLOBAL              9 (PluginsConstants)
+            120 LOAD_ATTR               10 (Xposed)
+            122 LOAD_ATTR               11 (REPLACE_HOOKED_METHOD)
+            124 CALL_FUNCTION            2
+            126 POP_JUMP_IF_FALSE      158
+
+194         128 LOAD_FAST                3 (priority)
+            130 LOAD_CONST               0 (None)
+            132 COMPARE_OP               9 (is not)
+            134 POP_JUMP_IF_FALSE      148
+
+195         136 LOAD_GLOBAL              5 (PyMethodReplacement)
+            138 LOAD_FAST                2 (xposed_hook)
+            140 LOAD_FAST                3 (priority)
+            142 CALL_FUNCTION            2
+            144 STORE_FAST               4 (java_callback_instance)
+            146 JUMP_ABSOLUTE          214
+
+197     >>  148 LOAD_GLOBAL              5 (PyMethodReplacement)
+            150 LOAD_FAST                2 (xposed_hook)
+            152 CALL_FUNCTION            1
+            154 STORE_FAST               4 (java_callback_instance)
+            156 JUMP_FORWARD            56 (to 214)
+
+198     >>  158 LOAD_GLOBAL              8 (hasattr)
+            160 LOAD_FAST                2 (xposed_hook)
+            162 LOAD_GLOBAL              9 (PluginsConstants)
+            164 LOAD_ATTR               10 (Xposed)
+            166 LOAD_ATTR               12 (BEFORE_HOOKED_METHOD)
+            168 CALL_FUNCTION            2
+            170 POP_JUMP_IF_TRUE       186
+            172 LOAD_GLOBAL              8 (hasattr)
+            174 LOAD_FAST                2 (xposed_hook)
+            176 LOAD_GLOBAL              9 (PluginsConstants)
+            178 LOAD_ATTR               10 (Xposed)
+            180 LOAD_ATTR               13 (AFTER_HOOKED_METHOD)
+            182 CALL_FUNCTION            2
+            184 POP_JUMP_IF_FALSE      214
+
+199     >>  186 LOAD_FAST                3 (priority)
+            188 LOAD_CONST               0 (None)
+            190 COMPARE_OP               9 (is not)
+            192 POP_JUMP_IF_FALSE      206
+
+200         194 LOAD_GLOBAL              7 (PyMethodHook)
+            196 LOAD_FAST                2 (xposed_hook)
+            198 LOAD_FAST                3 (priority)
+            200 CALL_FUNCTION            2
+            202 STORE_FAST               4 (java_callback_instance)
+            204 JUMP_FORWARD             8 (to 214)
+
+202     >>  206 LOAD_GLOBAL              7 (PyMethodHook)
+            208 LOAD_FAST                2 (xposed_hook)
+            210 CALL_FUNCTION            1
+            212 STORE_FAST               4 (java_callback_instance)
+
+204     >>  214 LOAD_FAST                4 (java_callback_instance)
+            216 LOAD_CONST               0 (None)
+            218 COMPARE_OP               9 (is not)
+            220 EXTENDED_ARG             1
+            222 POP_JUMP_IF_FALSE      260
+
+205         224 LOAD_GLOBAL             14 (XposedBridge)
+            226 LOAD_METHOD             15 (hookMethod)
+            228 LOAD_FAST                1 (method_or_constructor)
+            230 LOAD_FAST                4 (java_callback_instance)
+            232 CALL_METHOD              2
+            234 STORE_FAST               5 (unhook)
+
+206         236 LOAD_GLOBAL             16 (PluginsController)
+            238 LOAD_METHOD             17 (getInstance)
+            240 CALL_METHOD              0
+            242 LOAD_METHOD             18 (addXposedHook)
+            244 LOAD_FAST                0 (self)
+            246 LOAD_ATTR               19 (id)
+            248 LOAD_FAST                5 (unhook)
+            250 CALL_METHOD              2
+            252 POP_TOP
+
+207         254 LOAD_FAST                5 (unhook)
+            256 POP_BLOCK
+            258 RETURN_VALUE
+
+209     >>  260 LOAD_FAST                0 (self)
+            262 LOAD_METHOD             20 (log)
+            264 LOAD_CONST               2 ('Could not determine hook type for ')
+            266 LOAD_GLOBAL             21 (type)
+            268 LOAD_FAST                2 (xposed_hook)
+            270 CALL_FUNCTION            1
+            272 LOAD_ATTR               22 (__name__)
+            274 FORMAT_VALUE             0
+            276 LOAD_CONST               3 ('.')
+            278 BUILD_STRING             3
+            280 CALL_METHOD              1
+            282 POP_TOP
+
+210         284 POP_BLOCK
+            286 LOAD_CONST               0 (None)
+            288 RETURN_VALUE
+            290 POP_BLOCK
+            292 JUMP_FORWARD            58 (to 352)
+
+212     >>  294 DUP_TOP
+            296 LOAD_GLOBAL             23 (Exception)
+            298 COMPARE_OP              10 (exception match)
+            300 EXTENDED_ARG             1
+            302 POP_JUMP_IF_FALSE      350
+            304 POP_TOP
+            306 STORE_FAST               6 (e)
+            308 POP_TOP
+            310 SETUP_FINALLY           26 (to 338)
+
+213         312 LOAD_FAST                0 (self)
+            314 LOAD_METHOD             20 (log)
+            316 LOAD_CONST               4 ('Error while hooking method: ')
+            318 LOAD_FAST                6 (e)
+            320 FORMAT_VALUE             0
+            322 BUILD_STRING             2
+            324 CALL_METHOD              1
+            326 POP_TOP
+
+214         328 POP_BLOCK
+            330 POP_EXCEPT
+            332 CALL_FINALLY             4 (to 338)
+            334 LOAD_CONST               0 (None)
+            336 RETURN_VALUE
+        >>  338 LOAD_CONST               0 (None)
+            340 STORE_FAST               6 (e)
+            342 DELETE_FAST              6 (e)
+            344 END_FINALLY
+            346 POP_EXCEPT
+            348 JUMP_FORWARD             2 (to 352)
+        >>  350 END_FINALLY
+        >>  352 LOAD_CONST               0 (None)
+            354 RETURN_VALUE

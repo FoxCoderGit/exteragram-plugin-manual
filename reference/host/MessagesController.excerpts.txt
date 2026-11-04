@@ -1,0 +1,130 @@
+JADX source: org/telegram/messenger/MessagesController.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+26: import androidx.core.app.NotificationManagerCompat;
+27: import androidx.core.content.ContextCompat;
+28: import androidx.core.graphics.ColorUtils;
+29: import androidx.core.util.Consumer;
+30: import com.exteragram.messenger.ExteraConfig;
+31: import com.exteragram.messenger.badges.BadgesController;
+32: import com.exteragram.messenger.plugins.PluginsConstants;
+33: import com.exteragram.messenger.plugins.PluginsController;
+34: import com.exteragram.messenger.plugins.hooks.PluginsHooks;
+35: import com.exteragram.messenger.utils.MonetUtils;
+36: import com.exteragram.messenger.utils.RemoteUtils;
+37: import com.sun.jna.Function;
+38: import de.robv.android.xposed.callbacks.XCallback;
+39: import j$.util.Objects;
+40: import j$.util.concurrent.ConcurrentHashMap;
+41: import j$.util.function.Consumer$CC;
+42: import j$.util.function.IntUnaryOperator$CC;
+43: import java.io.File;
+44: import java.util.AbstractMap;
+45: import java.util.ArrayList;
+46: import java.util.Arrays;
+47: import java.util.Collections;
+
+[...]
+1773:     public static SharedPreferences getGlobalEmojiSettings() {
+1774:         return getInstance(0).emojiPreferences;
+1775:     }
+1776: 
+1777:     public MessagesController(int i) {
+1778:         boolean z;
+1779:         super(i);
+1780:         this.hooks = PluginsController.getInstance();
+1781:         this.chats = new ConcurrentHashMap<>(100, 1.0f, 2);
+1782:         this.encryptedChats = new ConcurrentHashMap<>(10, 1.0f, 2);
+1783:         this.users = new ConcurrentHashMap<>(100, 1.0f, 3);
+1784:         this.objectsByUsernames = new ConcurrentHashMap<>(100, 1.0f, 2);
+1785:         this.monoForumLinkedChannels = new ConcurrentHashMap<>(3, 1.0f, 2);
+1786:         this.activeVoiceChatsMap = new HashMap<>();
+1787:         this.joiningToChannels = new ArrayList<>();
+1788:         this.exportedChats = new LongSparseArray();
+1789:         this.hintDialogs = new ArrayList<>();
+1790:         this.dialogsByFolder = new SparseArray<>();
+1791:         this.allDialogs = new ArrayList<>();
+1792:         this.dialogsForward = new ArrayList<>();
+1793:         this.dialogsServerOnly = new ArrayList<>();
+1794:         this.dialogsCanAddUsers = new ArrayList<>();
+
+[...]
+26370:         boolean z10;
+26371:         long j;
+26372:         boolean z11;
+26373:         int i2;
+26374:         int i3;
+26375:         long jKeyAt;
+26376:         final MessagesController messagesController = this;
+26377:         final TLRPC.Updates updatesExecuteUpdatesHook = messagesController.hooks.executeUpdatesHook(updates.getClass().getSimpleName(), messagesController.currentAccount, updates);
+26378:         if (updatesExecuteUpdatesHook == null) {
+26379:             return;
+26380:         }
+26381:         int i4 = 0;
+26382:         if (updatesExecuteUpdatesHook instanceof TLRPC.TL_updateShort) {
+26383:             TLRPC.Update update = updatesExecuteUpdatesHook.update;
+26384:             TLRPC.Update updateExecuteUpdateHook = messagesController.hooks.executeUpdateHook(update.getClass().getSimpleName(), messagesController.currentAccount, update);
+26385:             if (updateExecuteUpdateHook != null) {
+26386:                 ArrayList<TLRPC.Update> arrayList2 = new ArrayList<>();
+26387:                 arrayList2.add(updateExecuteUpdateHook);
+26388:                 messagesController.processUpdateArray(arrayList2, null, null, false, updatesExecuteUpdatesHook.date);
+26389:             }
+26390:         } else {
+26391:             boolean z12 = updatesExecuteUpdatesHook instanceof TLRPC.TL_updateShortChatMessage;
+26392:             long j2 = 0;
+26393:             z2 = true;
+26394:             if (z12 || (updatesExecuteUpdatesHook instanceof TLRPC.TL_updateShortMessage)) {
+26395:                 final long j3 = z12 ? updatesExecuteUpdatesHook.from_id : updatesExecuteUpdatesHook.user_id;
+26396:                 TLRPC.User user3 = messagesController.getUser(Long.valueOf(j3));
+26397:                 FileLog.d("update message short userId = " + j3);
+26398:                 if (user3 == null || user3.min) {
+
+[...]
+26674:                         ArrayList<TLRPC.Update> arrayList6 = new ArrayList<>();
+26675:                         int size = arrayList5.size();
+26676:                         int i8 = 0;
+26677:                         while (i8 < size) {
+26678:                             Object obj = arrayList5.get(i8);
+26679:                             i8++;
+26680:                             TLRPC.Update update3 = (TLRPC.Update) obj;
+26681:                             TLRPC.Update updateExecuteUpdateHook2 = messagesController.hooks.executeUpdateHook(update3.getClass().getSimpleName(), messagesController.currentAccount, update3);
+26682:                             if (updateExecuteUpdateHook2 != null) {
+26683:                                 arrayList6.add(updateExecuteUpdateHook2);
+26684:                             }
+26685:                         }
+26686:                         updatesExecuteUpdatesHook.updates = arrayList6;
+26687:                         Collections.sort(arrayList6, messagesController.updatesComparator);
+26688:                         boolean z16 = z7;
+26689:                         arrayList = null;
+26690:                         i = 0;
+26691:                         while (true) {
+26692:                             if (updatesExecuteUpdatesHook.updates.size() <= 0) {
+26693:                                 z8 = z15;
+26694:                                 break;
+26695:                             }
+
+[...]
+27279:             r27 = r2
+27280:             com.exteragram.messenger.plugins.hooks.PluginsHooks r2 = r1.hooks
+27281:             java.lang.Class r17 = r0.getClass()
+27282:             r28 = r3
+27283:             java.lang.String r3 = r17.getSimpleName()
+27284:             r29 = r4
+27285:             int r4 = r1.currentAccount
+27286:             org.telegram.tgnet.TLRPC$Update r0 = r2.executeUpdateHook(r3, r4, r0)
+27287:             if (r0 != 0) goto L101
+27288:             r59 = r8
+27289:             r31 = r12
+27290:             r63 = r13
+27291:             r58 = r14
+27292:             r12 = r16
+27293:             r62 = r27
+27294:             r0 = r29
+27295:             r11 = r39
+27296:             r39 = r5
+27297:             goto L133c
+27298:         L101:
+27299:             boolean r2 = org.telegram.messenger.BuildVars.LOGS_ENABLED
+27300:             if (r2 == 0) goto L121

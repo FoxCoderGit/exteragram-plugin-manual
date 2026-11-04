@@ -1,0 +1,109 @@
+args: ('cls', 'buffer', 'client_socket')
+consts: [None, 'utf-8', 'replace', ('errors',), 0, 1]
+168           0 LOAD_FAST                1 (buffer)
+              2 LOAD_ATTR                0 (decode)
+              4 LOAD_CONST               1 ('utf-8')
+              6 LOAD_CONST               2 ('replace')
+              8 LOAD_CONST               3 (('errors',))
+             10 CALL_FUNCTION_KW         2
+             12 STORE_FAST               3 (buffer_str)
+
+169          14 LOAD_CONST               4 (0)
+             16 STORE_FAST               4 (pos)
+
+171     >>   18 LOAD_FAST                4 (pos)
+             20 LOAD_GLOBAL              1 (len)
+             22 LOAD_FAST                3 (buffer_str)
+             24 CALL_FUNCTION            1
+             26 COMPARE_OP               0 (<)
+             28 POP_JUMP_IF_FALSE      158
+
+172     >>   30 LOAD_FAST                4 (pos)
+             32 LOAD_GLOBAL              1 (len)
+             34 LOAD_FAST                3 (buffer_str)
+             36 CALL_FUNCTION            1
+             38 COMPARE_OP               0 (<)
+             40 POP_JUMP_IF_FALSE       64
+             42 LOAD_FAST                3 (buffer_str)
+             44 LOAD_FAST                4 (pos)
+             46 BINARY_SUBSCR
+             48 LOAD_METHOD              2 (isspace)
+             50 CALL_METHOD              0
+             52 POP_JUMP_IF_FALSE       64
+
+173          54 LOAD_FAST                4 (pos)
+             56 LOAD_CONST               5 (1)
+             58 INPLACE_ADD
+             60 STORE_FAST               4 (pos)
+             62 JUMP_ABSOLUTE           30
+
+175     >>   64 LOAD_FAST                4 (pos)
+             66 LOAD_GLOBAL              1 (len)
+             68 LOAD_FAST                3 (buffer_str)
+             70 CALL_FUNCTION            1
+             72 COMPARE_OP               5 (>=)
+             74 POP_JUMP_IF_FALSE       78
+
+176          76 JUMP_ABSOLUTE          158
+
+178     >>   78 SETUP_FINALLY           50 (to 130)
+
+179          80 LOAD_GLOBAL              3 (json)
+             82 LOAD_METHOD              4 (JSONDecoder)
+             84 CALL_METHOD              0
+             86 LOAD_METHOD              5 (raw_decode)
+             88 LOAD_FAST                3 (buffer_str)
+             90 LOAD_FAST                4 (pos)
+             92 LOAD_CONST               0 (None)
+             94 BUILD_SLICE              2
+             96 BINARY_SUBSCR
+             98 CALL_METHOD              1
+            100 UNPACK_SEQUENCE          2
+            102 STORE_FAST               5 (json_obj)
+            104 STORE_FAST               6 (end_pos)
+
+180         106 LOAD_FAST                0 (cls)
+            108 LOAD_METHOD              6 (_process_command)
+            110 LOAD_FAST                5 (json_obj)
+            112 LOAD_FAST                2 (client_socket)
+            114 CALL_METHOD              2
+            116 POP_TOP
+
+181         118 LOAD_FAST                4 (pos)
+            120 LOAD_FAST                6 (end_pos)
+            122 INPLACE_ADD
+            124 STORE_FAST               4 (pos)
+            126 POP_BLOCK
+            128 JUMP_ABSOLUTE           18
+
+182     >>  130 DUP_TOP
+            132 LOAD_GLOBAL              3 (json)
+            134 LOAD_ATTR                7 (JSONDecodeError)
+            136 COMPARE_OP              10 (exception match)
+            138 POP_JUMP_IF_FALSE      154
+            140 POP_TOP
+            142 POP_TOP
+            144 POP_TOP
+
+183         146 POP_EXCEPT
+            148 JUMP_ABSOLUTE          158
+            150 POP_EXCEPT
+            152 JUMP_ABSOLUTE           18
+        >>  154 END_FINALLY
+            156 JUMP_ABSOLUTE           18
+
+185     >>  158 LOAD_FAST                1 (buffer)
+            160 LOAD_GLOBAL              1 (len)
+            162 LOAD_FAST                3 (buffer_str)
+            164 LOAD_CONST               0 (None)
+            166 LOAD_FAST                4 (pos)
+            168 BUILD_SLICE              2
+            170 BINARY_SUBSCR
+            172 LOAD_METHOD              8 (encode)
+            174 LOAD_CONST               1 ('utf-8')
+            176 CALL_METHOD              1
+            178 CALL_FUNCTION            1
+            180 LOAD_CONST               0 (None)
+            182 BUILD_SLICE              2
+            184 BINARY_SUBSCR
+            186 RETURN_VALUE

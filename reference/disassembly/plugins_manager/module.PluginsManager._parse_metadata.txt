@@ -1,0 +1,211 @@
+args: ('cls', 'content')
+consts: [None, '__', 2, -2, "Plugin metadata missing or invalid '__id__'. Must be a non-empty string.", ('message',), "Plugin metadata missing or invalid '__name__'. Must be a non-empty string.", ('message', 'plugin_id'), ('id', 'name', 'description', 'author', 'version', 'icon', 'min_version')]
+ 60           0 BUILD_MAP                0
+              2 STORE_FAST               2 (metadata_dict)
+
+ 61           4 LOAD_CONST               0 (None)
+              6 STORE_FAST               3 (plugin_id)
+
+ 62           8 EXTENDED_ARG             1
+             10 SETUP_FINALLY          260 (to 272)
+
+ 63          12 LOAD_GLOBAL              0 (ast)
+             14 LOAD_METHOD              1 (parse)
+             16 LOAD_FAST                1 (content)
+             18 CALL_METHOD              1
+             20 STORE_FAST               4 (tree)
+
+ 64          22 LOAD_GLOBAL              0 (ast)
+             24 LOAD_METHOD              2 (iter_child_nodes)
+             26 LOAD_FAST                4 (tree)
+             28 CALL_METHOD              1
+             30 GET_ITER
+        >>   32 FOR_ITER               100 (to 134)
+             34 STORE_FAST               5 (node)
+
+ 65          36 LOAD_GLOBAL              3 (isinstance)
+             38 LOAD_FAST                5 (node)
+             40 LOAD_GLOBAL              0 (ast)
+             42 LOAD_ATTR                4 (Assign)
+             44 CALL_FUNCTION            2
+             46 POP_JUMP_IF_FALSE       32
+
+ 66          48 LOAD_FAST                5 (node)
+             50 LOAD_ATTR                5 (targets)
+             52 GET_ITER
+        >>   54 FOR_ITER                76 (to 132)
+             56 STORE_FAST               6 (target)
+
+ 67          58 LOAD_GLOBAL              3 (isinstance)
+             60 LOAD_FAST                6 (target)
+             62 LOAD_GLOBAL              0 (ast)
+             64 LOAD_ATTR                6 (Name)
+             66 CALL_FUNCTION            2
+             68 POP_JUMP_IF_FALSE       54
+             70 LOAD_FAST                6 (target)
+             72 LOAD_ATTR                7 (id)
+             74 LOAD_METHOD              8 (startswith)
+             76 LOAD_CONST               1 ('__')
+             78 CALL_METHOD              1
+             80 POP_JUMP_IF_FALSE       54
+             82 LOAD_FAST                6 (target)
+             84 LOAD_ATTR                7 (id)
+             86 LOAD_METHOD              9 (endswith)
+             88 LOAD_CONST               1 ('__')
+             90 CALL_METHOD              1
+             92 POP_JUMP_IF_FALSE       54
+
+ 68          94 LOAD_GLOBAL              3 (isinstance)
+             96 LOAD_FAST                5 (node)
+             98 LOAD_ATTR               10 (value)
+            100 LOAD_GLOBAL              0 (ast)
+            102 LOAD_ATTR               11 (Constant)
+            104 CALL_FUNCTION            2
+            106 POP_JUMP_IF_FALSE       54
+
+ 69         108 LOAD_FAST                5 (node)
+            110 LOAD_ATTR               10 (value)
+            112 LOAD_ATTR               10 (value)
+            114 LOAD_FAST                2 (metadata_dict)
+            116 LOAD_FAST                6 (target)
+            118 LOAD_ATTR                7 (id)
+            120 LOAD_CONST               2 (2)
+            122 LOAD_CONST               3 (-2)
+            124 BUILD_SLICE              2
+            126 BINARY_SUBSCR
+            128 STORE_SUBSCR
+            130 JUMP_ABSOLUTE           54
+        >>  132 JUMP_ABSOLUTE           32
+
+ 71     >>  134 LOAD_FAST                2 (metadata_dict)
+            136 LOAD_METHOD             12 (get)
+            138 LOAD_GLOBAL             13 (PluginsConstants)
+            140 LOAD_ATTR               14 (PLUGIN_ID)
+            142 CALL_METHOD              1
+            144 STORE_FAST               3 (plugin_id)
+
+ 72         146 LOAD_FAST                2 (metadata_dict)
+            148 LOAD_METHOD             12 (get)
+            150 LOAD_GLOBAL             13 (PluginsConstants)
+            152 LOAD_ATTR               15 (PLUGIN_NAME)
+            154 CALL_METHOD              1
+            156 STORE_FAST               7 (plugin_name)
+
+ 74         158 LOAD_GLOBAL              3 (isinstance)
+            160 LOAD_FAST                3 (plugin_id)
+            162 LOAD_GLOBAL             16 (str)
+            164 CALL_FUNCTION            2
+            166 POP_JUMP_IF_FALSE      172
+            168 LOAD_FAST                3 (plugin_id)
+            170 POP_JUMP_IF_TRUE       182
+
+ 75     >>  172 LOAD_GLOBAL             17 (PluginError)
+
+ 76         174 LOAD_CONST               4 ("Plugin metadata missing or invalid '__id__'. Must be a non-empty string.")
+
+ 75         176 LOAD_CONST               5 (('message',))
+            178 CALL_FUNCTION_KW         1
+            180 RAISE_VARARGS            1
+
+ 77     >>  182 LOAD_GLOBAL              3 (isinstance)
+            184 LOAD_FAST                7 (plugin_name)
+            186 LOAD_GLOBAL             16 (str)
+            188 CALL_FUNCTION            2
+            190 POP_JUMP_IF_FALSE      196
+            192 LOAD_FAST                7 (plugin_name)
+            194 POP_JUMP_IF_TRUE       208
+
+ 78     >>  196 LOAD_GLOBAL             17 (PluginError)
+
+ 79         198 LOAD_CONST               6 ("Plugin metadata missing or invalid '__name__'. Must be a non-empty string.")
+
+ 80         200 LOAD_FAST                3 (plugin_id)
+
+ 78         202 LOAD_CONST               7 (('message', 'plugin_id'))
+            204 CALL_FUNCTION_KW         2
+            206 RAISE_VARARGS            1
+
+ 82     >>  208 LOAD_GLOBAL             18 (PluginMetadata)
+
+ 83         210 LOAD_FAST                3 (plugin_id)
+
+ 84         212 LOAD_FAST                7 (plugin_name)
+
+ 85         214 LOAD_FAST                2 (metadata_dict)
+            216 LOAD_METHOD             12 (get)
+            218 LOAD_GLOBAL             13 (PluginsConstants)
+            220 LOAD_ATTR               19 (PLUGIN_DESCRIPTION)
+            222 CALL_METHOD              1
+
+ 86         224 LOAD_FAST                2 (metadata_dict)
+            226 LOAD_METHOD             12 (get)
+            228 LOAD_GLOBAL             13 (PluginsConstants)
+            230 LOAD_ATTR               20 (PLUGIN_AUTHOR)
+            232 CALL_METHOD              1
+
+ 87         234 LOAD_FAST                2 (metadata_dict)
+            236 LOAD_METHOD             12 (get)
+            238 LOAD_GLOBAL             13 (PluginsConstants)
+            240 LOAD_ATTR               21 (PLUGIN_VERSION)
+            242 CALL_METHOD              1
+
+ 88         244 LOAD_FAST                2 (metadata_dict)
+            246 LOAD_METHOD             12 (get)
+            248 LOAD_GLOBAL             13 (PluginsConstants)
+            250 LOAD_ATTR               22 (PLUGIN_ICON)
+            252 CALL_METHOD              1
+
+ 89         254 LOAD_FAST                2 (metadata_dict)
+            256 LOAD_METHOD             12 (get)
+            258 LOAD_GLOBAL             13 (PluginsConstants)
+            260 LOAD_ATTR               23 (PLUGIN_MIN_VERSION)
+            262 CALL_METHOD              1
+
+ 82         264 LOAD_CONST               8 (('id', 'name', 'description', 'author', 'version', 'icon', 'min_version'))
+            266 CALL_FUNCTION_KW         7
+            268 POP_BLOCK
+            270 RETURN_VALUE
+
+ 91     >>  272 DUP_TOP
+            274 LOAD_GLOBAL             17 (PluginError)
+            276 COMPARE_OP              10 (exception match)
+            278 EXTENDED_ARG             1
+            280 POP_JUMP_IF_FALSE      294
+            282 POP_TOP
+            284 POP_TOP
+            286 POP_TOP
+
+ 92         288 RAISE_VARARGS            0
+            290 POP_EXCEPT
+            292 JUMP_FORWARD            54 (to 348)
+
+ 93     >>  294 DUP_TOP
+            296 LOAD_GLOBAL             24 (Exception)
+            298 COMPARE_OP              10 (exception match)
+            300 EXTENDED_ARG             1
+            302 POP_JUMP_IF_FALSE      346
+            304 POP_TOP
+            306 STORE_FAST               8 (e)
+            308 POP_TOP
+            310 SETUP_FINALLY           22 (to 334)
+
+ 94         312 LOAD_GLOBAL             17 (PluginError)
+            314 LOAD_GLOBAL             25 (traceback)
+            316 LOAD_METHOD             26 (format_exc)
+            318 CALL_METHOD              0
+            320 LOAD_FAST                3 (plugin_id)
+            322 LOAD_CONST               7 (('message', 'plugin_id'))
+            324 CALL_FUNCTION_KW         2
+            326 LOAD_FAST                8 (e)
+            328 RAISE_VARARGS            2
+            330 POP_BLOCK
+            332 BEGIN_FINALLY
+        >>  334 LOAD_CONST               0 (None)
+            336 STORE_FAST               8 (e)
+            338 DELETE_FAST              8 (e)
+            340 END_FINALLY
+            342 POP_EXCEPT
+            344 JUMP_FORWARD             2 (to 348)
+        >>  346 END_FINALLY
+        >>  348 LOAD_CONST               0 (None)
+            350 RETURN_VALUE

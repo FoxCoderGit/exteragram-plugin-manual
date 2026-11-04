@@ -1,0 +1,38 @@
+args: ('self',)
+consts: ['Creates and shows the AlertDialog.']
+224           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_alert_dialog)
+              4 POP_JUMP_IF_TRUE        28
+
+225           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                1 (_java_builder)
+             10 LOAD_METHOD              2 (show)
+             12 CALL_METHOD              0
+             14 LOAD_FAST                0 (self)
+             16 STORE_ATTR               0 (_alert_dialog)
+
+226          18 LOAD_FAST                0 (self)
+             20 LOAD_METHOD              3 (_apply_red_buttons)
+             22 CALL_METHOD              0
+             24 POP_TOP
+             26 JUMP_FORWARD            28 (to 56)
+
+227     >>   28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                0 (_alert_dialog)
+             32 LOAD_METHOD              4 (isShowing)
+             34 CALL_METHOD              0
+             36 POP_JUMP_IF_TRUE        56
+
+228          38 LOAD_FAST                0 (self)
+             40 LOAD_ATTR                0 (_alert_dialog)
+             42 LOAD_METHOD              2 (show)
+             44 CALL_METHOD              0
+             46 POP_TOP
+
+229          48 LOAD_FAST                0 (self)
+             50 LOAD_METHOD              3 (_apply_red_buttons)
+             52 CALL_METHOD              0
+             54 POP_TOP
+
+230     >>   56 LOAD_FAST                0 (self)
+             58 RETURN_VALUE

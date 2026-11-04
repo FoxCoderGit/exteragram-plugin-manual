@@ -1,0 +1,15 @@
+args: ('self', 'res_id', 'size', 'auto_repeat', 'background_color', 'layer_colors')
+consts: ['Sets an animation at the top of the dialog.']
+186           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_java_builder)
+              4 LOAD_METHOD              1 (setTopAnimation)
+              6 LOAD_FAST                1 (res_id)
+              8 LOAD_FAST                2 (size)
+             10 LOAD_FAST                3 (auto_repeat)
+             12 LOAD_FAST                4 (background_color)
+             14 LOAD_FAST                5 (layer_colors)
+             16 CALL_METHOD              5
+             18 POP_TOP
+
+187          20 LOAD_FAST                0 (self)
+             22 RETURN_VALUE

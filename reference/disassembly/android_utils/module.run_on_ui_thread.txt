@@ -1,0 +1,12 @@
+args: ('func', 'delay')
+consts: [None]
+ 38           0 LOAD_GLOBAL              0 (AndroidUtilities)
+              2 LOAD_METHOD              1 (runOnUIThread)
+              4 LOAD_GLOBAL              2 (R)
+              6 LOAD_FAST                0 (func)
+              8 CALL_FUNCTION            1
+             10 LOAD_FAST                1 (delay)
+             12 CALL_METHOD              2
+             14 POP_TOP
+             16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE

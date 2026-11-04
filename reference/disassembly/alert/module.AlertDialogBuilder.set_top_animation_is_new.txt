@@ -1,0 +1,11 @@
+args: ('self', 'is_new')
+consts: ['Configures the style of the top animation area.']
+191           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_java_builder)
+              4 LOAD_METHOD              1 (setTopAnimationIsNew)
+              6 LOAD_FAST                1 (is_new)
+              8 CALL_METHOD              1
+             10 POP_TOP
+
+192          12 LOAD_FAST                0 (self)
+             14 RETURN_VALUE

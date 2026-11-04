@@ -1,0 +1,262 @@
+args: ()
+consts: ['BulletinHelper', '\n    A helper class to easily show various types of Bulletins from Python.\n    Wraps common functionalities of org.telegram.ui.Components.BulletinFactory.\n    ', 1500, 2750, 5000, None, ('fragment', 'return'), 'BulletinHelper._get_factory_and_provider', ('message', 'fragment'), 'BulletinHelper.show_info', 'BulletinHelper.show_error', 'BulletinHelper.show_success', ('text', 'icon_res_id', 'fragment'), 'BulletinHelper.show_simple', ('title', 'subtitle', 'icon_res_id', 'fragment'), 'BulletinHelper.show_two_line', ('text', 'icon_res_id', 'button_text', 'on_click', 'fragment', 'duration'), 'BulletinHelper.show_with_button', ('text', 'on_undo', 'on_action', 'subtitle', 'fragment'), 'BulletinHelper.show_undo', 'BulletinHelper.show_copied_to_clipboard', False, ('is_private_link_info', 'fragment'), 'BulletinHelper.show_link_copied', 1, ('is_video', 'amount', 'fragment'), 'BulletinHelper.show_file_saved_to_gallery', 'UNKNOWN', ('file_type_enum_name', 'amount', 'fragment'), 'BulletinHelper.show_file_saved_to_downloads', (None,), (None,), (None,), (None,), (None,), (None,), (None, None, None), (None, None), (False, None), (False, 1, None), ('UNKNOWN', 1, None)]
+ 11           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('BulletinHelper')
+              6 STORE_NAME               2 (__qualname__)
+
+ 12           8 LOAD_CONST               1 ('\n    A helper class to easily show various types of Bulletins from Python.\n    Wraps common functionalities of org.telegram.ui.Components.BulletinFactory.\n    ')
+             10 STORE_NAME               3 (__doc__)
+
+ 17          12 LOAD_CONST               2 (1500)
+             14 STORE_NAME               4 (DURATION_SHORT)
+
+ 18          16 LOAD_CONST               3 (2750)
+             18 STORE_NAME               5 (DURATION_LONG)
+
+ 19          20 LOAD_CONST               4 (5000)
+             22 STORE_NAME               6 (DURATION_PROLONG)
+
+ 21          24 LOAD_NAME                7 (classmethod)
+
+ 22          26 LOAD_CONST              42 ((None,))
+             28 LOAD_NAME                8 (Optional)
+             30 LOAD_NAME                9 (BaseFragment)
+             32 BINARY_SUBSCR
+             34 LOAD_NAME               10 (Tuple)
+
+ 23          36 LOAD_NAME               11 (BulletinFactory)
+             38 LOAD_NAME                8 (Optional)
+             40 LOAD_NAME               12 (Theme)
+             42 LOAD_ATTR               13 (ResourcesProvider)
+             44 BINARY_SUBSCR
+             46 BUILD_TUPLE              2
+
+ 22          48 BINARY_SUBSCR
+             50 LOAD_CONST               6 (('fragment', 'return'))
+             52 BUILD_CONST_KEY_MAP      2
+             54 LOAD_CONST               7 (<code object _get_factory_and_provider at 0x000001C8104E60E0, file "bulletin.py", line 21>)
+             56 LOAD_CONST               8 ('BulletinHelper._get_factory_and_provider')
+             58 MAKE_FUNCTION            5 (defaults, annotations)
+             60 CALL_FUNCTION            1
+             62 STORE_NAME              14 (_get_factory_and_provider)
+
+ 42          64 LOAD_NAME                7 (classmethod)
+
+ 43          66 LOAD_CONST              43 ((None,))
+             68 LOAD_NAME               15 (str)
+             70 LOAD_NAME                8 (Optional)
+             72 LOAD_NAME                9 (BaseFragment)
+             74 BINARY_SUBSCR
+             76 LOAD_CONST               9 (('message', 'fragment'))
+             78 BUILD_CONST_KEY_MAP      2
+             80 LOAD_CONST              10 (<code object show_info at 0x000001C80EC9BC90, file "bulletin.py", line 42>)
+             82 LOAD_CONST              11 ('BulletinHelper.show_info')
+             84 MAKE_FUNCTION            5 (defaults, annotations)
+             86 CALL_FUNCTION            1
+             88 STORE_NAME              16 (show_info)
+
+ 53          90 LOAD_NAME                7 (classmethod)
+
+ 54          92 LOAD_CONST              44 ((None,))
+             94 LOAD_NAME               15 (str)
+             96 LOAD_NAME                8 (Optional)
+             98 LOAD_NAME                9 (BaseFragment)
+            100 BINARY_SUBSCR
+            102 LOAD_CONST               9 (('message', 'fragment'))
+            104 BUILD_CONST_KEY_MAP      2
+            106 LOAD_CONST              12 (<code object show_error at 0x000001C80EC9E030, file "bulletin.py", line 53>)
+            108 LOAD_CONST              13 ('BulletinHelper.show_error')
+            110 MAKE_FUNCTION            5 (defaults, annotations)
+            112 CALL_FUNCTION            1
+            114 STORE_NAME              17 (show_error)
+
+ 64         116 LOAD_NAME                7 (classmethod)
+
+ 65         118 LOAD_CONST              45 ((None,))
+            120 LOAD_NAME               15 (str)
+            122 LOAD_NAME                8 (Optional)
+            124 LOAD_NAME                9 (BaseFragment)
+            126 BINARY_SUBSCR
+            128 LOAD_CONST               9 (('message', 'fragment'))
+            130 BUILD_CONST_KEY_MAP      2
+            132 LOAD_CONST              14 (<code object show_success at 0x000001C80EC9E870, file "bulletin.py", line 64>)
+            134 LOAD_CONST              15 ('BulletinHelper.show_success')
+            136 MAKE_FUNCTION            5 (defaults, annotations)
+            138 CALL_FUNCTION            1
+            140 STORE_NAME              18 (show_success)
+
+ 75         142 LOAD_NAME                7 (classmethod)
+
+ 76         144 LOAD_CONST              46 ((None,))
+            146 LOAD_NAME               15 (str)
+            148 LOAD_NAME               19 (int)
+            150 LOAD_NAME                8 (Optional)
+            152 LOAD_NAME                9 (BaseFragment)
+            154 BINARY_SUBSCR
+            156 LOAD_CONST              16 (('text', 'icon_res_id', 'fragment'))
+            158 BUILD_CONST_KEY_MAP      3
+            160 LOAD_CONST              17 (<code object show_simple at 0x000001C8104D5030, file "bulletin.py", line 75>)
+            162 LOAD_CONST              18 ('BulletinHelper.show_simple')
+            164 MAKE_FUNCTION            5 (defaults, annotations)
+            166 CALL_FUNCTION            1
+            168 STORE_NAME              20 (show_simple)
+
+ 91         170 LOAD_NAME                7 (classmethod)
+
+ 92         172 LOAD_CONST              47 ((None,))
+            174 LOAD_NAME               15 (str)
+            176 LOAD_NAME               15 (str)
+            178 LOAD_NAME               19 (int)
+            180 LOAD_NAME                8 (Optional)
+            182 LOAD_NAME                9 (BaseFragment)
+            184 BINARY_SUBSCR
+            186 LOAD_CONST              19 (('title', 'subtitle', 'icon_res_id', 'fragment'))
+            188 BUILD_CONST_KEY_MAP      4
+            190 LOAD_CONST              20 (<code object show_two_line at 0x000001C8104D53A0, file "bulletin.py", line 91>)
+            192 LOAD_CONST              21 ('BulletinHelper.show_two_line')
+            194 MAKE_FUNCTION            5 (defaults, annotations)
+            196 CALL_FUNCTION            1
+            198 STORE_NAME              21 (show_two_line)
+
+108         200 LOAD_NAME                7 (classmethod)
+
+114         202 LOAD_CONST               5 (None)
+
+115         204 LOAD_NAME                6 (DURATION_PROLONG)
+
+109         206 BUILD_TUPLE              2
+
+110         208 LOAD_NAME               15 (str)
+
+111         210 LOAD_NAME               19 (int)
+
+112         212 LOAD_NAME               15 (str)
+
+113         214 LOAD_NAME                8 (Optional)
+            216 LOAD_NAME               22 (Callable)
+            218 BUILD_LIST               0
+            220 LOAD_CONST               5 (None)
+            222 BUILD_TUPLE              2
+            224 BINARY_SUBSCR
+            226 BINARY_SUBSCR
+
+114         228 LOAD_NAME                8 (Optional)
+            230 LOAD_NAME                9 (BaseFragment)
+            232 BINARY_SUBSCR
+
+115         234 LOAD_NAME               19 (int)
+
+109         236 LOAD_CONST              22 (('text', 'icon_res_id', 'button_text', 'on_click', 'fragment', 'duration'))
+            238 BUILD_CONST_KEY_MAP      6
+            240 LOAD_CONST              23 (<code object show_with_button at 0x000001C8104D5500, file "bulletin.py", line 108>)
+            242 LOAD_CONST              24 ('BulletinHelper.show_with_button')
+            244 MAKE_FUNCTION            5 (defaults, annotations)
+            246 CALL_FUNCTION            1
+            248 STORE_NAME              23 (show_with_button)
+
+134         250 LOAD_NAME                7 (classmethod)
+
+135         252 LOAD_CONST              48 ((None, None, None))
+
+136         254 LOAD_NAME               15 (str)
+
+137         256 LOAD_NAME               22 (Callable)
+            258 BUILD_LIST               0
+            260 LOAD_CONST               5 (None)
+            262 BUILD_TUPLE              2
+            264 BINARY_SUBSCR
+
+138         266 LOAD_NAME                8 (Optional)
+            268 LOAD_NAME               22 (Callable)
+            270 BUILD_LIST               0
+            272 LOAD_CONST               5 (None)
+            274 BUILD_TUPLE              2
+            276 BINARY_SUBSCR
+            278 BINARY_SUBSCR
+
+139         280 LOAD_NAME                8 (Optional)
+            282 LOAD_NAME               15 (str)
+            284 BINARY_SUBSCR
+
+140         286 LOAD_NAME                8 (Optional)
+            288 LOAD_NAME                9 (BaseFragment)
+            290 BINARY_SUBSCR
+
+135         292 LOAD_CONST              25 (('text', 'on_undo', 'on_action', 'subtitle', 'fragment'))
+            294 BUILD_CONST_KEY_MAP      5
+            296 LOAD_CONST              26 (<code object show_undo at 0x000001C8104D5710, file "bulletin.py", line 134>)
+            298 LOAD_CONST              27 ('BulletinHelper.show_undo')
+            300 MAKE_FUNCTION            5 (defaults, annotations)
+            302 CALL_FUNCTION            1
+            304 STORE_NAME              24 (show_undo)
+
+163         306 LOAD_NAME                7 (classmethod)
+
+164         308 LOAD_CONST              49 ((None, None))
+            310 LOAD_NAME                8 (Optional)
+            312 LOAD_NAME               15 (str)
+            314 BINARY_SUBSCR
+            316 LOAD_NAME                8 (Optional)
+            318 LOAD_NAME                9 (BaseFragment)
+            320 BINARY_SUBSCR
+            322 LOAD_CONST               9 (('message', 'fragment'))
+            324 BUILD_CONST_KEY_MAP      2
+            326 LOAD_CONST              28 (<code object show_copied_to_clipboard at 0x000001C8104D55B0, file "bulletin.py", line 163>)
+            328 LOAD_CONST              29 ('BulletinHelper.show_copied_to_clipboard')
+            330 MAKE_FUNCTION            5 (defaults, annotations)
+            332 CALL_FUNCTION            1
+            334 STORE_NAME              25 (show_copied_to_clipboard)
+
+178         336 LOAD_NAME                7 (classmethod)
+
+179         338 LOAD_CONST              50 ((False, None))
+            340 LOAD_NAME               26 (bool)
+            342 LOAD_NAME                8 (Optional)
+            344 LOAD_NAME                9 (BaseFragment)
+            346 BINARY_SUBSCR
+            348 LOAD_CONST              31 (('is_private_link_info', 'fragment'))
+            350 BUILD_CONST_KEY_MAP      2
+            352 LOAD_CONST              32 (<code object show_link_copied at 0x000001C8104D5920, file "bulletin.py", line 178>)
+            354 LOAD_CONST              33 ('BulletinHelper.show_link_copied')
+            356 MAKE_FUNCTION            5 (defaults, annotations)
+            358 CALL_FUNCTION            1
+            360 STORE_NAME              27 (show_link_copied)
+
+190         362 LOAD_NAME                7 (classmethod)
+
+191         364 LOAD_CONST              51 ((False, 1, None))
+            366 LOAD_NAME               26 (bool)
+            368 LOAD_NAME               19 (int)
+
+192         370 LOAD_NAME                8 (Optional)
+            372 LOAD_NAME                9 (BaseFragment)
+            374 BINARY_SUBSCR
+
+191         376 LOAD_CONST              35 (('is_video', 'amount', 'fragment'))
+            378 BUILD_CONST_KEY_MAP      3
+            380 LOAD_CONST              36 (<code object show_file_saved_to_gallery at 0x000001C8104D5A80, file "bulletin.py", line 190>)
+            382 LOAD_CONST              37 ('BulletinHelper.show_file_saved_to_gallery')
+            384 MAKE_FUNCTION            5 (defaults, annotations)
+            386 CALL_FUNCTION            1
+            388 STORE_NAME              28 (show_file_saved_to_gallery)
+
+208         390 LOAD_NAME                7 (classmethod)
+
+209         392 LOAD_CONST              52 (('UNKNOWN', 1, None))
+            394 LOAD_NAME               15 (str)
+            396 LOAD_NAME               19 (int)
+
+210         398 LOAD_NAME                8 (Optional)
+            400 LOAD_NAME                9 (BaseFragment)
+            402 BINARY_SUBSCR
+
+209         404 LOAD_CONST              39 (('file_type_enum_name', 'amount', 'fragment'))
+            406 BUILD_CONST_KEY_MAP      3
+            408 LOAD_CONST              40 (<code object show_file_saved_to_downloads at 0x000001C8104D59D0, file "bulletin.py", line 208>)
+            410 LOAD_CONST              41 ('BulletinHelper.show_file_saved_to_downloads')
+            412 MAKE_FUNCTION            5 (defaults, annotations)
+            414 CALL_FUNCTION            1
+            416 STORE_NAME              29 (show_file_saved_to_downloads)
+            418 LOAD_CONST               5 (None)
+            420 RETURN_VALUE

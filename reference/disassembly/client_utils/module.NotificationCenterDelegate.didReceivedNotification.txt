@@ -1,0 +1,4 @@
+args: ('self', 'id', 'account', 'args')
+consts: [None]
+218           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE

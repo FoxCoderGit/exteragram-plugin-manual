@@ -1,0 +1,77 @@
+args: ('cls', 'plugin_id', 'key', 'value')
+consts: [None]
+679           0 LOAD_GLOBAL              0 (PluginsController)
+              2 LOAD_METHOD              1 (getInstance)
+              4 CALL_METHOD              0
+              6 STORE_FAST               4 (controller)
+
+680           8 LOAD_GLOBAL              2 (isinstance)
+             10 LOAD_FAST                3 (value)
+             12 LOAD_GLOBAL              3 (bool)
+             14 CALL_FUNCTION            2
+             16 POP_JUMP_IF_FALSE       34
+
+681          18 LOAD_FAST                4 (controller)
+             20 LOAD_METHOD              4 (setPluginSettingBoolean)
+             22 LOAD_FAST                1 (plugin_id)
+             24 LOAD_FAST                2 (key)
+             26 LOAD_FAST                3 (value)
+             28 CALL_METHOD              3
+             30 POP_TOP
+             32 JUMP_FORWARD            94 (to 128)
+
+682     >>   34 LOAD_GLOBAL              2 (isinstance)
+             36 LOAD_FAST                3 (value)
+             38 LOAD_GLOBAL              5 (int)
+             40 CALL_FUNCTION            2
+             42 POP_JUMP_IF_FALSE       60
+
+683          44 LOAD_FAST                4 (controller)
+             46 LOAD_METHOD              6 (setPluginSettingInt)
+             48 LOAD_FAST                1 (plugin_id)
+             50 LOAD_FAST                2 (key)
+             52 LOAD_FAST                3 (value)
+             54 CALL_METHOD              3
+             56 POP_TOP
+             58 JUMP_FORWARD            68 (to 128)
+
+684     >>   60 LOAD_GLOBAL              2 (isinstance)
+             62 LOAD_FAST                3 (value)
+             64 LOAD_GLOBAL              7 (str)
+             66 CALL_FUNCTION            2
+             68 POP_JUMP_IF_FALSE       86
+
+685          70 LOAD_FAST                4 (controller)
+             72 LOAD_METHOD              8 (setPluginSettingString)
+             74 LOAD_FAST                1 (plugin_id)
+             76 LOAD_FAST                2 (key)
+             78 LOAD_FAST                3 (value)
+             80 CALL_METHOD              3
+             82 POP_TOP
+             84 JUMP_FORWARD            42 (to 128)
+
+686     >>   86 LOAD_FAST                3 (value)
+             88 LOAD_CONST               0 (None)
+             90 COMPARE_OP               8 (is)
+             92 POP_JUMP_IF_FALSE      110
+
+687          94 LOAD_FAST                4 (controller)
+             96 LOAD_METHOD              8 (setPluginSettingString)
+             98 LOAD_FAST                1 (plugin_id)
+            100 LOAD_FAST                2 (key)
+            102 LOAD_CONST               0 (None)
+            104 CALL_METHOD              3
+            106 POP_TOP
+            108 JUMP_FORWARD            18 (to 128)
+
+689     >>  110 LOAD_FAST                4 (controller)
+            112 LOAD_METHOD              8 (setPluginSettingString)
+            114 LOAD_FAST                1 (plugin_id)
+            116 LOAD_FAST                2 (key)
+            118 LOAD_GLOBAL              7 (str)
+            120 LOAD_FAST                3 (value)
+            122 CALL_FUNCTION            1
+            124 CALL_METHOD              3
+            126 POP_TOP
+        >>  128 LOAD_CONST               0 (None)
+            130 RETURN_VALUE

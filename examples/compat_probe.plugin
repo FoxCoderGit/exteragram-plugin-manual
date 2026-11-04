@@ -1,0 +1,51 @@
+__id__ = "compat_probe"
+__name__ = "Compatibility probe"
+__version__ = "1.0"
+__author__ = "Local reconstruction test"
+__description__ = "Logs lifecycle and exposes one setting and a drawer action."
+__min_version__ = "11.9.0"
+
+from ui.settings import Switch, Header, Text
+from ui.bulletin import BulletinHelper
+
+
+class CompatibilityProbe(BasePlugin):
+    def __init__(self):
+        super().__init__()
+        self.loads = 0
+        self.log("constructor: id is still empty")
+
+    def on_plugin_load(self):
+        self.loads += 1
+        self.log("load: count=" + str(self.loads) + ", enabled=" + str(self.enabled))
+        self.add_menu_item(MenuItemData(
+            menu_type=MenuItemType.DRAWER_MENU,
+            text="Compatibility probe",
+            item_id=self.id + ":drawer",
+            on_click=self.on_menu_click,
+            priority=10,
+        ))
+
+    def on_plugin_unload(self):
+        self.log("unload: count=" + str(self.loads))
+
+    def on_app_event(self, event_type):
+        self.log("event: " + event_type.value)
+
+    def create_settings(self):
+        self.log("create_settings")
+        return [
+            Header("Compatibility probe"),
+            Switch("flag", "Probe flag", False, on_change=self.on_flag_change),
+            Text("Show bulletin", on_click=self.on_settings_click),
+        ]
+
+    def on_flag_change(self, value):
+        self.log("on_change: " + str(value) + ", stored=" + str(self.get_setting("flag", False)))
+
+    def on_settings_click(self, view):
+        BulletinHelper.show_info("Compatibility probe")
+
+    def on_menu_click(self, context):
+        self.log("menu account=" + str(context.get("account")))
+        BulletinHelper.show_info("Loads on this instance: " + str(self.loads))

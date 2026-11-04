@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Pillow",
+    "version": "9.2.0"
+  },
+  {
+    "name": "beautifulsoup4",
+    "version": "4.13.4"
+  },
+  {
+    "name": "certifi",
+    "version": "2025.6.15"
+  },
+  {
+    "name": "chaquopy-freetype",
+    "version": "2.9.1"
+  },
+  {
+    "name": "chaquopy-libjpeg",
+    "version": "1.5.3"
+  },
+  {
+    "name": "chaquopy-libxml2",
+    "version": "2.9.8"
+  },
+  {
+    "name": "chaquopy-libxslt",
+    "version": "1.1.32"
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.4.2"
+  },
+  {
+    "name": "debugpy\r",
+    "version": "1.8.14\r"
+  },
+  {
+    "name": "idna",
+    "version": "3.10"
+  },
+  {
+    "name": "lxml",
+    "version": "4.6.3"
+  },
+  {
+    "name": "packaging",
+    "version": "25.0"
+  },
+  {
+    "name": "requests",
+    "version": "2.32.4"
+  },
+  {
+    "name": "soupsieve",
+    "version": "2.7"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.13.2"
+  },
+  {
+    "name": "urllib3",
+    "version": "2.2.3"
+  }
+]

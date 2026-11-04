@@ -1,0 +1,51 @@
+.note.android.ident
+/apex/com.android.art/lib/
+/apex/com.android.runtime/lib/
+AliuHook
+Android
+Android (12896553, +pgo, +bolt, +lto, +mlgo, based on r530567c) clang version 19.0.0 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)
+DobbyHook
+Failed to disable ProfileSaver
+Failed to disable ProfileSaver: ProfileSaver::ProcessProfilingInfo not found
+FunctionInlineReplaceExport.cc
+HiddenAPI: Didn't find setHiddenApiExemptions
+Java_de_robv_android_xposed_XposedBridge_allocateInstance0
+Java_de_robv_android_xposed_XposedBridge_deoptimize0
+Java_de_robv_android_xposed_XposedBridge_disableHiddenApiRestrictions
+Java_de_robv_android_xposed_XposedBridge_disableProfileSaver
+Java_de_robv_android_xposed_XposedBridge_hook0
+Java_de_robv_android_xposed_XposedBridge_invokeConstructor0
+Java_de_robv_android_xposed_XposedBridge_isHooked0
+Java_de_robv_android_xposed_XposedBridge_makeClassInheritable0
+Java_de_robv_android_xposed_XposedBridge_unhook0
+LSPHooker_
+Linker: LLD 19.0.0
+Successfully disabled ProfileSaver
+[!] function %p already been hooked.
+_Z12InlineHookerPvS_
+_Z14InlineUnhookerPv
+_Z21disable_profile_saverv
+_ZN3art12ProfileSaver20ProcessProfilingInfoEPt
+_ZN3art12ProfileSaver20ProcessProfilingInfoEbPt
+_ZN3art12ProfileSaver20ProcessProfilingInfoEbPtb
+_ZN3art12ProfileSaver20ProcessProfilingInfoEbbPt
+_ZN3artL32VMRuntime_setHiddenApiExemptionsEP7_JNIEnvP7_jclassP13_jobjectArray
+_ZN7lsplant2v210DeoptimizeEP7_JNIEnvP8_jobject
+_ZN7lsplant2v220MakeClassInheritableEP7_JNIEnvP7_jclass
+_ZN7lsplant2v24HookEP7_JNIEnvP8_jobjectS4_S4_
+_ZN7lsplant2v24InitEP7_JNIEnvRKNS0_8InitInfoE
+_ZN7lsplant2v26UnHookEP7_JNIEnvP8_jobject
+_ZN7lsplant2v28InitInfoD2Ev
+_ZN7lsplant2v28IsHookedEP7_JNIEnvP8_jobject
+_ZN8AliuHook15android_versionE
+_ZN8AliuHook4initEi
+_ZN8AliuHook7elf_imgE
+__android_log_print
+__android_log_vprint
+disableProfileSaver called multiple times - It is already disabled.
+hooker
+libaliuhook.so
+libart.so
+liblsplant.so
+lsplant init failed
+lsplant init finished

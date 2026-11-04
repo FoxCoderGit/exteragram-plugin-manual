@@ -1,0 +1,6 @@
+args: ()
+consts: [None]
+ 68           0 LOAD_GLOBAL              0 (LaunchActivity)
+              2 LOAD_METHOD              1 (getSafeLastFragment)
+              4 CALL_METHOD              0
+              6 RETURN_VALUE

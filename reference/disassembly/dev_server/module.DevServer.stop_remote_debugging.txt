@@ -1,0 +1,50 @@
+args: ('cls', 'platform')
+consts: [None, 'Unsupported debugger platform: ', False]
+464           0 LOAD_FAST                1 (platform)
+              2 LOAD_GLOBAL              0 (DebuggerPlatform)
+              4 LOAD_ATTR                1 (PyCharm)
+              6 COMPARE_OP               2 (==)
+              8 POP_JUMP_IF_FALSE       20
+
+465          10 LOAD_FAST                0 (cls)
+             12 LOAD_METHOD              2 (_stop_pycharm_remote_debugging)
+             14 CALL_METHOD              0
+             16 STORE_FAST               2 (success)
+             18 JUMP_FORWARD            38 (to 58)
+
+466     >>   20 LOAD_FAST                1 (platform)
+             22 LOAD_GLOBAL              0 (DebuggerPlatform)
+             24 LOAD_ATTR                3 (VSCode)
+             26 COMPARE_OP               2 (==)
+             28 POP_JUMP_IF_FALSE       40
+
+467          30 LOAD_FAST                0 (cls)
+             32 LOAD_METHOD              4 (_stop_vscode_remote_debugger)
+             34 CALL_METHOD              0
+             36 STORE_FAST               2 (success)
+             38 JUMP_FORWARD            18 (to 58)
+
+469     >>   40 LOAD_GLOBAL              5 (log)
+             42 LOAD_CONST               1 ('Unsupported debugger platform: ')
+             44 LOAD_FAST                1 (platform)
+             46 FORMAT_VALUE             0
+             48 BUILD_STRING             2
+             50 CALL_FUNCTION            1
+             52 POP_TOP
+
+470          54 LOAD_CONST               2 (False)
+             56 STORE_FAST               2 (success)
+
+472     >>   58 LOAD_FAST                2 (success)
+             60 POP_JUMP_IF_FALSE       74
+
+473          62 LOAD_CONST               2 (False)
+             64 LOAD_FAST                0 (cls)
+             66 STORE_ATTR               6 (_active_debugging)
+
+474          68 LOAD_CONST               0 (None)
+             70 LOAD_FAST                0 (cls)
+             72 STORE_ATTR               7 (_active_platform)
+
+476     >>   74 LOAD_FAST                2 (success)
+             76 RETURN_VALUE

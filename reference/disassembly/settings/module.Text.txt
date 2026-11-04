@@ -1,0 +1,83 @@
+args: ()
+consts: ['Text', 'text', None, 'icon', False, 'accent', 'red', ('default', 'compare', 'repr'), 'on_click', 'create_sub_fragment', ('default', 'init'), 'type']
+ 41           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Text')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 43          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('text')
+             16 STORE_SUBSCR
+
+ 44          18 LOAD_CONST               2 (None)
+             20 STORE_NAME               5 (icon)
+             22 LOAD_NAME                3 (str)
+             24 LOAD_NAME                4 (__annotations__)
+             26 LOAD_CONST               3 ('icon')
+             28 STORE_SUBSCR
+
+ 45          30 LOAD_CONST               4 (False)
+             32 STORE_NAME               6 (accent)
+             34 LOAD_NAME                7 (bool)
+             36 LOAD_NAME                4 (__annotations__)
+             38 LOAD_CONST               5 ('accent')
+             40 STORE_SUBSCR
+
+ 46          42 LOAD_CONST               4 (False)
+             44 STORE_NAME               8 (red)
+             46 LOAD_NAME                7 (bool)
+             48 LOAD_NAME                4 (__annotations__)
+             50 LOAD_CONST               6 ('red')
+             52 STORE_SUBSCR
+
+ 47          54 LOAD_NAME                9 (field)
+             56 LOAD_CONST               2 (None)
+             58 LOAD_CONST               4 (False)
+             60 LOAD_CONST               4 (False)
+             62 LOAD_CONST               7 (('default', 'compare', 'repr'))
+             64 CALL_FUNCTION_KW         3
+             66 STORE_NAME              10 (on_click)
+             68 LOAD_NAME               11 (Callable)
+             70 LOAD_NAME               12 (View)
+             72 BUILD_LIST               1
+             74 LOAD_CONST               2 (None)
+             76 BUILD_TUPLE              2
+             78 BINARY_SUBSCR
+             80 LOAD_NAME                4 (__annotations__)
+             82 LOAD_CONST               8 ('on_click')
+             84 STORE_SUBSCR
+
+ 48          86 LOAD_NAME                9 (field)
+             88 LOAD_CONST               2 (None)
+             90 LOAD_CONST               4 (False)
+             92 LOAD_CONST               4 (False)
+             94 LOAD_CONST               7 (('default', 'compare', 'repr'))
+             96 CALL_FUNCTION_KW         3
+             98 STORE_NAME              13 (create_sub_fragment)
+            100 LOAD_NAME               11 (Callable)
+            102 BUILD_LIST               0
+            104 LOAD_NAME               14 (List)
+            106 LOAD_NAME               15 (Any)
+            108 BINARY_SUBSCR
+            110 BUILD_TUPLE              2
+            112 BINARY_SUBSCR
+            114 LOAD_NAME                4 (__annotations__)
+            116 LOAD_CONST               9 ('create_sub_fragment')
+            118 STORE_SUBSCR
+
+ 49         120 LOAD_NAME                9 (field)
+            122 LOAD_NAME               16 (PluginsConstants)
+            124 LOAD_ATTR               17 (Settings)
+            126 LOAD_ATTR               18 (TYPE_TEXT)
+            128 LOAD_CONST               4 (False)
+            130 LOAD_CONST              10 (('default', 'init'))
+            132 CALL_FUNCTION_KW         2
+            134 STORE_NAME              19 (type)
+            136 LOAD_NAME                3 (str)
+            138 LOAD_NAME                4 (__annotations__)
+            140 LOAD_CONST              11 ('type')
+            142 STORE_SUBSCR
+            144 LOAD_CONST               2 (None)
+            146 RETURN_VALUE

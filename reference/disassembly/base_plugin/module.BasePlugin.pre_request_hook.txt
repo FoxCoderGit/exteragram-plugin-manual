@@ -1,0 +1,5 @@
+args: ('self', 'request_name', 'account', 'request')
+consts: [None]
+122           0 LOAD_GLOBAL              0 (HookResult)
+              2 CALL_FUNCTION            0
+              4 RETURN_VALUE

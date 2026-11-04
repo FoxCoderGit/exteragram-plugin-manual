@@ -1,0 +1,26 @@
+args: ()
+consts: ['MethodHook', ('param',), 'MethodHook.before_hooked_method', 'MethodHook.after_hooked_method', None]
+ 62           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('MethodHook')
+              6 STORE_NAME               2 (__qualname__)
+
+ 63           8 LOAD_NAME                3 (XC_MethodHook)
+             10 LOAD_ATTR                4 (MethodHookParam)
+             12 LOAD_CONST               1 (('param',))
+             14 BUILD_CONST_KEY_MAP      1
+             16 LOAD_CONST               2 (<code object before_hooked_method at 0x000001C8104C7DF0, file "base_plugin.py", line 63>)
+             18 LOAD_CONST               3 ('MethodHook.before_hooked_method')
+             20 MAKE_FUNCTION            4 (annotations)
+             22 STORE_NAME               5 (before_hooked_method)
+
+ 66          24 LOAD_NAME                3 (XC_MethodHook)
+             26 LOAD_ATTR                4 (MethodHookParam)
+             28 LOAD_CONST               1 (('param',))
+             30 BUILD_CONST_KEY_MAP      1
+             32 LOAD_CONST               4 (<code object after_hooked_method at 0x000001C8104C7EA0, file "base_plugin.py", line 66>)
+             34 LOAD_CONST               5 ('MethodHook.after_hooked_method')
+             36 MAKE_FUNCTION            4 (annotations)
+             38 STORE_NAME               6 (after_hooked_method)
+             40 LOAD_CONST               6 (None)
+             42 RETURN_VALUE

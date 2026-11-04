@@ -1,0 +1,4 @@
+args: ('self', 'event_type')
+consts: [None]
+119           0 LOAD_CONST               0 (None)
+              2 RETURN_VALUE

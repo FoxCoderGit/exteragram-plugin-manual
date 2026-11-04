@@ -1,0 +1,142 @@
+args: ('cls', 'command', 'client_socket')
+consts: [None, 'Received command: ', '@', '#', ('get_plugins', 'enable_plugin', 'disable_plugin', 'reload_plugin', 'write_plugin', 'remove_plugin', 'start_debugger', 'stop_debugger', 'ping'), 'Unknown action: ', 'utf-8', 'Sent response for request ', 'Error sending response: ']
+189           0 LOAD_GLOBAL              0 (log)
+              2 LOAD_CONST               1 ('Received command: ')
+              4 LOAD_FAST                1 (command)
+              6 FORMAT_VALUE             0
+              8 BUILD_STRING             2
+             10 CALL_FUNCTION            1
+             12 POP_TOP
+
+190          14 LOAD_FAST                1 (command)
+             16 LOAD_METHOD              1 (get)
+             18 LOAD_CONST               2 ('@')
+             20 CALL_METHOD              1
+             22 STORE_FAST               3 (action)
+
+191          24 LOAD_FAST                1 (command)
+             26 LOAD_METHOD              1 (get)
+             28 LOAD_CONST               3 ('#')
+             30 CALL_METHOD              1
+             32 STORE_FAST               4 (request_id)
+
+194          34 LOAD_FAST                0 (cls)
+             36 LOAD_ATTR                2 (_handle_get_plugins)
+
+195          38 LOAD_FAST                0 (cls)
+             40 LOAD_ATTR                3 (_handle_enable_plugin)
+
+196          42 LOAD_FAST                0 (cls)
+             44 LOAD_ATTR                4 (_handle_disable_plugin)
+
+197          46 LOAD_FAST                0 (cls)
+             48 LOAD_ATTR                5 (_handle_reload_plugin)
+
+198          50 LOAD_FAST                0 (cls)
+             52 LOAD_ATTR                6 (_handle_write_plugin)
+
+199          54 LOAD_FAST                0 (cls)
+             56 LOAD_ATTR                7 (_handle_remove_plugin)
+
+200          58 LOAD_FAST                0 (cls)
+             60 LOAD_ATTR                8 (_handle_start_debugger)
+
+201          62 LOAD_FAST                0 (cls)
+             64 LOAD_ATTR                9 (_handle_stop_debugger)
+
+202          66 LOAD_FAST                0 (cls)
+             68 LOAD_ATTR               10 (_handle_ping)
+
+193          70 LOAD_CONST               4 (('get_plugins', 'enable_plugin', 'disable_plugin', 'reload_plugin', 'write_plugin', 'remove_plugin', 'start_debugger', 'stop_debugger', 'ping'))
+             72 BUILD_CONST_KEY_MAP      9
+             74 STORE_FAST               5 (handlers)
+
+205          76 LOAD_FAST                5 (handlers)
+             78 LOAD_METHOD              1 (get)
+             80 LOAD_FAST                3 (action)
+             82 CALL_METHOD              1
+             84 STORE_FAST               6 (handler)
+
+206          86 LOAD_FAST                6 (handler)
+             88 POP_JUMP_IF_FALSE      104
+
+207          90 LOAD_FAST                6 (handler)
+             92 LOAD_FAST                1 (command)
+             94 CALL_FUNCTION            1
+             96 JUMP_IF_TRUE_OR_POP    100
+             98 BUILD_MAP                0
+        >>  100 STORE_FAST               7 (result)
+            102 JUMP_FORWARD            18 (to 122)
+
+209     >>  104 LOAD_GLOBAL              0 (log)
+            106 LOAD_CONST               5 ('Unknown action: ')
+            108 LOAD_FAST                3 (action)
+            110 FORMAT_VALUE             0
+            112 BUILD_STRING             2
+            114 CALL_FUNCTION            1
+            116 POP_TOP
+
+210         118 BUILD_MAP                0
+            120 STORE_FAST               7 (result)
+
+212     >>  122 LOAD_CONST               3 ('#')
+            124 LOAD_FAST                4 (request_id)
+            126 BUILD_MAP                1
+            128 LOAD_FAST                7 (result)
+            130 BUILD_MAP_UNPACK         2
+            132 STORE_FAST               8 (data)
+
+214         134 SETUP_FINALLY           44 (to 180)
+
+215         136 LOAD_GLOBAL             11 (json)
+            138 LOAD_METHOD             12 (dumps)
+            140 LOAD_FAST                8 (data)
+            142 CALL_METHOD              1
+            144 LOAD_METHOD             13 (encode)
+            146 LOAD_CONST               6 ('utf-8')
+            148 CALL_METHOD              1
+            150 STORE_FAST               9 (response_data)
+
+216         152 LOAD_FAST                2 (client_socket)
+            154 LOAD_METHOD             14 (sendall)
+            156 LOAD_FAST                9 (response_data)
+            158 CALL_METHOD              1
+            160 POP_TOP
+
+217         162 LOAD_GLOBAL              0 (log)
+            164 LOAD_CONST               7 ('Sent response for request ')
+            166 LOAD_FAST                4 (request_id)
+            168 FORMAT_VALUE             0
+            170 BUILD_STRING             2
+            172 CALL_FUNCTION            1
+            174 POP_TOP
+            176 POP_BLOCK
+            178 JUMP_FORWARD            48 (to 228)
+
+218     >>  180 DUP_TOP
+            182 LOAD_GLOBAL             15 (Exception)
+            184 COMPARE_OP              10 (exception match)
+            186 POP_JUMP_IF_FALSE      226
+            188 POP_TOP
+            190 STORE_FAST              10 (e)
+            192 POP_TOP
+            194 SETUP_FINALLY           18 (to 214)
+
+219         196 LOAD_GLOBAL              0 (log)
+            198 LOAD_CONST               8 ('Error sending response: ')
+            200 LOAD_FAST               10 (e)
+            202 FORMAT_VALUE             0
+            204 BUILD_STRING             2
+            206 CALL_FUNCTION            1
+            208 POP_TOP
+            210 POP_BLOCK
+            212 BEGIN_FINALLY
+        >>  214 LOAD_CONST               0 (None)
+            216 STORE_FAST              10 (e)
+            218 DELETE_FAST             10 (e)
+            220 END_FINALLY
+            222 POP_EXCEPT
+            224 JUMP_FORWARD             2 (to 228)
+        >>  226 END_FINALLY
+        >>  228 LOAD_CONST               0 (None)
+            230 RETURN_VALUE

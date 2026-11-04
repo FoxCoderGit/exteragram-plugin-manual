@@ -1,0 +1,30 @@
+args: ()
+consts: ['RequestCallback', ('fn',), 'RequestCallback.__init__', ('response', 'error'), 'RequestCallback.run']
+ 51           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('RequestCallback')
+              6 STORE_NAME               2 (__qualname__)
+
+ 52           8 LOAD_NAME                3 (callable)
+             10 LOAD_CONST               1 (('fn',))
+             12 BUILD_CONST_KEY_MAP      1
+             14 LOAD_CLOSURE             0 (__class__)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object __init__ at 0x000001C80EC9E240, file "client_utils.py", line 52>)
+             20 LOAD_CONST               3 ('RequestCallback.__init__')
+             22 MAKE_FUNCTION           12 (annotations, closure)
+             24 STORE_NAME               4 (__init__)
+
+ 56          26 LOAD_NAME                5 (TLObject)
+             28 LOAD_NAME                6 (TLRPC)
+             30 LOAD_ATTR                7 (TL_error)
+             32 LOAD_CONST               4 (('response', 'error'))
+             34 BUILD_CONST_KEY_MAP      2
+             36 LOAD_CONST               5 (<code object run at 0x000001C80EC9E500, file "client_utils.py", line 56>)
+             38 LOAD_CONST               6 ('RequestCallback.run')
+             40 MAKE_FUNCTION            4 (annotations)
+             42 STORE_NAME               8 (run)
+             44 LOAD_CLOSURE             0 (__class__)
+             46 DUP_TOP
+             48 STORE_NAME               9 (__classcell__)
+             50 RETURN_VALUE

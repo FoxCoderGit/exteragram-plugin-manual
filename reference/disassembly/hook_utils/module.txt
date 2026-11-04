@@ -1,0 +1,97 @@
+args: ()
+consts: [0, ('Any', 'Optional'), ('jclass', 'jarray'), ('log',), 'java.lang.Object', ('class_name', 'return'), 'find_class', ('obj', 'field_name', 'return'), 'get_private_field', ('obj', 'field_name', 'new_value', 'return'), 'set_private_field', ('clazz', 'field_name', 'return'), 'get_static_private_field', ('clazz', 'field_name', 'new_value', 'return'), 'set_static_private_field', None]
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('Any', 'Optional'))
+              4 IMPORT_NAME              0 (typing)
+              6 IMPORT_FROM              1 (Any)
+              8 STORE_NAME               1 (Any)
+             10 IMPORT_FROM              2 (Optional)
+             12 STORE_NAME               2 (Optional)
+             14 POP_TOP
+
+  3          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               2 (('jclass', 'jarray'))
+             20 IMPORT_NAME              3 (java)
+             22 IMPORT_FROM              4 (jclass)
+             24 STORE_NAME               4 (jclass)
+             26 IMPORT_FROM              5 (jarray)
+             28 STORE_NAME               5 (jarray)
+             30 POP_TOP
+
+  5          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               3 (('log',))
+             36 IMPORT_NAME              6 (android_utils)
+             38 IMPORT_FROM              7 (log)
+             40 STORE_NAME               7 (log)
+             42 POP_TOP
+
+  7          44 LOAD_NAME                8 (type)
+             46 LOAD_NAME                4 (jclass)
+             48 LOAD_CONST               4 ('java.lang.Object')
+             50 CALL_FUNCTION            1
+             52 CALL_FUNCTION            1
+             54 STORE_NAME               9 (JavaClass)
+
+  8          56 LOAD_NAME                4 (jclass)
+             58 LOAD_CONST               4 ('java.lang.Object')
+             60 CALL_FUNCTION            1
+             62 STORE_NAME              10 (JavaObject)
+
+ 11          64 LOAD_NAME               11 (str)
+             66 LOAD_NAME                2 (Optional)
+             68 LOAD_NAME                9 (JavaClass)
+             70 BINARY_SUBSCR
+             72 LOAD_CONST               5 (('class_name', 'return'))
+             74 BUILD_CONST_KEY_MAP      2
+             76 LOAD_CONST               6 (<code object find_class at 0x000001C80EC9B870, file "hook_utils.py", line 11>)
+             78 LOAD_CONST               7 ('find_class')
+             80 MAKE_FUNCTION            4 (annotations)
+             82 STORE_NAME              12 (find_class)
+
+ 23          84 LOAD_NAME               10 (JavaObject)
+             86 LOAD_NAME               11 (str)
+             88 LOAD_NAME                2 (Optional)
+             90 LOAD_NAME                1 (Any)
+             92 BINARY_SUBSCR
+             94 LOAD_CONST               8 (('obj', 'field_name', 'return'))
+             96 BUILD_CONST_KEY_MAP      3
+             98 LOAD_CONST               9 (<code object get_private_field at 0x000001C80EC9E030, file "hook_utils.py", line 23>)
+            100 LOAD_CONST              10 ('get_private_field')
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              13 (get_private_field)
+
+ 50         106 LOAD_NAME               10 (JavaObject)
+            108 LOAD_NAME               11 (str)
+            110 LOAD_NAME                1 (Any)
+            112 LOAD_NAME               14 (bool)
+            114 LOAD_CONST              11 (('obj', 'field_name', 'new_value', 'return'))
+            116 BUILD_CONST_KEY_MAP      4
+            118 LOAD_CONST              12 (<code object set_private_field at 0x000001C80EC9E870, file "hook_utils.py", line 50>)
+            120 LOAD_CONST              13 ('set_private_field')
+            122 MAKE_FUNCTION            4 (annotations)
+            124 STORE_NAME              15 (set_private_field)
+
+ 77         126 LOAD_NAME                9 (JavaClass)
+            128 LOAD_NAME               11 (str)
+            130 LOAD_NAME                2 (Optional)
+            132 LOAD_NAME                1 (Any)
+            134 BINARY_SUBSCR
+            136 LOAD_CONST              14 (('clazz', 'field_name', 'return'))
+            138 BUILD_CONST_KEY_MAP      3
+            140 LOAD_CONST              15 (<code object get_static_private_field at 0x000001C80EC9E500, file "hook_utils.py", line 77>)
+            142 LOAD_CONST              16 ('get_static_private_field')
+            144 MAKE_FUNCTION            4 (annotations)
+            146 STORE_NAME              16 (get_static_private_field)
+
+103         148 LOAD_NAME                9 (JavaClass)
+            150 LOAD_NAME               11 (str)
+            152 LOAD_NAME                1 (Any)
+            154 LOAD_NAME               14 (bool)
+            156 LOAD_CONST              17 (('clazz', 'field_name', 'new_value', 'return'))
+            158 BUILD_CONST_KEY_MAP      4
+            160 LOAD_CONST              18 (<code object set_static_private_field at 0x000001C810361870, file "hook_utils.py", line 103>)
+            162 LOAD_CONST              19 ('set_static_private_field')
+            164 MAKE_FUNCTION            4 (annotations)
+            166 STORE_NAME              17 (set_static_private_field)
+            168 LOAD_CONST              20 (None)
+            170 RETURN_VALUE

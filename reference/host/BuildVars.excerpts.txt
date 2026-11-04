@@ -1,0 +1,3 @@
+JADX source: org/telegram/messenger/BuildVars.java
+Numbers are JADX output lines, not original source lines.
+

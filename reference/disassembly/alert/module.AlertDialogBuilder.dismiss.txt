@@ -1,0 +1,18 @@
+args: ('self',)
+consts: ["Dismisses the dialog if it's showing.", None]
+242           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_alert_dialog)
+              4 POP_JUMP_IF_FALSE       26
+              6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                0 (_alert_dialog)
+             10 LOAD_METHOD              1 (isShowing)
+             12 CALL_METHOD              0
+             14 POP_JUMP_IF_FALSE       26
+
+243          16 LOAD_FAST                0 (self)
+             18 LOAD_ATTR                0 (_alert_dialog)
+             20 LOAD_METHOD              2 (dismiss)
+             22 CALL_METHOD              0
+             24 POP_TOP
+        >>   26 LOAD_CONST               1 (None)
+             28 RETURN_VALUE

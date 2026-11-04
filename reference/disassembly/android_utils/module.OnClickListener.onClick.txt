@@ -1,0 +1,38 @@
+args: ('self', '_view')
+consts: [None, 'Error in onClick listener: ']
+ 17           0 SETUP_FINALLY           12 (to 14)
+
+ 18           2 LOAD_FAST                0 (self)
+              4 LOAD_METHOD              0 (_fn)
+              6 CALL_METHOD              0
+              8 POP_TOP
+             10 POP_BLOCK
+             12 JUMP_FORWARD            48 (to 62)
+
+ 19     >>   14 DUP_TOP
+             16 LOAD_GLOBAL              1 (Exception)
+             18 COMPARE_OP              10 (exception match)
+             20 POP_JUMP_IF_FALSE       60
+             22 POP_TOP
+             24 STORE_FAST               2 (e)
+             26 POP_TOP
+             28 SETUP_FINALLY           18 (to 48)
+
+ 20          30 LOAD_GLOBAL              2 (log)
+             32 LOAD_CONST               1 ('Error in onClick listener: ')
+             34 LOAD_FAST                2 (e)
+             36 FORMAT_VALUE             0
+             38 BUILD_STRING             2
+             40 CALL_FUNCTION            1
+             42 POP_TOP
+             44 POP_BLOCK
+             46 BEGIN_FINALLY
+        >>   48 LOAD_CONST               0 (None)
+             50 STORE_FAST               2 (e)
+             52 DELETE_FAST              2 (e)
+             54 END_FINALLY
+             56 POP_EXCEPT
+             58 JUMP_FORWARD             2 (to 62)
+        >>   60 END_FINALLY
+        >>   62 LOAD_CONST               0 (None)
+             64 RETURN_VALUE

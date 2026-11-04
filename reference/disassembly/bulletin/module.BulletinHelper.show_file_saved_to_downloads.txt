@@ -1,0 +1,18 @@
+args: ('cls', 'file_type_enum_name', 'amount', 'fragment')
+consts: ['\n        Shows "File saved to downloads" or similar, based on FileType enum.\n        :param file_type_enum_name: String name of the enum from BulletinFactory.FileType (e.g., "UNKNOWN", "PHOTO_TO_DOWNLOADS").\n        :param amount: Number of files.\n        :param fragment: Optional fragment.\n        ', 'BulletinHelper.show_file_saved_to_downloads.<locals>._task', None]
+218           0 LOAD_CLOSURE             0 (amount)
+              2 LOAD_CLOSURE             1 (cls)
+              4 LOAD_CLOSURE             2 (file_type_enum_name)
+              6 LOAD_CLOSURE             3 (fragment)
+              8 BUILD_TUPLE              4
+             10 LOAD_CONST               1 (<code object _task at 0x000001C8104D5B30, file "bulletin.py", line 218>)
+             12 LOAD_CONST               2 ('BulletinHelper.show_file_saved_to_downloads.<locals>._task')
+             14 MAKE_FUNCTION            8 (closure)
+             16 STORE_FAST               4 (_task)
+
+238          18 LOAD_GLOBAL              0 (run_on_ui_thread)
+             20 LOAD_FAST                4 (_task)
+             22 CALL_FUNCTION            1
+             24 POP_TOP
+             26 LOAD_CONST               3 (None)
+             28 RETURN_VALUE

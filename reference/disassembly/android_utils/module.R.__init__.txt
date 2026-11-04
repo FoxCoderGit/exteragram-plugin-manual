@@ -1,0 +1,15 @@
+args: ('self', 'fn')
+consts: [None]
+ 50           0 LOAD_GLOBAL              0 (super)
+              2 LOAD_GLOBAL              1 (R)
+              4 LOAD_FAST                0 (self)
+              6 CALL_FUNCTION            2
+              8 LOAD_METHOD              2 (__init__)
+             10 CALL_METHOD              0
+             12 POP_TOP
+
+ 51          14 LOAD_FAST                1 (fn)
+             16 LOAD_FAST                0 (self)
+             18 STORE_ATTR               3 (_fn)
+             20 LOAD_CONST               0 (None)
+             22 RETURN_VALUE

@@ -1,0 +1,15 @@
+args: ('.0',)
+consts: ['.py']
+582           0 BUILD_LIST               0
+              2 LOAD_FAST                0 (.0)
+        >>    4 FOR_ITER                18 (to 24)
+              6 STORE_FAST               1 (f)
+              8 LOAD_FAST                1 (f)
+             10 LOAD_METHOD              0 (endswith)
+             12 LOAD_CONST               0 ('.py')
+             14 CALL_METHOD              1
+             16 POP_JUMP_IF_FALSE        4
+             18 LOAD_FAST                1 (f)
+             20 LIST_APPEND              2
+             22 JUMP_ABSOLUTE            4
+        >>   24 RETURN_VALUE

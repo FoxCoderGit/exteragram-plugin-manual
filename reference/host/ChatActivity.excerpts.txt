@@ -1,0 +1,353 @@
+JADX source: org/telegram/ui/ChatActivity.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+113: import com.exteragram.messenger.backup.BackupBottomSheet;
+114: import com.exteragram.messenger.backup.PreferencesUtils;
+115: import com.exteragram.messenger.badges.BadgesController;
+116: import com.exteragram.messenger.components.ActionRow;
+117: import com.exteragram.messenger.components.MessageDetailsPopupWrapper;
+118: import com.exteragram.messenger.components.SupporterBottomSheet;
+119: import com.exteragram.messenger.plugins.PluginsConstants;
+120: import com.exteragram.messenger.plugins.PluginsController;
+121: import com.exteragram.messenger.plugins.hooks.MenuItemRecord;
+122: import com.exteragram.messenger.plugins.ui.components.PluginsMenuWrapper;
+123: import com.exteragram.messenger.plugins.utils.MenuContextBuilder;
+124: import com.exteragram.messenger.speech.VoiceRecognitionController;
+125: import com.exteragram.messenger.utils.ChatUtils;
+126: import com.exteragram.messenger.utils.SystemUtils;
+127: import com.exteragram.messenger.utils.TranslatorUtils;
+128: import com.exteragram.messenger.utils.VibratorUtils;
+129: import com.google.android.exoplayer2.ui.AspectRatioFrameLayout;
+130: import de.robv.android.xposed.callbacks.XCallback;
+131: import j$.util.Collection;
+132: import j$.util.Comparator;
+133: import j$.util.Objects;
+134: import j$.util.function.Predicate$CC;
+135: import j$.util.stream.Collectors;
+136: import java.io.BufferedReader;
+137: import java.io.BufferedWriter;
+
+[...]
+526:     private long chatLeaveTime;
+527:     private ChatListItemAnimator chatListItemAnimator;
+528:     private ThanosEffect chatListThanosEffect;
+529:     private RecyclerListView chatListView;
+530:     private boolean chatListViewAttached;
+531:     public float chatListViewPaddingTop;
+532:     public int chatListViewPaddingVisibleOffset;
+533:     private MenuContextBuilder chatMenuContextData;
+534:     private final LongSparseArray chatMessageCellsCache;
+535:     private final ChatMessagesMetadataController chatMessagesMetadataController;
+536:     private int chatMode;
+537:     private ChatNotificationsPopupWrapper chatNotificationsPopupWrapper;
+538:     private RecyclerAnimationScrollHelper chatScrollHelper;
+539:     private final ChatScrollCallback chatScrollHelperCallback;
+540:     private ChatThemeBottomSheet chatThemeBottomSheet;
+541:     private boolean chatWasReset;
+542:     private TextView chatWithAdminTextView;
+543:     private Runnable checkPaddingsRunnable;
+544:     private boolean checkTextureViewPosition;
+545:     private Runnable checkTranslationRunnable;
+546:     private boolean checkedSavedMessagesHint;
+547:     private ChecksHintView checksHintView;
+
+[...]
+3319:             getNotificationCenter().addObserver(this, NotificationCenter.starBalanceUpdated);
+3320:             if (this.chatMode == 6) {
+3321:                 getNotificationCenter().addObserver(this, NotificationCenter.businessLinksUpdated);
+3322:             }
+3323:             if (this.chatMode == 7) {
+3324:                 getNotificationCenter().addObserver(this, NotificationCenter.hashtagSearchUpdated);
+3325:             }
+3326:             getNotificationCenter().addObserver(this, NotificationCenter.pluginMenuItemsUpdated);
+3327:             searchTagsList = this.actionBarSearchTags;
+3328:             if (searchTagsList != null) {
+3329:                 searchTagsList.attach();
+3330:             }
+3331:             super.onFragmentCreate();
+3332:             if (this.chatMode == 2) {
+3333:                 arrayList = new ArrayList();
+3334:                 size = this.pinnedMessageIds.size();
+3335:                 i8 = 0;
+3336:                 while (i8 < size) {
+3337:                     messageObject = (MessageObject) this.pinnedMessageObjects.get((Integer) this.pinnedMessageIds.get(i8));
+3338:                     if (messageObject != null) {
+3339:                         MessageObject messageObject2 = new MessageObject(messageObject.currentAccount, messageObject.messageOwner, true, i2);
+3340:                         messageObject2.replyMessageObject = messageObject.replyMessageObject;
+
+[...]
+3823:         getNotificationCenter().addObserver(this, NotificationCenter.starBalanceUpdated);
+3824:         if (this.chatMode == 6) {
+3825:             getNotificationCenter().addObserver(this, NotificationCenter.businessLinksUpdated);
+3826:         }
+3827:         if (this.chatMode == 7) {
+3828:             getNotificationCenter().addObserver(this, NotificationCenter.hashtagSearchUpdated);
+3829:         }
+3830:         getNotificationCenter().addObserver(this, NotificationCenter.pluginMenuItemsUpdated);
+3831:         searchTagsList = this.actionBarSearchTags;
+3832:         if (searchTagsList != null) {
+3833:             searchTagsList.attach();
+3834:         }
+3835:         super.onFragmentCreate();
+3836:         if (this.chatMode == 2) {
+3837:             arrayList = new ArrayList();
+3838:             size = this.pinnedMessageIds.size();
+3839:             i8 = 0;
+3840:             while (i8 < size) {
+3841:                 messageObject = (MessageObject) this.pinnedMessageObjects.get((Integer) this.pinnedMessageIds.get(i8));
+3842:                 if (messageObject != null) {
+3843:                     MessageObject messageObject3 = new MessageObject(messageObject.currentAccount, messageObject.messageOwner, true, i2);
+3844:                     messageObject3.replyMessageObject = messageObject.replyMessageObject;
+
+[...]
+4579:         getNotificationCenter().removeObserver(this, NotificationCenter.starBalanceUpdated);
+4580:         if (this.chatMode == 6) {
+4581:             getNotificationCenter().removeObserver(this, NotificationCenter.businessLinksUpdated);
+4582:         }
+4583:         if (this.chatMode == 7) {
+4584:             getNotificationCenter().removeObserver(this, NotificationCenter.hashtagSearchUpdated);
+4585:         }
+4586:         getNotificationCenter().removeObserver(this, NotificationCenter.pluginMenuItemsUpdated);
+4587:         SearchTagsList searchTagsList = this.actionBarSearchTags;
+4588:         if (searchTagsList != null) {
+4589:             searchTagsList.detach();
+4590:         }
+4591:         if (this.currentEncryptedChat != null) {
+4592:             getNotificationCenter().removeObserver(this, NotificationCenter.didVerifyMessagesStickers);
+4593:         }
+4594:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.needSetDayNightTheme);
+4595:         if (this.chatMode == 0 && AndroidUtilities.isTablet()) {
+4596:             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.openedChatChanged, Long.valueOf(this.dialog_id), Long.valueOf(getTopicId()), Boolean.TRUE);
+4597:         }
+4598:         if (this.currentUser != null) {
+4599:             MediaController.getInstance().stopMediaObserver();
+4600:         }
+
+[...]
+5546:                 if (chat5 != null || !ChatObject.canManageTopic(chatActivity.currentAccount, chat5, chatActivity.forumTopic) || (tL_forumTopic = chatActivity.forumTopic) == null || tL_forumTopic.closed) {
+5547:                     i11 = 8;
+5548:                 } else {
+5549:                     i11 = 0;
+5550:                 }
+5551:                 itemLazilyAddSubItem4.setVisibility(i11);
+5552:             }
+5553:             chatActivity.chatMenuContextData = MenuContextBuilder.from(chatActivity).withChat(chatActivity.currentChat).withEncryptedChat(chatActivity.currentEncryptedChat).withUser(chatActivity.currentUser).withChatFull(chatActivity.chatInfo).withUserFull(chatActivity.userInfo).withDialogId(chatActivity.dialog_id);
+5554:             menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.CHAT_ACTION_MENU, chatActivity.chatMenuContextData);
+5555:             actionBarMenuItem = chatActivity.headerItem;
+5556:             if (actionBarMenuItem != null) {
+5557:                 PopupSwipeBackLayout swipeBack = actionBarMenuItem.getPopupLayout().getSwipeBack();
+5558:                 Map<String, Object> mapBuild = chatActivity.chatMenuContextData.build();
+5559:                 ThemeDelegate themeDelegate = chatActivity.themeDelegate;
+5560:                 chatActivity2 = chatActivity;
+5561:                 c2 = 3;
+5562:                 context3 = context;
+5563:                 chatActivity2.pluginsMenuWrapper = new PluginsMenuWrapper(this, swipeBack, menuItemsForLocation, PluginsConstants.MenuItemTypes.CHAT_ACTION_MENU, mapBuild, themeDelegate) { // from class: org.telegram.ui.ChatActivity.17
+5564:                     @Override // com.exteragram.messenger.plugins.ui.components.PluginsMenuWrapper
+5565:                     public void closeMenu() {
+5566:                         ChatActivity.this.headerItem.toggleSubMenu();
+5567:                     }
+5568:                 };
+
+[...]
+7903:             if (chat5 != null) {
+7904:                 i11 = 8;
+7905:             } else {
+7906:                 i11 = 8;
+7907:             }
+7908:             itemLazilyAddSubItem5.setVisibility(i11);
+7909:         }
+7910:         chatActivity.chatMenuContextData = MenuContextBuilder.from(chatActivity).withChat(chatActivity.currentChat).withEncryptedChat(chatActivity.currentEncryptedChat).withUser(chatActivity.currentUser).withChatFull(chatActivity.chatInfo).withUserFull(chatActivity.userInfo).withDialogId(chatActivity.dialog_id);
+7911:         menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.CHAT_ACTION_MENU, chatActivity.chatMenuContextData);
+7912:         actionBarMenuItem = chatActivity.headerItem;
+7913:         if (actionBarMenuItem != null) {
+7914:             PopupSwipeBackLayout swipeBack2 = actionBarMenuItem.getPopupLayout().getSwipeBack();
+7915:             Map mapBuild2 = chatActivity.chatMenuContextData.build();
+7916:             Theme.ResourcesProvider themeDelegate3 = chatActivity.themeDelegate;
+7917:             chatActivity2 = chatActivity;
+7918:             c2 = 3;
+7919:             context3 = context;
+7920:             chatActivity2.pluginsMenuWrapper = new PluginsMenuWrapper(this, swipeBack2, menuItemsForLocation, PluginsConstants.MenuItemTypes.CHAT_ACTION_MENU, mapBuild2, themeDelegate3) { // from class: org.telegram.ui.ChatActivity.17
+7921:                 @Override // com.exteragram.messenger.plugins.ui.components.PluginsMenuWrapper
+7922:                 public void closeMenu() {
+7923:                     ChatActivity.this.headerItem.toggleSubMenu();
+7924:                 }
+7925:             };
+
+[...]
+38690:         if (i == NotificationCenter.starBalanceUpdated) {
+38691:             updateTopPanel(true);
+38692:             updateBottomOverlay(true);
+38693:             updateGreetingLock();
+38694:             updateGreetInfo();
+38695:             return;
+38696:         }
+38697:         if (i != NotificationCenter.pluginMenuItemsUpdated || this.chatMenuContextData == null || this.pluginsMenuWrapper == null || this.pluginsMenuItem == null) {
+38698:             return;
+38699:         }
+38700:         List<MenuItemRecord> menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.CHAT_ACTION_MENU, this.chatMenuContextData.build());
+38701:         if (!menuItemsForLocation.isEmpty()) {
+38702:             this.pluginsMenuItem.setVisibility(0);
+38703:             this.pluginsMenuWrapper.rebuildMenu(menuItemsForLocation);
+38704:         } else {
+38705:             this.pluginsMenuItem.setVisibility(8);
+38706:         }
+38707:     }
+38708: 
+38709:     /* JADX INFO: Access modifiers changed from: private */
+38710:     public /* synthetic */ void lambda$didReceivedNotification$174() {
+38711:         getNotificationCenter().onAnimationFinish(this.transitionAnimationIndex);
+38712:     }
+38713: 
+38714:     /* JADX INFO: Access modifiers changed from: private */
+
+[...]
+53016:                         }
+53017:                         chat3 = chatActivity.currentChat;
+53018:                         if (chat3 != null || ChatObject.canSendMessages(chat3)) {
+53019:                             z15 = z14;
+53020:                         } else {
+53021:                             z15 = false;
+53022:                         }
+53023:                         mapBuild = MenuContextBuilder.from(chatActivity).withChat(chatActivity.currentChat).withUser(chatActivity.currentUser).withDialogId(chatActivity.dialog_id).withMessage(messageObject2).withGroupedMessage(validGroupedMessage).build();
+53024:                         menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.MESSAGE_CONTEXT_MENU, mapBuild);
+53025:                         if (!z5 || messageType < 2 || messageType == 20) {
+53026:                             if (chatActivity.getParentActivity() == null) {
+53027:                                 return false;
+53028:                             }
+53029:                             arrayList = new ArrayList();
+53030:                             arrayList2 = new ArrayList();
+53031:                             arrayList3 = new ArrayList();
+53032:                             if (AndroidUtilities.isAccessibilityScreenReaderEnabled() || (message14 = messageObject2.messageOwner) == null || (peer = message14.from_id) == null) {
+53033:                                 z16 = z13;
+53034:                                 i4 = 1;
+53035:                             } else {
+53036:                                 z16 = z13;
+53037:                                 i4 = 1;
+53038:                                 if (peer.user_id != chatActivity.getUserConfig().clientUserId && chatActivity.chatMode != 3) {
+
+[...]
+72126:                     }
+72127:                     chat3 = chatActivity.currentChat;
+72128:                     if (chat3 != null) {
+72129:                         z15 = z14;
+72130:                     } else {
+72131:                         z15 = z14;
+72132:                     }
+72133:                     mapBuild = MenuContextBuilder.from(chatActivity).withChat(chatActivity.currentChat).withUser(chatActivity.currentUser).withDialogId(chatActivity.dialog_id).withMessage(messageObject2).withGroupedMessage(validGroupedMessage).build();
+72134:                     menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.MESSAGE_CONTEXT_MENU, mapBuild);
+72135:                     if (!z5) {
+72136:                     }
+72137:                     if (chatActivity.getParentActivity() == null) {
+72138:                         return false;
+72139:                     }
+72140:                     arrayList = new ArrayList();
+72141:                     arrayList2 = new ArrayList();
+72142:                     arrayList3 = new ArrayList();
+72143:                     if (AndroidUtilities.isAccessibilityScreenReaderEnabled()) {
+72144:                         z16 = z13;
+72145:                         i4 = 1;
+72146:                     } else {
+72147:                         z16 = z13;
+72148:                         i4 = 1;
+
+[...]
+83406:                 }
+83407:                 chat3 = chatActivity.currentChat;
+83408:                 if (chat3 != null) {
+83409:                     z15 = z14;
+83410:                 } else {
+83411:                     z15 = z14;
+83412:                 }
+83413:                 mapBuild = MenuContextBuilder.from(chatActivity).withChat(chatActivity.currentChat).withUser(chatActivity.currentUser).withDialogId(chatActivity.dialog_id).withMessage(messageObject2).withGroupedMessage(validGroupedMessage).build();
+83414:                 menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.MESSAGE_CONTEXT_MENU, mapBuild);
+83415:                 if (!z5) {
+83416:                 }
+83417:                 if (chatActivity.getParentActivity() == null) {
+83418:                     return false;
+83419:                 }
+83420:                 arrayList = new ArrayList();
+83421:                 arrayList2 = new ArrayList();
+83422:                 arrayList3 = new ArrayList();
+83423:                 if (AndroidUtilities.isAccessibilityScreenReaderEnabled()) {
+83424:                     z16 = z13;
+83425:                     i4 = 1;
+83426:                 } else {
+83427:                     z16 = z13;
+83428:                     i4 = 1;
+
+[...]
+94702:             }
+94703:             chat3 = chatActivity.currentChat;
+94704:             if (chat3 != null) {
+94705:                 z15 = z14;
+94706:             } else {
+94707:                 z15 = z14;
+94708:             }
+94709:             mapBuild = MenuContextBuilder.from(chatActivity).withChat(chatActivity.currentChat).withUser(chatActivity.currentUser).withDialogId(chatActivity.dialog_id).withMessage(messageObject2).withGroupedMessage(validGroupedMessage).build();
+94710:             menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.MESSAGE_CONTEXT_MENU, mapBuild);
+94711:             if (!z5) {
+94712:             }
+94713:             if (chatActivity.getParentActivity() == null) {
+94714:                 return false;
+94715:             }
+94716:             arrayList = new ArrayList();
+94717:             arrayList2 = new ArrayList();
+94718:             arrayList3 = new ArrayList();
+94719:             if (AndroidUtilities.isAccessibilityScreenReaderEnabled()) {
+94720:                 z16 = z13;
+94721:                 i4 = 1;
+94722:             } else {
+94723:                 z16 = z13;
+94724:                 i4 = 1;
+
+[...]
+106031:         }
+106032:         chat3 = chatActivity.currentChat;
+106033:         if (chat3 != null) {
+106034:             z15 = z14;
+106035:         } else {
+106036:             z15 = z14;
+106037:         }
+106038:         mapBuild = MenuContextBuilder.from(chatActivity).withChat(chatActivity.currentChat).withUser(chatActivity.currentUser).withDialogId(chatActivity.dialog_id).withMessage(messageObject2).withGroupedMessage(validGroupedMessage).build();
+106039:         menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.MESSAGE_CONTEXT_MENU, mapBuild);
+106040:         if (!z5) {
+106041:         }
+106042:         if (chatActivity.getParentActivity() == null) {
+106043:             return false;
+106044:         }
+106045:         arrayList = new ArrayList();
+106046:         arrayList2 = new ArrayList();
+106047:         arrayList3 = new ArrayList();
+106048:         if (AndroidUtilities.isAccessibilityScreenReaderEnabled()) {
+106049:             z16 = z13;
+106050:             i4 = 1;
+106051:         } else {
+106052:             z16 = z13;
+106053:             i4 = 1;
+
+[...]
+128212:                 return;
+128213:             }
+128214:             if (i7 == 9 || i7 == 0) {
+128215:                 if (PreferencesUtils.getInstance().isBackup(messageObject)) {
+128216:                     new BackupBottomSheet(ChatActivity.this, messageObject).showIfPossible();
+128217:                     return;
+128218:                 }
+128219:                 if (PluginsController.isPlugin(messageObject)) {
+128220:                     PluginsController.getInstance().showInstallDialog(ChatActivity.this, messageObject);
+128221:                     return;
+128222:                 }
+128223:                 if (messageObject.getDocumentName().toLowerCase().endsWith("attheme")) {
+128224:                     String str3 = messageObject.messageOwner.attachPath;
+128225:                     if (str3 == null || str3.length() == 0) {
+128226:                         file = null;
+128227:                     } else {
+128228:                         file = new File(messageObject.messageOwner.attachPath);
+128229:                         if (!file.exists()) {
+128230:                             file = null;
+128231:                         }
+128232:                     }
+128233:                     if (file == null) {
+128234:                         File pathToMessage2 = ChatActivity.this.getFileLoader().getPathToMessage(messageObject.messageOwner);

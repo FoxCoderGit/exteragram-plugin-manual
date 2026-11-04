@@ -1,0 +1,21 @@
+args: ()
+consts: ['MethodReplacement', ('param', 'return'), 'MethodReplacement.replace_hooked_method', None]
+ 56           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('MethodReplacement')
+              6 STORE_NAME               2 (__qualname__)
+
+ 57           8 LOAD_NAME                3 (abstractmethod)
+
+ 58          10 LOAD_NAME                4 (XC_MethodHook)
+             12 LOAD_ATTR                5 (MethodHookParam)
+             14 LOAD_NAME                6 (Any)
+             16 LOAD_CONST               1 (('param', 'return'))
+             18 BUILD_CONST_KEY_MAP      2
+             20 LOAD_CONST               2 (<code object replace_hooked_method at 0x000001C8104C7C90, file "base_plugin.py", line 57>)
+             22 LOAD_CONST               3 ('MethodReplacement.replace_hooked_method')
+             24 MAKE_FUNCTION            4 (annotations)
+             26 CALL_FUNCTION            1
+             28 STORE_NAME               7 (replace_hooked_method)
+             30 LOAD_CONST               4 (None)
+             32 RETURN_VALUE

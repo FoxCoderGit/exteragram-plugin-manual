@@ -1,0 +1,56 @@
+JADX source: com/exteragram/messenger/ExteraConfig.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+83:     public static boolean newGroup;
+84:     public static boolean newSecretChat;
+85:     public static boolean newSwitchStyle;
+86:     public static boolean pauseOnMinimizeRound;
+87:     public static boolean pauseOnMinimizeVideo;
+88:     public static boolean pauseOnMinimizeVoice;
+89:     public static Set pinnedPlugins;
+90:     public static boolean pluginsDevMode;
+91:     public static boolean pluginsEngine;
+92:     public static boolean pluginsItem;
+93:     public static boolean pluginsSafeMode;
+94:     public static boolean postprocessingWithAi;
+95:     public static boolean preferOriginalQuality;
+96:     public static SharedPreferences preferences;
+97:     public static boolean quickAdminShortcuts;
+98:     public static boolean quickTransitionForChannels;
+99:     public static boolean quickTransitionForTopics;
+100:     public static String recognitionLanguage;
+101:     public static boolean rememberLastUsedCamera;
+102:     public static boolean removeMessageTail;
+103:     public static boolean replaceEditedWithIcon;
+104:     public static boolean replyBackground;
+105:     public static boolean replyColors;
+106:     public static boolean replyEmoji;
+107:     public static boolean savedMessages;
+
+[...]
+260:                 checkUpdatesOnLaunch = preferences.getBoolean("checkUpdatesOnLaunch", true);
+261:                 targetLang = preferences.getString("targetLang", "en");
+262:                 voiceHintShowcases = preferences.getInt("voiceHintShowcases", 0);
+263:                 useGoogleCrashlytics = preferences.getBoolean("useGoogleCrashlytics", BuildVars.isBetaApp());
+264:                 useGoogleAnalytics = preferences.getBoolean("useGoogleAnalytics", false);
+265:                 flashWarmth = preferences.getFloat("flashWarmth", 0.5f);
+266:                 flashIntensity = preferences.getFloat("flashIntensity", 1.0f);
+267:                 pluginsEngine = preferences.getBoolean("pluginsEngine", false);
+268:                 pluginsDevMode = preferences.getBoolean("pluginsDevMode", false);
+269:                 pluginsSafeMode = preferences.getBoolean("pluginsSafeMode", false);
+270:                 pluginsItem = preferences.getBoolean("pluginsItem", false);
+271:                 pinnedPlugins = preferences.getStringSet("pinnedPlugins", Collections.EMPTY_SET);
+272:                 configLoaded = true;
+273:             } catch (Throwable th) {
+274:                 throw th;
+275:             }
+276:         }
+277:     }
+278: 
+279:     public static int getAvatarCorners(float f) {
+280:         return getAvatarCorners(f, false, false, false);
+281:     }
+282: 
+283:     public static int getAvatarCorners(float f, boolean z) {

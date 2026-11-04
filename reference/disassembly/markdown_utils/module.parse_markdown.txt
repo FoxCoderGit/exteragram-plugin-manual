@@ -1,0 +1,948 @@
+args: ('markdown',)
+consts: ['\n    :raises SyntaxError: when encountered incorrect markdown syntax\n    ', '\r\n', '\n', '', 0, '*_~`[]|!\\', ('text_to_flush',), 'parse_markdown.<locals>.flush_text_to_message', 1, '\\', '[', ']', 2, '(', ')', ('type', 'offset', 'length', 'document_id'), ('type', 'offset', 'length', 'url'), '`', None, '```', '([^\\s\\n]+)', -1, 'Unclosed ', ' opened near markdown offset ', '!', (' ', '\r', '\n'), ('type', 'offset', 'length', 'language'), '_', '__', '|', '||', ('*', '_', '__', '~', '||'), '@\\w+$', ('type', 'offset', 'length'), ', ', 'parse_markdown.<locals>.<genexpr>', 'Found unclosed markdown elements: ', ('type', 'offset', 'length', 'language', 'url', 'document_id'), ('text', 'entities')]
+ 82           0 LOAD_FAST                0 (markdown)
+              2 LOAD_METHOD              0 (replace)
+              4 LOAD_CONST               1 ('\r\n')
+              6 LOAD_CONST               2 ('\n')
+              8 CALL_METHOD              2
+             10 LOAD_METHOD              1 (strip)
+             12 CALL_METHOD              0
+             14 STORE_FAST               0 (markdown)
+
+ 83          16 LOAD_CONST               3 ('')
+             18 STORE_DEREF              0 (message)
+
+ 84          20 LOAD_CONST               4 (0)
+             22 STORE_DEREF              1 (message_len)
+
+ 85          24 BUILD_LIST               0
+             26 STORE_FAST               1 (python_entities)
+
+ 86          28 LOAD_CONST               4 (0)
+             30 STORE_FAST               2 (offset)
+
+ 87          32 BUILD_LIST               0
+             34 STORE_FAST               3 (stack)
+
+ 89          36 LOAD_CONST               5 ('*_~`[]|!\\')
+             38 STORE_FAST               4 (stop_chars)
+
+ 91          40 LOAD_GLOBAL              2 (str)
+             42 LOAD_CONST               6 (('text_to_flush',))
+             44 BUILD_CONST_KEY_MAP      1
+             46 LOAD_CLOSURE             0 (message)
+             48 LOAD_CLOSURE             1 (message_len)
+             50 BUILD_TUPLE              2
+             52 LOAD_CONST               7 (<code object flush_text_to_message at 0x000001C8104C7C90, file "markdown_utils.py", line 91>)
+             54 LOAD_CONST               8 ('parse_markdown.<locals>.flush_text_to_message')
+             56 MAKE_FUNCTION           12 (annotations, closure)
+             58 STORE_FAST               5 (flush_text_to_message)
+
+ 96     >>   60 LOAD_FAST                2 (offset)
+             62 LOAD_GLOBAL              3 (len)
+             64 LOAD_FAST                0 (markdown)
+             66 CALL_FUNCTION            1
+             68 COMPARE_OP               0 (<)
+             70 EXTENDED_ARG             5
+             72 POP_JUMP_IF_FALSE     1416
+
+ 97          74 LOAD_GLOBAL              4 (count_chars_until)
+             76 LOAD_FAST                0 (markdown)
+             78 LOAD_FAST                4 (stop_chars)
+             80 LOAD_FAST                2 (offset)
+             82 CALL_FUNCTION            3
+             84 STORE_FAST               6 (n)
+
+ 98          86 LOAD_FAST                0 (markdown)
+             88 LOAD_FAST                2 (offset)
+             90 LOAD_FAST                2 (offset)
+             92 LOAD_FAST                6 (n)
+             94 BINARY_ADD
+             96 BUILD_SLICE              2
+             98 BINARY_SUBSCR
+            100 STORE_FAST               7 (plain_text_segment)
+
+ 99         102 LOAD_FAST                2 (offset)
+            104 LOAD_FAST                6 (n)
+            106 INPLACE_ADD
+            108 STORE_FAST               2 (offset)
+
+101         110 LOAD_FAST                5 (flush_text_to_message)
+            112 LOAD_FAST                7 (plain_text_segment)
+            114 CALL_FUNCTION            1
+            116 POP_TOP
+
+103         118 LOAD_FAST                2 (offset)
+            120 LOAD_GLOBAL              3 (len)
+            122 LOAD_FAST                0 (markdown)
+            124 CALL_FUNCTION            1
+            126 COMPARE_OP               2 (==)
+            128 POP_JUMP_IF_FALSE      134
+
+104         130 EXTENDED_ARG             5
+            132 JUMP_ABSOLUTE         1416
+
+106     >>  134 LOAD_FAST                0 (markdown)
+            136 LOAD_FAST                2 (offset)
+            138 BINARY_SUBSCR
+            140 STORE_FAST               8 (marker_char)
+
+107         142 LOAD_FAST                2 (offset)
+            144 LOAD_CONST               9 (1)
+            146 INPLACE_ADD
+            148 STORE_FAST               2 (offset)
+
+108         150 LOAD_FAST                2 (offset)
+            152 LOAD_GLOBAL              3 (len)
+            154 LOAD_FAST                0 (markdown)
+            156 CALL_FUNCTION            1
+            158 COMPARE_OP               0 (<)
+            160 POP_JUMP_IF_FALSE      170
+            162 LOAD_FAST                0 (markdown)
+            164 LOAD_FAST                2 (offset)
+            166 BINARY_SUBSCR
+            168 JUMP_FORWARD             2 (to 172)
+        >>  170 LOAD_CONST               3 ('')
+        >>  172 STORE_FAST               9 (next_char_in_markdown)
+
+110         174 LOAD_FAST                8 (marker_char)
+            176 LOAD_CONST              10 ('\\')
+            178 COMPARE_OP               2 (==)
+            180 POP_JUMP_IF_FALSE      214
+
+111         182 LOAD_FAST                9 (next_char_in_markdown)
+            184 POP_JUMP_IF_FALSE      204
+
+112         186 LOAD_FAST                5 (flush_text_to_message)
+            188 LOAD_FAST                9 (next_char_in_markdown)
+            190 CALL_FUNCTION            1
+            192 POP_TOP
+
+113         194 LOAD_FAST                2 (offset)
+            196 LOAD_CONST               9 (1)
+            198 INPLACE_ADD
+            200 STORE_FAST               2 (offset)
+            202 JUMP_ABSOLUTE           60
+
+115     >>  204 LOAD_FAST                5 (flush_text_to_message)
+            206 LOAD_FAST                8 (marker_char)
+            208 CALL_FUNCTION            1
+            210 POP_TOP
+
+116         212 JUMP_ABSOLUTE           60
+
+118     >>  214 LOAD_FAST                8 (marker_char)
+            216 LOAD_CONST              11 ('[')
+            218 COMPARE_OP               2 (==)
+            220 EXTENDED_ARG             2
+            222 POP_JUMP_IF_FALSE      714
+
+119         224 LOAD_DEREF               1 (message_len)
+            226 STORE_FAST              10 (_py_link_text_start_in_message)
+
+120         228 LOAD_CONST               3 ('')
+            230 STORE_FAST              11 (_link_text)
+
+121         232 LOAD_FAST                2 (offset)
+            234 STORE_FAST              12 (_markdown_offset_at_link_text_start)
+
+123     >>  236 LOAD_FAST                2 (offset)
+            238 LOAD_GLOBAL              3 (len)
+            240 LOAD_FAST                0 (markdown)
+            242 CALL_FUNCTION            1
+            244 COMPARE_OP               0 (<)
+            246 EXTENDED_ARG             1
+            248 POP_JUMP_IF_FALSE      344
+            250 LOAD_FAST                0 (markdown)
+            252 LOAD_FAST                2 (offset)
+            254 BINARY_SUBSCR
+            256 LOAD_CONST              12 (']')
+            258 COMPARE_OP               3 (!=)
+            260 EXTENDED_ARG             1
+            262 POP_JUMP_IF_FALSE      344
+
+124         264 LOAD_FAST                0 (markdown)
+            266 LOAD_FAST                2 (offset)
+            268 BINARY_SUBSCR
+            270 LOAD_CONST              10 ('\\')
+            272 COMPARE_OP               2 (==)
+            274 EXTENDED_ARG             1
+            276 POP_JUMP_IF_FALSE      322
+            278 LOAD_FAST                2 (offset)
+            280 LOAD_CONST               9 (1)
+            282 BINARY_ADD
+            284 LOAD_GLOBAL              3 (len)
+            286 LOAD_FAST                0 (markdown)
+            288 CALL_FUNCTION            1
+            290 COMPARE_OP               0 (<)
+            292 EXTENDED_ARG             1
+            294 POP_JUMP_IF_FALSE      322
+
+125         296 LOAD_FAST               11 (_link_text)
+            298 LOAD_FAST                0 (markdown)
+            300 LOAD_FAST                2 (offset)
+            302 LOAD_CONST               9 (1)
+            304 BINARY_ADD
+            306 BINARY_SUBSCR
+            308 INPLACE_ADD
+            310 STORE_FAST              11 (_link_text)
+
+126         312 LOAD_FAST                2 (offset)
+            314 LOAD_CONST              13 (2)
+            316 INPLACE_ADD
+            318 STORE_FAST               2 (offset)
+            320 JUMP_ABSOLUTE          236
+
+128     >>  322 LOAD_FAST               11 (_link_text)
+            324 LOAD_FAST                0 (markdown)
+            326 LOAD_FAST                2 (offset)
+            328 BINARY_SUBSCR
+            330 INPLACE_ADD
+            332 STORE_FAST              11 (_link_text)
+
+129         334 LOAD_FAST                2 (offset)
+            336 LOAD_CONST               9 (1)
+            338 INPLACE_ADD
+            340 STORE_FAST               2 (offset)
+            342 JUMP_ABSOLUTE          236
+
+131     >>  344 LOAD_FAST                2 (offset)
+            346 LOAD_GLOBAL              3 (len)
+            348 LOAD_FAST                0 (markdown)
+            350 CALL_FUNCTION            1
+            352 COMPARE_OP               5 (>=)
+            354 EXTENDED_ARG             1
+            356 POP_JUMP_IF_TRUE       408
+            358 LOAD_FAST                0 (markdown)
+            360 LOAD_FAST                2 (offset)
+            362 BINARY_SUBSCR
+            364 LOAD_CONST              12 (']')
+            366 COMPARE_OP               3 (!=)
+            368 EXTENDED_ARG             1
+            370 POP_JUMP_IF_TRUE       408
+
+132         372 LOAD_FAST                2 (offset)
+            374 LOAD_CONST               9 (1)
+            376 BINARY_ADD
+            378 LOAD_GLOBAL              3 (len)
+            380 LOAD_FAST                0 (markdown)
+            382 CALL_FUNCTION            1
+            384 COMPARE_OP               5 (>=)
+
+131         386 EXTENDED_ARG             1
+            388 POP_JUMP_IF_TRUE       408
+
+132         390 LOAD_FAST                0 (markdown)
+            392 LOAD_FAST                2 (offset)
+            394 LOAD_CONST               9 (1)
+            396 BINARY_ADD
+            398 BINARY_SUBSCR
+            400 LOAD_CONST              14 ('(')
+            402 COMPARE_OP               3 (!=)
+
+131         404 EXTENDED_ARG             1
+            406 POP_JUMP_IF_FALSE      422
+
+133     >>  408 LOAD_FAST                5 (flush_text_to_message)
+            410 LOAD_FAST                8 (marker_char)
+            412 CALL_FUNCTION            1
+            414 POP_TOP
+
+134         416 LOAD_FAST               12 (_markdown_offset_at_link_text_start)
+            418 STORE_FAST               2 (offset)
+
+135         420 JUMP_ABSOLUTE           60
+
+137     >>  422 LOAD_FAST                2 (offset)
+            424 LOAD_CONST              13 (2)
+            426 INPLACE_ADD
+            428 STORE_FAST               2 (offset)
+
+138         430 LOAD_CONST               3 ('')
+            432 STORE_FAST              13 (_url_or_doc_id)
+
+139         434 LOAD_FAST                2 (offset)
+            436 STORE_FAST              14 (_markdown_offset_at_url_start)
+
+140     >>  438 LOAD_FAST                2 (offset)
+            440 LOAD_GLOBAL              3 (len)
+            442 LOAD_FAST                0 (markdown)
+            444 CALL_FUNCTION            1
+            446 COMPARE_OP               0 (<)
+            448 EXTENDED_ARG             2
+            450 POP_JUMP_IF_FALSE      548
+            452 LOAD_FAST                0 (markdown)
+            454 LOAD_FAST                2 (offset)
+            456 BINARY_SUBSCR
+            458 LOAD_CONST              15 (')')
+            460 COMPARE_OP               3 (!=)
+            462 EXTENDED_ARG             2
+            464 POP_JUMP_IF_FALSE      548
+
+141         466 LOAD_FAST                0 (markdown)
+            468 LOAD_FAST                2 (offset)
+            470 BINARY_SUBSCR
+            472 LOAD_CONST              10 ('\\')
+            474 COMPARE_OP               2 (==)
+            476 EXTENDED_ARG             2
+            478 POP_JUMP_IF_FALSE      524
+            480 LOAD_FAST                2 (offset)
+            482 LOAD_CONST               9 (1)
+            484 BINARY_ADD
+            486 LOAD_GLOBAL              3 (len)
+            488 LOAD_FAST                0 (markdown)
+            490 CALL_FUNCTION            1
+            492 COMPARE_OP               0 (<)
+            494 EXTENDED_ARG             2
+            496 POP_JUMP_IF_FALSE      524
+
+142         498 LOAD_FAST               13 (_url_or_doc_id)
+            500 LOAD_FAST                0 (markdown)
+            502 LOAD_FAST                2 (offset)
+            504 LOAD_CONST               9 (1)
+            506 BINARY_ADD
+            508 BINARY_SUBSCR
+            510 INPLACE_ADD
+            512 STORE_FAST              13 (_url_or_doc_id)
+
+143         514 LOAD_FAST                2 (offset)
+            516 LOAD_CONST              13 (2)
+            518 INPLACE_ADD
+            520 STORE_FAST               2 (offset)
+            522 JUMP_FORWARD            20 (to 544)
+
+145     >>  524 LOAD_FAST               13 (_url_or_doc_id)
+            526 LOAD_FAST                0 (markdown)
+            528 LOAD_FAST                2 (offset)
+            530 BINARY_SUBSCR
+            532 INPLACE_ADD
+            534 STORE_FAST              13 (_url_or_doc_id)
+
+146         536 LOAD_FAST                2 (offset)
+            538 LOAD_CONST               9 (1)
+            540 INPLACE_ADD
+            542 STORE_FAST               2 (offset)
+        >>  544 EXTENDED_ARG             1
+            546 JUMP_ABSOLUTE          438
+
+148     >>  548 LOAD_FAST                2 (offset)
+            550 LOAD_GLOBAL              3 (len)
+            552 LOAD_FAST                0 (markdown)
+            554 CALL_FUNCTION            1
+            556 COMPARE_OP               5 (>=)
+            558 EXTENDED_ARG             2
+            560 POP_JUMP_IF_TRUE       576
+            562 LOAD_FAST                0 (markdown)
+            564 LOAD_FAST                2 (offset)
+            566 BINARY_SUBSCR
+            568 LOAD_CONST              15 (')')
+            570 COMPARE_OP               3 (!=)
+            572 EXTENDED_ARG             2
+            574 POP_JUMP_IF_FALSE      602
+
+149     >>  576 LOAD_FAST                5 (flush_text_to_message)
+            578 LOAD_FAST                8 (marker_char)
+            580 LOAD_FAST               11 (_link_text)
+            582 BINARY_ADD
+            584 LOAD_CONST              12 (']')
+            586 BINARY_ADD
+            588 LOAD_CONST              14 ('(')
+            590 BINARY_ADD
+            592 CALL_FUNCTION            1
+            594 POP_TOP
+
+150         596 LOAD_FAST               14 (_markdown_offset_at_url_start)
+            598 STORE_FAST               2 (offset)
+
+151         600 JUMP_ABSOLUTE           60
+
+153     >>  602 LOAD_FAST                2 (offset)
+            604 LOAD_CONST               9 (1)
+            606 INPLACE_ADD
+            608 STORE_FAST               2 (offset)
+
+155         610 LOAD_FAST                5 (flush_text_to_message)
+            612 LOAD_FAST               11 (_link_text)
+            614 CALL_FUNCTION            1
+            616 POP_TOP
+
+156         618 LOAD_GLOBAL              3 (len)
+            620 LOAD_FAST               11 (_link_text)
+            622 CALL_FUNCTION            1
+            624 STORE_FAST              15 (_py_link_text_len)
+
+158         626 LOAD_FAST               13 (_url_or_doc_id)
+            628 LOAD_METHOD              5 (isdigit)
+            630 CALL_METHOD              0
+            632 EXTENDED_ARG             2
+            634 POP_JUMP_IF_FALSE      680
+            636 LOAD_FAST               15 (_py_link_text_len)
+            638 LOAD_CONST               4 (0)
+            640 COMPARE_OP               4 (>)
+            642 EXTENDED_ARG             2
+            644 POP_JUMP_IF_FALSE      680
+
+159         646 LOAD_GLOBAL              6 (int)
+            648 LOAD_FAST               13 (_url_or_doc_id)
+            650 CALL_FUNCTION            1
+            652 STORE_FAST              16 (doc_id)
+
+160         654 LOAD_FAST                1 (python_entities)
+            656 LOAD_METHOD              7 (append)
+            658 LOAD_GLOBAL              8 (RawEntity)
+            660 LOAD_GLOBAL              9 (TLEntityType)
+            662 LOAD_ATTR               10 (CUSTOM_EMOJI)
+
+161         664 LOAD_FAST               10 (_py_link_text_start_in_message)
+
+162         666 LOAD_FAST               15 (_py_link_text_len)
+
+163         668 LOAD_FAST               16 (doc_id)
+
+160         670 LOAD_CONST              16 (('type', 'offset', 'length', 'document_id'))
+            672 CALL_FUNCTION_KW         4
+            674 CALL_METHOD              1
+            676 POP_TOP
+            678 JUMP_ABSOLUTE           60
+
+164     >>  680 LOAD_FAST               15 (_py_link_text_len)
+            682 LOAD_CONST               4 (0)
+            684 COMPARE_OP               4 (>)
+            686 POP_JUMP_IF_FALSE       60
+
+165         688 LOAD_FAST                1 (python_entities)
+            690 LOAD_METHOD              7 (append)
+            692 LOAD_GLOBAL              8 (RawEntity)
+            694 LOAD_GLOBAL              9 (TLEntityType)
+            696 LOAD_ATTR               11 (TEXT_LINK)
+
+166         698 LOAD_FAST               10 (_py_link_text_start_in_message)
+
+167         700 LOAD_FAST               15 (_py_link_text_len)
+
+168         702 LOAD_FAST               13 (_url_or_doc_id)
+
+165         704 LOAD_CONST              17 (('type', 'offset', 'length', 'url'))
+            706 CALL_FUNCTION_KW         4
+            708 CALL_METHOD              1
+            710 POP_TOP
+
+169         712 JUMP_ABSOLUTE           60
+
+171     >>  714 LOAD_FAST                8 (marker_char)
+            716 LOAD_CONST              18 ('`')
+            718 COMPARE_OP               2 (==)
+            720 EXTENDED_ARG             4
+            722 POP_JUMP_IF_FALSE     1102
+
+172         724 LOAD_CONST              18 ('`')
+            726 STORE_FAST              17 (token)
+
+173         728 LOAD_CONST              19 (None)
+            730 STORE_FAST              18 (language)
+
+174         732 LOAD_FAST                2 (offset)
+            734 LOAD_CONST               9 (1)
+            736 BINARY_SUBTRACT
+            738 STORE_FAST              19 (code_block_marker_start_offset_in_markdown)
+
+175         740 LOAD_FAST                9 (next_char_in_markdown)
+            742 LOAD_CONST              18 ('`')
+            744 COMPARE_OP               2 (==)
+            746 EXTENDED_ARG             3
+            748 POP_JUMP_IF_FALSE      882
+            750 LOAD_FAST                2 (offset)
+            752 LOAD_CONST               9 (1)
+            754 BINARY_ADD
+            756 LOAD_GLOBAL              3 (len)
+            758 LOAD_FAST                0 (markdown)
+            760 CALL_FUNCTION            1
+            762 COMPARE_OP               0 (<)
+            764 EXTENDED_ARG             3
+            766 POP_JUMP_IF_FALSE      882
+            768 LOAD_FAST                0 (markdown)
+            770 LOAD_FAST                2 (offset)
+            772 LOAD_CONST               9 (1)
+            774 BINARY_ADD
+            776 BINARY_SUBSCR
+            778 LOAD_CONST              18 ('`')
+            780 COMPARE_OP               2 (==)
+            782 EXTENDED_ARG             3
+            784 POP_JUMP_IF_FALSE      882
+
+176         786 LOAD_CONST              20 ('```')
+            788 STORE_FAST              17 (token)
+
+177         790 LOAD_FAST                2 (offset)
+            792 LOAD_CONST              13 (2)
+            794 INPLACE_ADD
+            796 STORE_FAST               2 (offset)
+
+178         798 LOAD_GLOBAL             12 (re)
+            800 LOAD_METHOD             13 (match)
+            802 LOAD_CONST              21 ('([^\\s\\n]+)')
+            804 LOAD_FAST                0 (markdown)
+            806 LOAD_FAST                2 (offset)
+            808 LOAD_CONST              19 (None)
+            810 BUILD_SLICE              2
+            812 BINARY_SUBSCR
+            814 CALL_METHOD              2
+            816 STORE_FAST              20 (lang_match)
+
+179         818 LOAD_FAST               20 (lang_match)
+            820 EXTENDED_ARG             3
+            822 POP_JUMP_IF_FALSE      846
+
+180         824 LOAD_FAST               20 (lang_match)
+            826 LOAD_METHOD             14 (group)
+            828 LOAD_CONST               9 (1)
+            830 CALL_METHOD              1
+            832 STORE_FAST              18 (language)
+
+181         834 LOAD_FAST                2 (offset)
+            836 LOAD_GLOBAL              3 (len)
+            838 LOAD_FAST               18 (language)
+            840 CALL_FUNCTION            1
+            842 INPLACE_ADD
+            844 STORE_FAST               2 (offset)
+
+182     >>  846 LOAD_FAST                2 (offset)
+            848 LOAD_GLOBAL              3 (len)
+            850 LOAD_FAST                0 (markdown)
+            852 CALL_FUNCTION            1
+            854 COMPARE_OP               0 (<)
+            856 EXTENDED_ARG             3
+            858 POP_JUMP_IF_FALSE      882
+            860 LOAD_FAST                0 (markdown)
+            862 LOAD_FAST                2 (offset)
+            864 BINARY_SUBSCR
+            866 LOAD_CONST               2 ('\n')
+            868 COMPARE_OP               2 (==)
+            870 EXTENDED_ARG             3
+            872 POP_JUMP_IF_FALSE      882
+
+183         874 LOAD_FAST                2 (offset)
+            876 LOAD_CONST               9 (1)
+            878 INPLACE_ADD
+            880 STORE_FAST               2 (offset)
+
+185     >>  882 LOAD_FAST                2 (offset)
+            884 STORE_FAST              21 (code_content_start_offset_in_markdown)
+
+186         886 LOAD_FAST                2 (offset)
+            888 STORE_FAST              22 (pos_close_search_start)
+
+187         890 LOAD_CONST              22 (-1)
+            892 STORE_FAST              23 (pos_close)
+
+190     >>  894 LOAD_FAST                0 (markdown)
+            896 LOAD_METHOD             15 (find)
+            898 LOAD_FAST               17 (token)
+            900 LOAD_FAST               22 (pos_close_search_start)
+            902 CALL_METHOD              2
+            904 STORE_FAST              24 (_pos_close_candidate)
+
+191         906 LOAD_FAST               24 (_pos_close_candidate)
+            908 LOAD_CONST              22 (-1)
+            910 COMPARE_OP               2 (==)
+            912 EXTENDED_ARG             3
+            914 POP_JUMP_IF_FALSE      938
+
+192         916 LOAD_GLOBAL             16 (SyntaxError)
+
+193         918 LOAD_CONST              23 ('Unclosed ')
+            920 LOAD_FAST               17 (token)
+            922 FORMAT_VALUE             0
+            924 LOAD_CONST              24 (' opened near markdown offset ')
+            926 LOAD_FAST               19 (code_block_marker_start_offset_in_markdown)
+            928 FORMAT_VALUE             0
+            930 LOAD_CONST              25 ('!')
+            932 BUILD_STRING             5
+
+192         934 CALL_FUNCTION            1
+            936 RAISE_VARARGS            1
+
+195     >>  938 LOAD_FAST               24 (_pos_close_candidate)
+            940 STORE_FAST              23 (pos_close)
+
+196         942 EXTENDED_ARG             3
+            944 JUMP_ABSOLUTE          950
+            946 EXTENDED_ARG             3
+            948 JUMP_ABSOLUTE          894
+
+198     >>  950 LOAD_FAST                0 (markdown)
+            952 LOAD_FAST               21 (code_content_start_offset_in_markdown)
+            954 LOAD_FAST               23 (pos_close)
+            956 BUILD_SLICE              2
+            958 BINARY_SUBSCR
+            960 STORE_FAST              25 (code_piece)
+
+200         962 LOAD_DEREF               1 (message_len)
+            964 STORE_FAST              26 (_py_code_start_in_message)
+
+201         966 LOAD_FAST                5 (flush_text_to_message)
+            968 LOAD_FAST               25 (code_piece)
+            970 CALL_FUNCTION            1
+            972 POP_TOP
+
+203         974 LOAD_GLOBAL              3 (len)
+            976 LOAD_FAST               25 (code_piece)
+            978 CALL_FUNCTION            1
+            980 STORE_FAST              27 (trimmed_py_len)
+
+204         982 LOAD_GLOBAL             17 (reversed)
+            984 LOAD_GLOBAL             18 (range)
+            986 LOAD_GLOBAL              3 (len)
+            988 LOAD_FAST               25 (code_piece)
+            990 CALL_FUNCTION            1
+            992 CALL_FUNCTION            1
+            994 CALL_FUNCTION            1
+            996 GET_ITER
+        >>  998 FOR_ITER                34 (to 1034)
+           1000 STORE_FAST              28 (i)
+
+205        1002 LOAD_FAST               25 (code_piece)
+           1004 LOAD_FAST               28 (i)
+           1006 BINARY_SUBSCR
+           1008 LOAD_CONST              26 ((' ', '\r', '\n'))
+           1010 COMPARE_OP               7 (not in)
+           1012 EXTENDED_ARG             3
+           1014 POP_JUMP_IF_FALSE     1022
+
+206        1016 POP_TOP
+           1018 EXTENDED_ARG             4
+           1020 JUMP_ABSOLUTE         1034
+
+207     >> 1022 LOAD_FAST               27 (trimmed_py_len)
+           1024 LOAD_CONST               9 (1)
+           1026 INPLACE_SUBTRACT
+           1028 STORE_FAST              27 (trimmed_py_len)
+           1030 EXTENDED_ARG             3
+           1032 JUMP_ABSOLUTE          998
+
+209     >> 1034 LOAD_FAST               27 (trimmed_py_len)
+           1036 LOAD_CONST               4 (0)
+           1038 COMPARE_OP               4 (>)
+           1040 EXTENDED_ARG             4
+           1042 POP_JUMP_IF_FALSE     1088
+
+210        1044 LOAD_FAST               17 (token)
+           1046 LOAD_CONST              20 ('```')
+           1048 COMPARE_OP               2 (==)
+           1050 EXTENDED_ARG             4
+           1052 POP_JUMP_IF_FALSE     1060
+           1054 LOAD_GLOBAL              9 (TLEntityType)
+           1056 LOAD_ATTR               19 (PRE)
+           1058 JUMP_FORWARD             4 (to 1064)
+        >> 1060 LOAD_GLOBAL              9 (TLEntityType)
+           1062 LOAD_ATTR               20 (CODE)
+        >> 1064 STORE_FAST              29 (entity_type)
+
+211        1066 LOAD_FAST                1 (python_entities)
+           1068 LOAD_METHOD              7 (append)
+           1070 LOAD_GLOBAL              8 (RawEntity)
+           1072 LOAD_FAST               29 (entity_type)
+
+212        1074 LOAD_FAST               26 (_py_code_start_in_message)
+
+213        1076 LOAD_FAST               27 (trimmed_py_len)
+
+214        1078 LOAD_FAST               18 (language)
+
+211        1080 LOAD_CONST              27 (('type', 'offset', 'length', 'language'))
+           1082 CALL_FUNCTION_KW         4
+           1084 CALL_METHOD              1
+           1086 POP_TOP
+
+216     >> 1088 LOAD_FAST               23 (pos_close)
+           1090 LOAD_GLOBAL              3 (len)
+           1092 LOAD_FAST               17 (token)
+           1094 CALL_FUNCTION            1
+           1096 BINARY_ADD
+           1098 STORE_FAST               2 (offset)
+
+217        1100 JUMP_ABSOLUTE           60
+
+219     >> 1102 LOAD_FAST                8 (marker_char)
+           1104 STORE_FAST              30 (current_marker_string)
+
+220        1106 LOAD_FAST                8 (marker_char)
+           1108 LOAD_CONST              28 ('_')
+           1110 COMPARE_OP               2 (==)
+           1112 EXTENDED_ARG             4
+           1114 POP_JUMP_IF_FALSE     1140
+           1116 LOAD_FAST                9 (next_char_in_markdown)
+           1118 LOAD_CONST              28 ('_')
+           1120 COMPARE_OP               2 (==)
+           1122 EXTENDED_ARG             4
+           1124 POP_JUMP_IF_FALSE     1140
+
+221        1126 LOAD_CONST              29 ('__')
+           1128 STORE_FAST              30 (current_marker_string)
+
+222        1130 LOAD_FAST                2 (offset)
+           1132 LOAD_CONST               9 (1)
+           1134 INPLACE_ADD
+           1136 STORE_FAST               2 (offset)
+           1138 JUMP_FORWARD            32 (to 1172)
+
+223     >> 1140 LOAD_FAST                8 (marker_char)
+           1142 LOAD_CONST              30 ('|')
+           1144 COMPARE_OP               2 (==)
+           1146 EXTENDED_ARG             4
+           1148 POP_JUMP_IF_FALSE     1172
+           1150 LOAD_FAST                9 (next_char_in_markdown)
+           1152 LOAD_CONST              30 ('|')
+           1154 COMPARE_OP               2 (==)
+           1156 EXTENDED_ARG             4
+           1158 POP_JUMP_IF_FALSE     1172
+
+224        1160 LOAD_CONST              31 ('||')
+           1162 STORE_FAST              30 (current_marker_string)
+
+225        1164 LOAD_FAST                2 (offset)
+           1166 LOAD_CONST               9 (1)
+           1168 INPLACE_ADD
+           1170 STORE_FAST               2 (offset)
+
+228     >> 1172 LOAD_GLOBAL              9 (TLEntityType)
+           1174 LOAD_ATTR               21 (BOLD)
+
+229        1176 LOAD_GLOBAL              9 (TLEntityType)
+           1178 LOAD_ATTR               22 (ITALIC)
+
+230        1180 LOAD_GLOBAL              9 (TLEntityType)
+           1182 LOAD_ATTR               23 (UNDERLINE)
+
+231        1184 LOAD_GLOBAL              9 (TLEntityType)
+           1186 LOAD_ATTR               24 (STRIKETHROUGH)
+
+232        1188 LOAD_GLOBAL              9 (TLEntityType)
+           1190 LOAD_ATTR               25 (SPOILER)
+
+227        1192 LOAD_CONST              32 (('*', '_', '__', '~', '||'))
+           1194 BUILD_CONST_KEY_MAP      5
+           1196 STORE_FAST              31 (stackable_entity_map)
+
+235        1198 LOAD_FAST               30 (current_marker_string)
+           1200 LOAD_FAST               31 (stackable_entity_map)
+           1202 COMPARE_OP               6 (in)
+           1204 EXTENDED_ARG             5
+           1206 POP_JUMP_IF_FALSE     1406
+
+236        1208 LOAD_FAST               30 (current_marker_string)
+           1210 LOAD_CONST              28 ('_')
+           1212 COMPARE_OP               2 (==)
+           1214 EXTENDED_ARG             4
+           1216 POP_JUMP_IF_FALSE     1242
+           1218 LOAD_GLOBAL             12 (re)
+           1220 LOAD_METHOD             26 (search)
+           1222 LOAD_CONST              33 ('@\\w+$')
+           1224 LOAD_DEREF               0 (message)
+           1226 CALL_METHOD              2
+           1228 EXTENDED_ARG             4
+           1230 POP_JUMP_IF_FALSE     1242
+
+237        1232 LOAD_FAST                5 (flush_text_to_message)
+           1234 LOAD_FAST               30 (current_marker_string)
+           1236 CALL_FUNCTION            1
+           1238 POP_TOP
+
+238        1240 JUMP_ABSOLUTE           60
+
+240     >> 1242 LOAD_FAST                3 (stack)
+           1244 EXTENDED_ARG             5
+           1246 POP_JUMP_IF_FALSE     1390
+           1248 LOAD_FAST                3 (stack)
+           1250 LOAD_CONST              22 (-1)
+           1252 BINARY_SUBSCR
+           1254 LOAD_CONST               4 (0)
+           1256 BINARY_SUBSCR
+           1258 LOAD_FAST               30 (current_marker_string)
+           1260 COMPARE_OP               2 (==)
+           1262 EXTENDED_ARG             5
+           1264 POP_JUMP_IF_FALSE     1390
+
+241        1266 LOAD_FAST                3 (stack)
+           1268 LOAD_METHOD             27 (pop)
+           1270 CALL_METHOD              0
+           1272 UNPACK_SEQUENCE          2
+           1274 STORE_FAST              32 (_)
+           1276 STORE_FAST              33 (_py_entity_start_in_message)
+
+242        1278 LOAD_FAST               31 (stackable_entity_map)
+           1280 LOAD_FAST               30 (current_marker_string)
+           1282 BINARY_SUBSCR
+           1284 STORE_FAST              29 (entity_type)
+
+244        1286 LOAD_DEREF               0 (message)
+           1288 LOAD_FAST               33 (_py_entity_start_in_message)
+           1290 LOAD_DEREF               1 (message_len)
+           1292 BUILD_SLICE              2
+           1294 BINARY_SUBSCR
+           1296 STORE_FAST              34 (py_content_actual)
+
+245        1298 LOAD_GLOBAL              3 (len)
+           1300 LOAD_FAST               34 (py_content_actual)
+           1302 CALL_FUNCTION            1
+           1304 STORE_FAST              35 (py_length_real)
+
+246        1306 LOAD_GLOBAL             17 (reversed)
+           1308 LOAD_GLOBAL             18 (range)
+           1310 LOAD_GLOBAL              3 (len)
+           1312 LOAD_FAST               34 (py_content_actual)
+           1314 CALL_FUNCTION            1
+           1316 CALL_FUNCTION            1
+           1318 CALL_FUNCTION            1
+           1320 GET_ITER
+        >> 1322 FOR_ITER                34 (to 1358)
+           1324 STORE_FAST              28 (i)
+
+247        1326 LOAD_FAST               34 (py_content_actual)
+           1328 LOAD_FAST               28 (i)
+           1330 BINARY_SUBSCR
+           1332 LOAD_CONST              26 ((' ', '\r', '\n'))
+           1334 COMPARE_OP               7 (not in)
+           1336 EXTENDED_ARG             5
+           1338 POP_JUMP_IF_FALSE     1346
+
+248        1340 POP_TOP
+           1342 EXTENDED_ARG             5
+           1344 JUMP_ABSOLUTE         1358
+
+249     >> 1346 LOAD_FAST               35 (py_length_real)
+           1348 LOAD_CONST               9 (1)
+           1350 INPLACE_SUBTRACT
+           1352 STORE_FAST              35 (py_length_real)
+           1354 EXTENDED_ARG             5
+           1356 JUMP_ABSOLUTE         1322
+
+251     >> 1358 LOAD_FAST               35 (py_length_real)
+           1360 LOAD_CONST               4 (0)
+           1362 COMPARE_OP               4 (>)
+           1364 EXTENDED_ARG             5
+           1366 POP_JUMP_IF_FALSE     1404
+
+252        1368 LOAD_FAST                1 (python_entities)
+           1370 LOAD_METHOD              7 (append)
+           1372 LOAD_GLOBAL              8 (RawEntity)
+           1374 LOAD_FAST               29 (entity_type)
+
+253        1376 LOAD_FAST               33 (_py_entity_start_in_message)
+
+254        1378 LOAD_FAST               35 (py_length_real)
+
+252        1380 LOAD_CONST              34 (('type', 'offset', 'length'))
+           1382 CALL_FUNCTION_KW         3
+           1384 CALL_METHOD              1
+           1386 POP_TOP
+           1388 JUMP_FORWARD            14 (to 1404)
+
+256     >> 1390 LOAD_FAST                3 (stack)
+           1392 LOAD_METHOD              7 (append)
+           1394 LOAD_FAST               30 (current_marker_string)
+           1396 LOAD_DEREF               1 (message_len)
+           1398 BUILD_TUPLE              2
+           1400 CALL_METHOD              1
+           1402 POP_TOP
+        >> 1404 JUMP_ABSOLUTE           60
+
+258     >> 1406 LOAD_FAST                5 (flush_text_to_message)
+           1408 LOAD_FAST               30 (current_marker_string)
+           1410 CALL_FUNCTION            1
+           1412 POP_TOP
+           1414 JUMP_ABSOLUTE           60
+
+260     >> 1416 LOAD_FAST                3 (stack)
+           1418 EXTENDED_ARG             5
+           1420 POP_JUMP_IF_FALSE     1456
+
+261        1422 LOAD_CONST              35 (', ')
+           1424 LOAD_METHOD             28 (join)
+           1426 LOAD_CONST              36 (<code object <genexpr> at 0x000001C8104C7F50, file "markdown_utils.py", line 261>)
+           1428 LOAD_CONST              37 ('parse_markdown.<locals>.<genexpr>')
+           1430 MAKE_FUNCTION            0
+
+262        1432 LOAD_FAST                3 (stack)
+
+261        1434 GET_ITER
+           1436 CALL_FUNCTION            1
+           1438 CALL_METHOD              1
+           1440 STORE_FAST              36 (open_markers_info)
+
+263        1442 LOAD_GLOBAL             16 (SyntaxError)
+           1444 LOAD_CONST              38 ('Found unclosed markdown elements: ')
+           1446 LOAD_FAST               36 (open_markers_info)
+           1448 FORMAT_VALUE             0
+           1450 BUILD_STRING             2
+           1452 CALL_FUNCTION            1
+           1454 RAISE_VARARGS            1
+
+265     >> 1456 BUILD_LIST               0
+           1458 STORE_FAST              37 (final_entities)
+
+266        1460 LOAD_FAST                1 (python_entities)
+           1462 GET_ITER
+        >> 1464 FOR_ITER                82 (to 1548)
+           1466 STORE_FAST              38 (py_entity)
+
+267        1468 LOAD_GLOBAL             29 (get_utf16_code_unit_offset)
+           1470 LOAD_DEREF               0 (message)
+           1472 LOAD_FAST               38 (py_entity)
+           1474 LOAD_ATTR               30 (offset)
+           1476 CALL_FUNCTION            2
+           1478 STORE_FAST              39 (utf16_offset)
+
+269        1480 LOAD_FAST               38 (py_entity)
+           1482 LOAD_ATTR               30 (offset)
+           1484 LOAD_FAST               38 (py_entity)
+           1486 LOAD_ATTR               31 (length)
+           1488 BINARY_ADD
+           1490 STORE_FAST              40 (py_content_end_char_index)
+
+270        1492 LOAD_GLOBAL             29 (get_utf16_code_unit_offset)
+           1494 LOAD_DEREF               0 (message)
+           1496 LOAD_FAST               40 (py_content_end_char_index)
+           1498 CALL_FUNCTION            2
+           1500 STORE_FAST              41 (utf16_content_end_offset)
+
+272        1502 LOAD_FAST               41 (utf16_content_end_offset)
+           1504 LOAD_FAST               39 (utf16_offset)
+           1506 BINARY_SUBTRACT
+           1508 STORE_FAST              42 (utf16_length)
+
+274        1510 LOAD_FAST               37 (final_entities)
+           1512 LOAD_METHOD              7 (append)
+           1514 LOAD_GLOBAL              8 (RawEntity)
+
+275        1516 LOAD_FAST               38 (py_entity)
+           1518 LOAD_ATTR               32 (type)
+
+276        1520 LOAD_FAST               39 (utf16_offset)
+
+277        1522 LOAD_FAST               42 (utf16_length)
+
+278        1524 LOAD_FAST               38 (py_entity)
+           1526 LOAD_ATTR               33 (language)
+
+279        1528 LOAD_FAST               38 (py_entity)
+           1530 LOAD_ATTR               34 (url)
+
+280        1532 LOAD_FAST               38 (py_entity)
+           1534 LOAD_ATTR               35 (document_id)
+
+274        1536 LOAD_CONST              39 (('type', 'offset', 'length', 'language', 'url', 'document_id'))
+           1538 CALL_FUNCTION_KW         6
+           1540 CALL_METHOD              1
+           1542 POP_TOP
+           1544 EXTENDED_ARG             5
+           1546 JUMP_ABSOLUTE         1464
+
+283     >> 1548 LOAD_GLOBAL             36 (ParsedMessage)
+           1550 LOAD_DEREF               0 (message)
+           1552 LOAD_GLOBAL             37 (tuple)
+           1554 LOAD_FAST               37 (final_entities)
+           1556 CALL_FUNCTION            1
+           1558 LOAD_CONST              40 (('text', 'entities'))
+           1560 CALL_FUNCTION_KW         2
+           1562 RETURN_VALUE

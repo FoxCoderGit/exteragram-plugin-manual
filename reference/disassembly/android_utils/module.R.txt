@@ -1,0 +1,28 @@
+args: ()
+consts: ['R', 'R.__init__', 'R.run']
+ 48           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('R')
+              6 STORE_NAME               2 (__qualname__)
+
+ 49           8 LOAD_CLOSURE             0 (__class__)
+             10 BUILD_TUPLE              1
+             12 LOAD_CONST               1 (<code object __init__ at 0x000001C810355660, file "android_utils.py", line 49>)
+             14 LOAD_CONST               2 ('R.__init__')
+             16 MAKE_FUNCTION            8 (closure)
+             18 STORE_NAME               3 (__init__)
+
+ 53          20 LOAD_NAME                4 (Override)
+             22 LOAD_NAME                5 (jvoid)
+             24 BUILD_LIST               0
+             26 CALL_FUNCTION            2
+
+ 54          28 LOAD_CONST               3 (<code object run at 0x000001C810355710, file "android_utils.py", line 53>)
+             30 LOAD_CONST               4 ('R.run')
+             32 MAKE_FUNCTION            0
+             34 CALL_FUNCTION            1
+             36 STORE_NAME               6 (run)
+             38 LOAD_CLOSURE             0 (__class__)
+             40 DUP_TOP
+             42 STORE_NAME               7 (__classcell__)
+             44 RETURN_VALUE

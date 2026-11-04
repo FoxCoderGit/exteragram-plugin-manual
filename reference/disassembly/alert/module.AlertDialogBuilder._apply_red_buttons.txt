@@ -1,0 +1,46 @@
+args: ('self',)
+consts: [None]
+233           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_alert_dialog)
+              4 POP_JUMP_IF_FALSE       74
+
+234           6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                1 (_red_buttons)
+             10 GET_ITER
+        >>   12 FOR_ITER                60 (to 74)
+             14 STORE_FAST               1 (button_type)
+
+235          16 LOAD_FAST                0 (self)
+             18 LOAD_ATTR                0 (_alert_dialog)
+             20 LOAD_METHOD              2 (getButton)
+             22 LOAD_FAST                1 (button_type)
+             24 CALL_METHOD              1
+             26 STORE_FAST               2 (button_view)
+
+236          28 LOAD_FAST                2 (button_view)
+             30 POP_JUMP_IF_FALSE       12
+             32 LOAD_GLOBAL              3 (isinstance)
+             34 LOAD_FAST                2 (button_view)
+             36 LOAD_GLOBAL              4 (TextView)
+             38 CALL_FUNCTION            2
+             40 POP_JUMP_IF_FALSE       12
+
+237          42 LOAD_GLOBAL              5 (cast)
+             44 LOAD_GLOBAL              4 (TextView)
+             46 LOAD_FAST                2 (button_view)
+             48 CALL_FUNCTION            2
+             50 STORE_FAST               3 (text_view)
+
+238          52 LOAD_FAST                3 (text_view)
+             54 LOAD_METHOD              6 (setTextColor)
+             56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                0 (_alert_dialog)
+             60 LOAD_METHOD              7 (getThemedColor)
+             62 LOAD_GLOBAL              8 (Theme)
+             64 LOAD_ATTR                9 (key_text_RedBold)
+             66 CALL_METHOD              1
+             68 CALL_METHOD              1
+             70 POP_TOP
+             72 JUMP_ABSOLUTE           12
+        >>   74 LOAD_CONST               0 (None)
+             76 RETURN_VALUE

@@ -1,0 +1,137 @@
+args: ('clazz', 'field_name')
+consts: [None, True, "Successfully accessed static private field '", "' from class ", "Error accessing static field '", "' from ", ': ']
+ 78           0 LOAD_GLOBAL              0 (type)
+              2 LOAD_FAST                0 (clazz)
+              4 CALL_FUNCTION            1
+              6 LOAD_GLOBAL              1 (JavaClass)
+              8 COMPARE_OP               9 (is not)
+             10 POP_JUMP_IF_TRUE        22
+             12 LOAD_GLOBAL              2 (isinstance)
+             14 LOAD_FAST                1 (field_name)
+             16 LOAD_GLOBAL              3 (str)
+             18 CALL_FUNCTION            2
+             20 POP_JUMP_IF_TRUE        26
+
+ 79     >>   22 LOAD_CONST               0 (None)
+             24 RETURN_VALUE
+
+ 81     >>   26 SETUP_FINALLY          130 (to 158)
+
+ 82          28 LOAD_CONST               0 (None)
+             30 STORE_FAST               2 (field)
+
+ 83          32 LOAD_FAST                0 (clazz)
+             34 STORE_FAST               3 (current_class)
+
+ 84     >>   36 LOAD_FAST                3 (current_class)
+             38 LOAD_CONST               0 (None)
+             40 COMPARE_OP               9 (is not)
+             42 POP_JUMP_IF_FALSE       94
+
+ 85          44 SETUP_FINALLY           18 (to 64)
+
+ 86          46 LOAD_FAST                3 (current_class)
+             48 LOAD_METHOD              4 (getDeclaredField)
+             50 LOAD_FAST                1 (field_name)
+             52 CALL_METHOD              1
+             54 STORE_FAST               2 (field)
+
+ 87          56 POP_BLOCK
+             58 JUMP_ABSOLUTE           94
+             60 POP_BLOCK
+             62 JUMP_ABSOLUTE           36
+
+ 88     >>   64 DUP_TOP
+             66 LOAD_GLOBAL              5 (Exception)
+             68 COMPARE_OP              10 (exception match)
+             70 POP_JUMP_IF_FALSE       90
+             72 POP_TOP
+             74 POP_TOP
+             76 POP_TOP
+
+ 89          78 LOAD_FAST                3 (current_class)
+             80 LOAD_METHOD              6 (getSuperclass)
+             82 CALL_METHOD              0
+             84 STORE_FAST               3 (current_class)
+             86 POP_EXCEPT
+             88 JUMP_ABSOLUTE           36
+        >>   90 END_FINALLY
+             92 JUMP_ABSOLUTE           36
+
+ 91     >>   94 LOAD_FAST                2 (field)
+             96 LOAD_CONST               0 (None)
+             98 COMPARE_OP               8 (is)
+            100 POP_JUMP_IF_FALSE      108
+
+ 92         102 POP_BLOCK
+            104 LOAD_CONST               0 (None)
+            106 RETURN_VALUE
+
+ 94     >>  108 LOAD_FAST                2 (field)
+            110 LOAD_METHOD              7 (setAccessible)
+            112 LOAD_CONST               1 (True)
+            114 CALL_METHOD              1
+            116 POP_TOP
+
+ 95         118 LOAD_FAST                2 (field)
+            120 LOAD_METHOD              8 (get)
+            122 LOAD_CONST               0 (None)
+            124 CALL_METHOD              1
+            126 STORE_FAST               4 (value)
+
+ 96         128 LOAD_GLOBAL              9 (log)
+            130 LOAD_CONST               2 ("Successfully accessed static private field '")
+            132 LOAD_FAST                1 (field_name)
+            134 FORMAT_VALUE             0
+            136 LOAD_CONST               3 ("' from class ")
+            138 LOAD_FAST                0 (clazz)
+            140 LOAD_METHOD             10 (getName)
+            142 CALL_METHOD              0
+            144 FORMAT_VALUE             0
+            146 BUILD_STRING             4
+            148 CALL_FUNCTION            1
+            150 POP_TOP
+
+ 97         152 LOAD_FAST                4 (value)
+            154 POP_BLOCK
+            156 RETURN_VALUE
+
+ 98     >>  158 DUP_TOP
+            160 LOAD_GLOBAL              5 (Exception)
+            162 COMPARE_OP              10 (exception match)
+            164 POP_JUMP_IF_FALSE      226
+            166 POP_TOP
+            168 STORE_FAST               5 (e)
+            170 POP_TOP
+            172 SETUP_FINALLY           40 (to 214)
+
+ 99         174 LOAD_GLOBAL              9 (log)
+            176 LOAD_CONST               4 ("Error accessing static field '")
+            178 LOAD_FAST                1 (field_name)
+            180 FORMAT_VALUE             0
+            182 LOAD_CONST               5 ("' from ")
+            184 LOAD_FAST                0 (clazz)
+            186 LOAD_METHOD             10 (getName)
+            188 CALL_METHOD              0
+            190 FORMAT_VALUE             0
+            192 LOAD_CONST               6 (': ')
+            194 LOAD_FAST                5 (e)
+            196 FORMAT_VALUE             0
+            198 BUILD_STRING             6
+            200 CALL_FUNCTION            1
+            202 POP_TOP
+
+100         204 POP_BLOCK
+            206 POP_EXCEPT
+            208 CALL_FINALLY             4 (to 214)
+            210 LOAD_CONST               0 (None)
+            212 RETURN_VALUE
+        >>  214 LOAD_CONST               0 (None)
+            216 STORE_FAST               5 (e)
+            218 DELETE_FAST              5 (e)
+            220 END_FINALLY
+            222 POP_EXCEPT
+            224 JUMP_FORWARD             2 (to 228)
+        >>  226 END_FINALLY
+        >>  228 LOAD_CONST               0 (None)
+            230 RETURN_VALUE

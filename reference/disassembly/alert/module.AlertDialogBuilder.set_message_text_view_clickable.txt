@@ -1,0 +1,11 @@
+args: ('self', 'clickable')
+consts: ['Sets whether the message TextView is clickable (e.g., for links).']
+104           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_java_builder)
+              4 LOAD_METHOD              1 (setMessageTextViewClickable)
+              6 LOAD_FAST                1 (clickable)
+              8 CALL_METHOD              1
+             10 POP_TOP
+
+105          12 LOAD_FAST                0 (self)
+             14 RETURN_VALUE

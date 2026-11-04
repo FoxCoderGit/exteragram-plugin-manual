@@ -1,0 +1,29 @@
+args: ()
+consts: ['Divider', None, 'text', False, ('default', 'init'), 'type']
+ 58           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Divider')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 60          10 LOAD_CONST               1 (None)
+             12 STORE_NAME               3 (text)
+             14 LOAD_NAME                4 (str)
+             16 LOAD_NAME                5 (__annotations__)
+             18 LOAD_CONST               2 ('text')
+             20 STORE_SUBSCR
+
+ 61          22 LOAD_NAME                6 (field)
+             24 LOAD_NAME                7 (PluginsConstants)
+             26 LOAD_ATTR                8 (Settings)
+             28 LOAD_ATTR                9 (TYPE_DIVIDER)
+             30 LOAD_CONST               3 (False)
+             32 LOAD_CONST               4 (('default', 'init'))
+             34 CALL_FUNCTION_KW         2
+             36 STORE_NAME              10 (type)
+             38 LOAD_NAME                4 (str)
+             40 LOAD_NAME                5 (__annotations__)
+             42 LOAD_CONST               5 ('type')
+             44 STORE_SUBSCR
+             46 LOAD_CONST               1 (None)
+             48 RETURN_VALUE

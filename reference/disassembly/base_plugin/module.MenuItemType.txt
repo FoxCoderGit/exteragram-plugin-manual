@@ -1,0 +1,28 @@
+args: ()
+consts: ['MenuItemType', None]
+ 77           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('MenuItemType')
+              6 STORE_NAME               2 (__qualname__)
+
+ 78           8 LOAD_NAME                3 (PluginsConstants)
+             10 LOAD_ATTR                4 (MenuItemTypes)
+             12 LOAD_ATTR                5 (MESSAGE_CONTEXT_MENU)
+             14 STORE_NAME               5 (MESSAGE_CONTEXT_MENU)
+
+ 79          16 LOAD_NAME                3 (PluginsConstants)
+             18 LOAD_ATTR                4 (MenuItemTypes)
+             20 LOAD_ATTR                6 (DRAWER_MENU)
+             22 STORE_NAME               6 (DRAWER_MENU)
+
+ 80          24 LOAD_NAME                3 (PluginsConstants)
+             26 LOAD_ATTR                4 (MenuItemTypes)
+             28 LOAD_ATTR                7 (CHAT_ACTION_MENU)
+             30 STORE_NAME               7 (CHAT_ACTION_MENU)
+
+ 81          32 LOAD_NAME                3 (PluginsConstants)
+             34 LOAD_ATTR                4 (MenuItemTypes)
+             36 LOAD_ATTR                8 (PROFILE_ACTION_MENU)
+             38 STORE_NAME               8 (PROFILE_ACTION_MENU)
+             40 LOAD_CONST               1 (None)
+             42 RETURN_VALUE

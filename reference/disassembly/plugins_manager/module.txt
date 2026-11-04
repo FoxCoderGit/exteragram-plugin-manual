@@ -1,0 +1,117 @@
+args: ()
+consts: [0, None, ('Optional', 'Dict', 'Any', 'List'), ('version',), ('ExteraConfig',), ('PluginsConstants', 'PluginsController'), ('BuildVars',), ('BasePlugin', 'AppEvent', 'HookResult', 'HookStrategy', 'PluginMetadata', 'PluginError', 'XposedHook', 'MenuItemData', 'MenuItemType'), 'PluginsManager']
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (None)
+              4 IMPORT_NAME              0 (ast)
+              6 STORE_NAME               0 (ast)
+
+  2           8 LOAD_CONST               0 (0)
+             10 LOAD_CONST               1 (None)
+             12 IMPORT_NAME              1 (importlib.util)
+             14 STORE_NAME               2 (importlib)
+
+  3          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               1 (None)
+             20 IMPORT_NAME              3 (os)
+             22 STORE_NAME               3 (os)
+
+  4          24 LOAD_CONST               0 (0)
+             26 LOAD_CONST               1 (None)
+             28 IMPORT_NAME              4 (shutil)
+             30 STORE_NAME               4 (shutil)
+
+  5          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               1 (None)
+             36 IMPORT_NAME              5 (sys)
+             38 STORE_NAME               5 (sys)
+
+  6          40 LOAD_CONST               0 (0)
+             42 LOAD_CONST               1 (None)
+             44 IMPORT_NAME              6 (tempfile)
+             46 STORE_NAME               6 (tempfile)
+
+  7          48 LOAD_CONST               0 (0)
+             50 LOAD_CONST               1 (None)
+             52 IMPORT_NAME              7 (traceback)
+             54 STORE_NAME               7 (traceback)
+
+  8          56 LOAD_CONST               0 (0)
+             58 LOAD_CONST               2 (('Optional', 'Dict', 'Any', 'List'))
+             60 IMPORT_NAME              8 (typing)
+             62 IMPORT_FROM              9 (Optional)
+             64 STORE_NAME               9 (Optional)
+             66 IMPORT_FROM             10 (Dict)
+             68 STORE_NAME              10 (Dict)
+             70 IMPORT_FROM             11 (Any)
+             72 STORE_NAME              11 (Any)
+             74 IMPORT_FROM             12 (List)
+             76 STORE_NAME              12 (List)
+             78 POP_TOP
+
+  9          80 LOAD_CONST               0 (0)
+             82 LOAD_CONST               3 (('version',))
+             84 IMPORT_NAME             13 (packaging)
+             86 IMPORT_FROM             14 (version)
+             88 STORE_NAME              14 (version)
+             90 POP_TOP
+
+ 11          92 LOAD_CONST               0 (0)
+             94 LOAD_CONST               4 (('ExteraConfig',))
+             96 IMPORT_NAME             15 (com.exteragram.messenger)
+             98 IMPORT_FROM             16 (ExteraConfig)
+            100 STORE_NAME              16 (ExteraConfig)
+            102 POP_TOP
+
+ 12         104 LOAD_CONST               0 (0)
+            106 LOAD_CONST               5 (('PluginsConstants', 'PluginsController'))
+            108 IMPORT_NAME             17 (com.exteragram.messenger.plugins)
+            110 IMPORT_FROM             18 (PluginsConstants)
+            112 STORE_NAME              18 (PluginsConstants)
+            114 IMPORT_FROM             19 (PluginsController)
+            116 STORE_NAME              19 (PluginsController)
+            118 POP_TOP
+
+ 13         120 LOAD_CONST               0 (0)
+            122 LOAD_CONST               6 (('BuildVars',))
+            124 IMPORT_NAME             20 (org.telegram.messenger)
+            126 IMPORT_FROM             21 (BuildVars)
+            128 STORE_NAME              21 (BuildVars)
+            130 POP_TOP
+
+ 15         132 LOAD_CONST               0 (0)
+            134 LOAD_CONST               1 (None)
+            136 IMPORT_NAME             22 (android_utils)
+            138 STORE_NAME              22 (android_utils)
+
+ 16         140 LOAD_CONST               0 (0)
+            142 LOAD_CONST               7 (('BasePlugin', 'AppEvent', 'HookResult', 'HookStrategy', 'PluginMetadata', 'PluginError', 'XposedHook', 'MenuItemData', 'MenuItemType'))
+            144 IMPORT_NAME             23 (base_plugin)
+            146 IMPORT_FROM             24 (BasePlugin)
+            148 STORE_NAME              24 (BasePlugin)
+            150 IMPORT_FROM             25 (AppEvent)
+            152 STORE_NAME              25 (AppEvent)
+            154 IMPORT_FROM             26 (HookResult)
+            156 STORE_NAME              26 (HookResult)
+            158 IMPORT_FROM             27 (HookStrategy)
+            160 STORE_NAME              27 (HookStrategy)
+            162 IMPORT_FROM             28 (PluginMetadata)
+            164 STORE_NAME              28 (PluginMetadata)
+            166 IMPORT_FROM             29 (PluginError)
+            168 STORE_NAME              29 (PluginError)
+            170 IMPORT_FROM             30 (XposedHook)
+            172 STORE_NAME              30 (XposedHook)
+            174 IMPORT_FROM             31 (MenuItemData)
+            176 STORE_NAME              31 (MenuItemData)
+            178 IMPORT_FROM             32 (MenuItemType)
+            180 STORE_NAME              32 (MenuItemType)
+            182 POP_TOP
+
+ 19         184 LOAD_BUILD_CLASS
+            186 LOAD_CONST               8 (<code object PluginsManager at 0x000001C8104E60E0, file "plugins_manager.py", line 19>)
+            188 LOAD_CONST               9 ('PluginsManager')
+            190 MAKE_FUNCTION            0
+            192 LOAD_CONST               9 ('PluginsManager')
+            194 CALL_FUNCTION            2
+            196 STORE_NAME              33 (PluginsManager)
+            198 LOAD_CONST               1 (None)
+            200 RETURN_VALUE

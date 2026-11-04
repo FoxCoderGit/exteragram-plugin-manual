@@ -1,0 +1,18 @@
+args: ('cls', 'is_video', 'amount', 'fragment')
+consts: ['Shows "Photo/Video saved to gallery" or plural version.', 'BulletinHelper.show_file_saved_to_gallery.<locals>._task', None]
+195           0 LOAD_CLOSURE             0 (amount)
+              2 LOAD_CLOSURE             1 (cls)
+              4 LOAD_CLOSURE             2 (fragment)
+              6 LOAD_CLOSURE             3 (is_video)
+              8 BUILD_TUPLE              4
+             10 LOAD_CONST               1 (<code object _task at 0x000001C8104D5870, file "bulletin.py", line 195>)
+             12 LOAD_CONST               2 ('BulletinHelper.show_file_saved_to_gallery.<locals>._task')
+             14 MAKE_FUNCTION            8 (closure)
+             16 STORE_FAST               4 (_task)
+
+206          18 LOAD_GLOBAL              0 (run_on_ui_thread)
+             20 LOAD_FAST                4 (_task)
+             22 CALL_FUNCTION            1
+             24 POP_TOP
+             26 LOAD_CONST               3 (None)
+             28 RETURN_VALUE

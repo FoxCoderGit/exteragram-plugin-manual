@@ -1,0 +1,17 @@
+args: ('self', 'button_type')
+consts: ['\n        Marks a button to be styled with red text after the dialog is shown.\n        Use `AlertDialogBuilder.BUTTON_POSITIVE`, `BUTTON_NEGATIVE`, or `BUTTON_NEUTRAL`.\n        ']
+133           0 LOAD_FAST                1 (button_type)
+              2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_red_buttons)
+              6 COMPARE_OP               7 (not in)
+              8 POP_JUMP_IF_FALSE       22
+
+134          10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                0 (_red_buttons)
+             14 LOAD_METHOD              1 (append)
+             16 LOAD_FAST                1 (button_type)
+             18 CALL_METHOD              1
+             20 POP_TOP
+
+135     >>   22 LOAD_FAST                0 (self)
+             24 RETURN_VALUE

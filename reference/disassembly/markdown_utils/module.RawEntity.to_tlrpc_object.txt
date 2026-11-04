@@ -1,0 +1,51 @@
+args: ('self',)
+consts: [None]
+ 38           0 LOAD_GLOBAL              0 (TLRPC_ENTITIES_MAP)
+              2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (type)
+              6 BINARY_SUBSCR
+              8 CALL_FUNCTION            0
+             10 STORE_FAST               1 (entity)
+
+ 39          12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (offset)
+             16 LOAD_FAST                1 (entity)
+             18 STORE_ATTR               2 (offset)
+
+ 40          20 LOAD_FAST                0 (self)
+             22 LOAD_ATTR                3 (length)
+             24 LOAD_FAST                1 (entity)
+             26 STORE_ATTR               3 (length)
+
+ 41          28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                4 (language)
+             32 LOAD_CONST               0 (None)
+             34 COMPARE_OP               9 (is not)
+             36 POP_JUMP_IF_FALSE       46
+             38 LOAD_FAST                0 (self)
+             40 LOAD_ATTR                4 (language)
+             42 LOAD_FAST                1 (entity)
+             44 STORE_ATTR               4 (language)
+
+ 42     >>   46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                5 (url)
+             50 LOAD_CONST               0 (None)
+             52 COMPARE_OP               9 (is not)
+             54 POP_JUMP_IF_FALSE       64
+             56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                5 (url)
+             60 LOAD_FAST                1 (entity)
+             62 STORE_ATTR               5 (url)
+
+ 43     >>   64 LOAD_FAST                0 (self)
+             66 LOAD_ATTR                6 (document_id)
+             68 LOAD_CONST               0 (None)
+             70 COMPARE_OP               9 (is not)
+             72 POP_JUMP_IF_FALSE       82
+             74 LOAD_FAST                0 (self)
+             76 LOAD_ATTR                6 (document_id)
+             78 LOAD_FAST                1 (entity)
+             80 STORE_ATTR               6 (document_id)
+
+ 44     >>   82 LOAD_FAST                1 (entity)
+             84 RETURN_VALUE

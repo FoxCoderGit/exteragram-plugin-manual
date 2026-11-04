@@ -1,0 +1,7 @@
+args: ()
+consts: [None]
+394           0 LOAD_DEREF               0 (cls)
+              2 LOAD_METHOD              0 (stop_remote_debugging)
+              4 LOAD_DEREF               1 (platform)
+              6 CALL_METHOD              1
+              8 RETURN_VALUE

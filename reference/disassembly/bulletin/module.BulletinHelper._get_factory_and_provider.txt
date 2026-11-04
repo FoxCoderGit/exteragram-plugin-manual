@@ -1,0 +1,67 @@
+args: ('cls', 'fragment')
+consts: ['\n        Internal helper to get a BulletinFactory instance and its associated ResourcesProvider.\n        The returned provider is the one that should be passed to factory methods\n        that explicitly accept a Theme.ResourcesProvider.\n        ', None]
+ 29           0 LOAD_FAST                1 (fragment)
+              2 POP_JUMP_IF_FALSE       22
+
+ 30           4 LOAD_GLOBAL              0 (BulletinFactory)
+              6 LOAD_METHOD              1 (of)
+              8 LOAD_FAST                1 (fragment)
+             10 CALL_METHOD              1
+             12 LOAD_FAST                1 (fragment)
+             14 LOAD_METHOD              2 (getResourceProvider)
+             16 CALL_METHOD              0
+             18 BUILD_TUPLE              2
+             20 RETURN_VALUE
+
+ 32     >>   22 LOAD_GLOBAL              3 (get_last_fragment)
+             24 CALL_FUNCTION            0
+             26 STORE_FAST               2 (safe_fragment)
+
+ 33          28 LOAD_FAST                2 (safe_fragment)
+             30 POP_JUMP_IF_FALSE       98
+
+ 34          32 LOAD_FAST                2 (safe_fragment)
+             34 LOAD_METHOD              2 (getResourceProvider)
+             36 CALL_METHOD              0
+             38 STORE_FAST               3 (provider)
+
+ 35          40 LOAD_FAST                2 (safe_fragment)
+             42 LOAD_ATTR                4 (visibleDialog)
+             44 LOAD_CONST               1 (None)
+             46 COMPARE_OP               9 (is not)
+             48 POP_JUMP_IF_FALSE       84
+             50 LOAD_GLOBAL              5 (isinstance)
+             52 LOAD_FAST                2 (safe_fragment)
+             54 LOAD_ATTR                4 (visibleDialog)
+
+ 36          56 LOAD_GLOBAL              6 (Bulletin)
+             58 LOAD_ATTR                7 (BottomSheet)
+
+ 35          60 CALL_FUNCTION            2
+             62 POP_JUMP_IF_FALSE       84
+
+ 37          64 LOAD_GLOBAL              0 (BulletinFactory)
+             66 LOAD_METHOD              1 (of)
+             68 LOAD_FAST                2 (safe_fragment)
+             70 LOAD_ATTR                4 (visibleDialog)
+             72 LOAD_ATTR                8 (container)
+             74 LOAD_FAST                3 (provider)
+             76 CALL_METHOD              2
+             78 LOAD_FAST                3 (provider)
+             80 BUILD_TUPLE              2
+             82 RETURN_VALUE
+
+ 38     >>   84 LOAD_GLOBAL              0 (BulletinFactory)
+             86 LOAD_METHOD              1 (of)
+             88 LOAD_FAST                2 (safe_fragment)
+             90 CALL_METHOD              1
+             92 LOAD_FAST                3 (provider)
+             94 BUILD_TUPLE              2
+             96 RETURN_VALUE
+
+ 40     >>   98 LOAD_GLOBAL              0 (BulletinFactory)
+            100 LOAD_METHOD              9 (global_)
+            102 CALL_METHOD              0
+            104 LOAD_CONST               1 (None)
+            106 BUILD_TUPLE              2
+            108 RETURN_VALUE

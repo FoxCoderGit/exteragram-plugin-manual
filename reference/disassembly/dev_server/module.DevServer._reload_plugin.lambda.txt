@@ -1,0 +1,11 @@
+args: ()
+consts: [None]
+439           0 LOAD_GLOBAL              0 (PluginsController)
+              2 LOAD_METHOD              1 (getInstance)
+              4 CALL_METHOD              0
+              6 LOAD_METHOD              2 (invalidatePluginSettings)
+
+440           8 LOAD_DEREF               0 (error_plugin_id_guess)
+
+439          10 CALL_METHOD              1
+             12 RETURN_VALUE

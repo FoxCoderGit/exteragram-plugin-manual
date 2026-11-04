@@ -1,0 +1,99 @@
+JADX source: org/telegram/tgnet/ConnectionsManager.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+6: import android.content.pm.PackageInfo;
+7: import android.os.AsyncTask;
+8: import android.os.Build;
+9: import android.os.SystemClock;
+10: import android.text.TextUtils;
+11: import android.util.Base64;
+12: import com.exteragram.messenger.plugins.PluginsConstants;
+13: import com.exteragram.messenger.plugins.PluginsController;
+14: import com.exteragram.messenger.plugins.hooks.PluginsHooks;
+15: import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter;
+16: import com.google.android.gms.tasks.OnCompleteListener;
+17: import com.google.android.gms.tasks.Task;
+18: import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+19: import j$.util.Objects;
+20: import j$.util.concurrent.ConcurrentHashMap;
+21: import java.io.ByteArrayOutputStream;
+22: import java.io.File;
+23: import java.io.InputStream;
+24: import java.net.Inet4Address;
+25: import java.net.Inet6Address;
+26: import java.net.InetAddress;
+27: import java.net.InterfaceAddress;
+
+[...]
+301:         String str;
+302:         String lowerCase;
+303:         String str2;
+304:         String str3;
+305:         String lowerCase2;
+306:         SharedPreferences sharedPreferences;
+307:         super(i);
+308:         this.hooks = PluginsController.getInstance();
+309:         this.lastPauseTime = System.currentTimeMillis();
+310:         this.appPaused = true;
+311:         this.lastRequestToken = new AtomicInteger(1);
+312:         this.requestCallbacks = new ConcurrentHashMap<>();
+313:         this.connectionState = native_getConnectionState(this.currentAccount);
+314:         File filesDirFixed = ApplicationLoader.getFilesDirFixed();
+315:         if (i != 0) {
+316:             File file = new File(filesDirFixed, "account" + i);
+317:             file.mkdirs();
+318:             filesDirFixed = file;
+319:         }
+320:         String string = filesDirFixed.toString();
+321:         boolean zIsPushConnectionEnabled = isPushConnectionEnabled();
+322:         try {
+
+[...]
+439:     /* JADX INFO: renamed from: sendRequestInternal, reason: merged with bridge method [inline-methods] */
+440:     public void lambda$sendRequest$2(TLObject tLObject, final RequestDelegate requestDelegate, final RequestDelegateTimestamp requestDelegateTimestamp, final QuickAckDelegate quickAckDelegate, final WriteToSocketDelegate writeToSocketDelegate, final int i, final int i2, final int i3, final boolean z, final int i4) {
+441:         if (BuildVars.LOGS_ENABLED) {
+442:             FileLog.d("send request " + tLObject + " with token = " + i4);
+443:         }
+444:         try {
+445:             final String simpleName = tLObject.getClass().getSimpleName();
+446:             final TLObject tLObjectExecutePreRequestHook = this.hooks.executePreRequestHook(simpleName, this.currentAccount, tLObject);
+447:             if (tLObjectExecutePreRequestHook == null) {
+448:                 if (BuildVars.LOGS_ENABLED) {
+449:                     FileLog.d("Request cancelled by pre-request hook: " + simpleName);
+450:                 }
+451:                 Utilities.stageQueue.postRunnable(new Runnable() { // from class: org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda15
+452:                     /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+453:                     @Override // java.lang.Runnable
+454:                     public final void run() {
+455:                         ConnectionsManager.m2645$r8$lambda$BibG0ITLav07j037QVg_5dPmAI(requestDelegate, requestDelegateTimestamp);
+456:                     }
+457:                 });
+458:                 return;
+459:             }
+460:             NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tLObjectExecutePreRequestHook.getObjectSize());
+
+[...]
+560:                 sb.append(Long.toHexString(j4));
+561:                 FileLog.d(sb.toString());
+562:                 tL_error = tL_error2;
+563:                 FileLog.dumpResponseAndRequest(this.currentAccount, tLObject, tLObjectDeserializeResponse, tL_error, j4, j, i4);
+564:             } else {
+565:                 tL_error = tL_error2;
+566:             }
+567:             PluginsHooks.PostRequestResult postRequestResultExecutePostRequestHook = this.hooks.executePostRequestHook(str, this.currentAccount, tLObjectDeserializeResponse, tL_error);
+568:             final TLObject tLObject2 = postRequestResultExecutePostRequestHook.response;
+569:             final TLRPC.TL_error tL_error4 = postRequestResultExecutePostRequestHook.error;
+570:             Utilities.stageQueue.postRunnable(new Runnable() { // from class: org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda22
+571:                 /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+572:                 @Override // java.lang.Runnable
+573:                 public final void run() {
+574:                     this.f$0.lambda$sendRequestInternal$4(requestDelegate, tLObject2, tL_error4, requestDelegateTimestamp, j3);
+575:                 }
+576:             });
+577:         } catch (Exception e2) {
+578:             FileLog.e(e2);
+579:         }
+580:     }
+581: 

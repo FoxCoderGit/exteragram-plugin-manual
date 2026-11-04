@@ -1,0 +1,45 @@
+25278: 
+25279:     public void sendMessage(org.telegram.messenger.SendMessagesHelper.SendMessageParams r101) {
+25280:             r100 = this;
+25281:             r1 = r100
+25282:             java.lang.String r0 = "forceDocument"
+25283:             java.lang.String r2 = "answers"
+25284:             java.lang.String r3 = "masks"
+25285:             java.lang.String r4 = "silent_"
+25286:             java.lang.String r5 = "BEGIN:VCARD"
+25287:             java.lang.String r7 = "originalPath"
+25288:             java.lang.String r8 = "fwd_id"
+25289:             java.lang.String r10 = "groupId"
+25290:             java.lang.String r12 = "bot"
+25291:             java.lang.String r13 = "http"
+25292:             r16 = 262144(0x40000, float:3.67342E-40)
+25293:             java.lang.String r15 = "bot_name"
+25294:             r17 = 0
+25295:             com.exteragram.messenger.plugins.hooks.PluginsHooks r14 = r1.hooks
+25296:             int r9 = r1.currentAccount
+25297:             r11 = r101
+25298:             org.telegram.messenger.SendMessagesHelper$SendMessageParams r9 = r14.executeSendMessageHook(r9, r11)
+25299:             if (r9 == 0) goto L261a
+25300:             java.lang.String r11 = r9.message
+25301:             java.lang.String r14 = r9.caption
+25302:             org.telegram.tgnet.TLRPC$MessageMedia r6 = r9.location
+25303:             r101 = r14
+25304:             org.telegram.tgnet.TLRPC$TL_photo r14 = r9.photo
+25305:             r22 = r2
+25306:             org.telegram.messenger.VideoEditedInfo r2 = r9.videoEditedInfo
+25307:             r23 = r3
+25308:             org.telegram.tgnet.TLRPC$User r3 = r9.user
+25309:             r24 = r2
+25310:             org.telegram.tgnet.TLRPC$TL_document r2 = r9.document
+25311:             r25 = r15
+25312:             org.telegram.tgnet.TLRPC$TL_game r15 = r9.game
+25313:             r26 = r12
+25314:             org.telegram.tgnet.TLRPC$TL_messageMediaPoll r12 = r9.poll
+25315:             r27 = r4
+25316:             org.telegram.tgnet.TLRPC$TL_messageMediaInvoice r4 = r9.invoice
+25317:             r29 = r4
+25318:             r28 = r5
+25319:             long r4 = r9.peer
+25320:             r30 = r2
+25321:             java.lang.String r2 = r9.path
+25322:             r31 = r15

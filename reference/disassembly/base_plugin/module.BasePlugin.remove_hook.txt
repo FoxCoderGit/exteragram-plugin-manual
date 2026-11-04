@@ -1,0 +1,22 @@
+args: ('self', 'name')
+consts: [None]
+148           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       10
+              6 LOAD_FAST                1 (name)
+              8 POP_JUMP_IF_TRUE        14
+
+149     >>   10 LOAD_CONST               0 (None)
+             12 RETURN_VALUE
+
+150     >>   14 LOAD_GLOBAL              1 (PluginsController)
+             16 LOAD_METHOD              2 (getInstance)
+             18 CALL_METHOD              0
+             20 LOAD_METHOD              3 (removeEventHook)
+             22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                0 (id)
+             26 LOAD_FAST                1 (name)
+             28 CALL_METHOD              2
+             30 POP_TOP
+             32 LOAD_CONST               0 (None)
+             34 RETURN_VALUE

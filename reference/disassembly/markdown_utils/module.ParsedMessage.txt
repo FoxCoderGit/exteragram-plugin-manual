@@ -1,0 +1,26 @@
+args: ()
+consts: ['ParsedMessage', '\n    An object containing the final message text and a list of RawEntity objects.\n    ', 'text', Ellipsis, 'entities', None]
+ 47           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('ParsedMessage')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 49          10 LOAD_CONST               1 ('\n    An object containing the final message text and a list of RawEntity objects.\n    ')
+             12 STORE_NAME               3 (__doc__)
+
+ 52          14 LOAD_NAME                4 (str)
+             16 LOAD_NAME                5 (__annotations__)
+             18 LOAD_CONST               2 ('text')
+             20 STORE_SUBSCR
+
+ 53          22 LOAD_NAME                6 (Tuple)
+             24 LOAD_NAME                7 (RawEntity)
+             26 LOAD_CONST               3 (Ellipsis)
+             28 BUILD_TUPLE              2
+             30 BINARY_SUBSCR
+             32 LOAD_NAME                5 (__annotations__)
+             34 LOAD_CONST               4 ('entities')
+             36 STORE_SUBSCR
+             38 LOAD_CONST               5 (None)
+             40 RETURN_VALUE

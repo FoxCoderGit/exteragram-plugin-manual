@@ -1,0 +1,11 @@
+args: ('cls', 'command')
+consts: [None, 'Received ping command', 'pong', True]
+406           0 LOAD_GLOBAL              0 (log)
+              2 LOAD_CONST               1 ('Received ping command')
+              4 CALL_FUNCTION            1
+              6 POP_TOP
+
+407           8 LOAD_CONST               2 ('pong')
+             10 LOAD_CONST               3 (True)
+             12 BUILD_MAP                1
+             14 RETURN_VALUE

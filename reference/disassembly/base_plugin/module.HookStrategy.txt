@@ -1,0 +1,28 @@
+args: ()
+consts: ['HookStrategy', None]
+ 26           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('HookStrategy')
+              6 STORE_NAME               2 (__qualname__)
+
+ 27           8 LOAD_NAME                3 (PluginsConstants)
+             10 LOAD_ATTR                4 (Strategy)
+             12 LOAD_ATTR                5 (CANCEL)
+             14 STORE_NAME               5 (CANCEL)
+
+ 28          16 LOAD_NAME                3 (PluginsConstants)
+             18 LOAD_ATTR                4 (Strategy)
+             20 LOAD_ATTR                6 (MODIFY)
+             22 STORE_NAME               6 (MODIFY)
+
+ 29          24 LOAD_NAME                3 (PluginsConstants)
+             26 LOAD_ATTR                4 (Strategy)
+             28 LOAD_ATTR                7 (DEFAULT)
+             30 STORE_NAME               7 (DEFAULT)
+
+ 30          32 LOAD_NAME                3 (PluginsConstants)
+             34 LOAD_ATTR                4 (Strategy)
+             36 LOAD_ATTR                8 (MODIFY_FINAL)
+             38 STORE_NAME               8 (MODIFY_FINAL)
+             40 LOAD_CONST               1 (None)
+             42 RETURN_VALUE

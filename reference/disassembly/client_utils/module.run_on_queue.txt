@@ -1,0 +1,53 @@
+args: ('fn', 'queue_name', 'delay')
+consts: [None, "Error posting runnable to queue '", "': "]
+ 43           0 LOAD_GLOBAL              0 (get_queue_by_name)
+              2 LOAD_FAST                1 (queue_name)
+              4 CALL_FUNCTION            1
+              6 STORE_FAST               3 (queue)
+
+ 44           8 LOAD_FAST                3 (queue)
+             10 POP_JUMP_IF_FALSE       88
+
+ 45          12 SETUP_FINALLY           20 (to 34)
+
+ 46          14 LOAD_FAST                3 (queue)
+             16 LOAD_METHOD              1 (postRunnable)
+             18 LOAD_GLOBAL              2 (Runnable)
+             20 LOAD_FAST                0 (fn)
+             22 CALL_FUNCTION            1
+             24 LOAD_FAST                2 (delay)
+             26 CALL_METHOD              2
+             28 POP_TOP
+             30 POP_BLOCK
+             32 JUMP_FORWARD            54 (to 88)
+
+ 47     >>   34 DUP_TOP
+             36 LOAD_GLOBAL              3 (Exception)
+             38 COMPARE_OP              10 (exception match)
+             40 POP_JUMP_IF_FALSE       86
+             42 POP_TOP
+             44 STORE_FAST               4 (e)
+             46 POP_TOP
+             48 SETUP_FINALLY           24 (to 74)
+
+ 48          50 LOAD_GLOBAL              4 (log)
+             52 LOAD_CONST               1 ("Error posting runnable to queue '")
+             54 LOAD_FAST                1 (queue_name)
+             56 FORMAT_VALUE             0
+             58 LOAD_CONST               2 ("': ")
+             60 LOAD_FAST                4 (e)
+             62 FORMAT_VALUE             0
+             64 BUILD_STRING             4
+             66 CALL_FUNCTION            1
+             68 POP_TOP
+             70 POP_BLOCK
+             72 BEGIN_FINALLY
+        >>   74 LOAD_CONST               0 (None)
+             76 STORE_FAST               4 (e)
+             78 DELETE_FAST              4 (e)
+             80 END_FINALLY
+             82 POP_EXCEPT
+             84 JUMP_FORWARD             2 (to 88)
+        >>   86 END_FINALLY
+        >>   88 LOAD_CONST               0 (None)
+             90 RETURN_VALUE

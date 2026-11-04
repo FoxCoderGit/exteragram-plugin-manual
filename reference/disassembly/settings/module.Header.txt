@@ -1,0 +1,27 @@
+args: ()
+consts: ['Header', 'text', False, ('default', 'init'), 'type', None]
+ 52           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('Header')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 54          10 LOAD_NAME                3 (str)
+             12 LOAD_NAME                4 (__annotations__)
+             14 LOAD_CONST               1 ('text')
+             16 STORE_SUBSCR
+
+ 55          18 LOAD_NAME                5 (field)
+             20 LOAD_NAME                6 (PluginsConstants)
+             22 LOAD_ATTR                7 (Settings)
+             24 LOAD_ATTR                8 (TYPE_HEADER)
+             26 LOAD_CONST               2 (False)
+             28 LOAD_CONST               3 (('default', 'init'))
+             30 CALL_FUNCTION_KW         2
+             32 STORE_NAME               9 (type)
+             34 LOAD_NAME                3 (str)
+             36 LOAD_NAME                4 (__annotations__)
+             38 LOAD_CONST               4 ('type')
+             40 STORE_SUBSCR
+             42 LOAD_CONST               5 (None)
+             44 RETURN_VALUE

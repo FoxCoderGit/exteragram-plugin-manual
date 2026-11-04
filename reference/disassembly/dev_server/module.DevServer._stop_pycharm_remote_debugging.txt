@@ -1,0 +1,76 @@
+args: ('cls',)
+consts: [None, 0, 'Stopping PyCharm remote debugger', 'PyCharm remote debugger stopped successfully', True, 'PyCharm debugger module not found', False, 'Error stopping PyCharm remote debugger: ']
+519           0 SETUP_FINALLY           38 (to 40)
+
+520           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               0 (None)
+              6 IMPORT_NAME              0 (pydevd_pycharm)
+              8 STORE_FAST               1 (pydevd_pycharm)
+
+522          10 LOAD_GLOBAL              1 (log)
+             12 LOAD_CONST               2 ('Stopping PyCharm remote debugger')
+             14 CALL_FUNCTION            1
+             16 POP_TOP
+
+523          18 LOAD_FAST                1 (pydevd_pycharm)
+             20 LOAD_METHOD              2 (stoptrace)
+             22 CALL_METHOD              0
+             24 POP_TOP
+
+524          26 LOAD_GLOBAL              1 (log)
+             28 LOAD_CONST               3 ('PyCharm remote debugger stopped successfully')
+             30 CALL_FUNCTION            1
+             32 POP_TOP
+
+525          34 POP_BLOCK
+             36 LOAD_CONST               4 (True)
+             38 RETURN_VALUE
+
+526     >>   40 DUP_TOP
+             42 LOAD_GLOBAL              3 (ImportError)
+             44 COMPARE_OP              10 (exception match)
+             46 POP_JUMP_IF_FALSE       68
+             48 POP_TOP
+             50 POP_TOP
+             52 POP_TOP
+
+527          54 LOAD_GLOBAL              1 (log)
+             56 LOAD_CONST               5 ('PyCharm debugger module not found')
+             58 CALL_FUNCTION            1
+             60 POP_TOP
+
+528          62 POP_EXCEPT
+             64 LOAD_CONST               6 (False)
+             66 RETURN_VALUE
+
+529     >>   68 DUP_TOP
+             70 LOAD_GLOBAL              4 (Exception)
+             72 COMPARE_OP              10 (exception match)
+             74 POP_JUMP_IF_FALSE      120
+             76 POP_TOP
+             78 STORE_FAST               2 (e)
+             80 POP_TOP
+             82 SETUP_FINALLY           24 (to 108)
+
+530          84 LOAD_GLOBAL              1 (log)
+             86 LOAD_CONST               7 ('Error stopping PyCharm remote debugger: ')
+             88 LOAD_FAST                2 (e)
+             90 FORMAT_VALUE             0
+             92 BUILD_STRING             2
+             94 CALL_FUNCTION            1
+             96 POP_TOP
+
+531          98 POP_BLOCK
+            100 POP_EXCEPT
+            102 CALL_FINALLY             4 (to 108)
+            104 LOAD_CONST               6 (False)
+            106 RETURN_VALUE
+        >>  108 LOAD_CONST               0 (None)
+            110 STORE_FAST               2 (e)
+            112 DELETE_FAST              2 (e)
+            114 END_FINALLY
+            116 POP_EXCEPT
+            118 JUMP_FORWARD             2 (to 122)
+        >>  120 END_FINALLY
+        >>  122 LOAD_CONST               0 (None)
+            124 RETURN_VALUE

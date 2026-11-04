@@ -1,0 +1,45 @@
+args: ('self', 'dialog_java_instance', 'which')
+consts: [None, 'Error in AlertDialog ItemsClickListener: ']
+ 36           0 SETUP_FINALLY           24 (to 26)
+
+ 37           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_py_callable)
+              6 POP_JUMP_IF_FALSE       22
+
+ 38           8 LOAD_FAST                0 (self)
+             10 LOAD_METHOD              0 (_py_callable)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                1 (_builder_instance)
+             16 LOAD_FAST                2 (which)
+             18 CALL_METHOD              2
+             20 POP_TOP
+        >>   22 POP_BLOCK
+             24 JUMP_FORWARD            48 (to 74)
+
+ 39     >>   26 DUP_TOP
+             28 LOAD_GLOBAL              2 (Exception)
+             30 COMPARE_OP              10 (exception match)
+             32 POP_JUMP_IF_FALSE       72
+             34 POP_TOP
+             36 STORE_FAST               3 (e)
+             38 POP_TOP
+             40 SETUP_FINALLY           18 (to 60)
+
+ 40          42 LOAD_GLOBAL              3 (log)
+             44 LOAD_CONST               1 ('Error in AlertDialog ItemsClickListener: ')
+             46 LOAD_FAST                3 (e)
+             48 FORMAT_VALUE             0
+             50 BUILD_STRING             2
+             52 CALL_FUNCTION            1
+             54 POP_TOP
+             56 POP_BLOCK
+             58 BEGIN_FINALLY
+        >>   60 LOAD_CONST               0 (None)
+             62 STORE_FAST               3 (e)
+             64 DELETE_FAST              3 (e)
+             66 END_FINALLY
+             68 POP_EXCEPT
+             70 JUMP_FORWARD             2 (to 74)
+        >>   72 END_FINALLY
+        >>   74 LOAD_CONST               0 (None)
+             76 RETURN_VALUE

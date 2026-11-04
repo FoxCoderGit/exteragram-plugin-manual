@@ -1,0 +1,27 @@
+args: ('self', 'name', 'match_substring', 'priority')
+consts: [None]
+138           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                1 (name)
+              8 POP_JUMP_IF_FALSE       16
+             10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                1 (error_message)
+             14 POP_JUMP_IF_FALSE       20
+
+139     >>   16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+140     >>   20 LOAD_GLOBAL              2 (PluginsController)
+             22 LOAD_METHOD              3 (getInstance)
+             24 CALL_METHOD              0
+             26 LOAD_METHOD              4 (addEventHook)
+             28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                0 (id)
+             32 LOAD_FAST                1 (name)
+             34 LOAD_FAST                2 (match_substring)
+             36 LOAD_FAST                3 (priority)
+             38 CALL_METHOD              4
+             40 POP_TOP
+             42 LOAD_CONST               0 (None)
+             44 RETURN_VALUE

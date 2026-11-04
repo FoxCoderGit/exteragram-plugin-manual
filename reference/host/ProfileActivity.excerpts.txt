@@ -1,0 +1,132 @@
+JADX source: org/telegram/ui/ProfileActivity.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+95: import androidx.recyclerview.widget.RecyclerView;
+96: import androidx.viewpager.widget.PagerAdapter;
+97: import androidx.viewpager.widget.ViewPager;
+98: import com.exteragram.messenger.ExteraConfig;
+99: import com.exteragram.messenger.badges.BadgesController;
+100: import com.exteragram.messenger.components.SupporterBottomSheet;
+101: import com.exteragram.messenger.plugins.PluginsConstants;
+102: import com.exteragram.messenger.plugins.PluginsController;
+103: import com.exteragram.messenger.plugins.hooks.MenuItemRecord;
+104: import com.exteragram.messenger.plugins.ui.components.PluginsMenuWrapper;
+105: import com.exteragram.messenger.plugins.utils.MenuContextBuilder;
+106: import com.exteragram.messenger.preferences.ChatsPreferencesActivity$1$$ExternalSyntheticLambda2;
+107: import com.exteragram.messenger.preferences.MainPreferencesActivity;
+108: import com.exteragram.messenger.utils.AppUtils;
+109: import com.exteragram.messenger.utils.BankingUtils;
+110: import com.exteragram.messenger.utils.CanvasUtils;
+111: import com.exteragram.messenger.utils.ChatUtils;
+112: import com.exteragram.messenger.utils.LocaleUtils;
+113: import com.exteragram.messenger.utils.RemoteUtils;
+114: import j$.time.LocalDate;
+115: import j$.time.Period;
+116: import j$.util.Objects;
+117: import j$.util.function.Consumer$CC;
+118: import java.io.BufferedInputStream;
+119: import java.io.BufferedOutputStream;
+
+[...]
+558:     private int premiumSectionsRow;
+559:     private final Drawable[] premiumStarDrawable;
+560:     private ImageLocation prevLoadedImageLocation;
+561:     ChatActivityInterface previousTransitionFragment;
+562:     BaseFragment previousTransitionMainFragment;
+563:     private int privacyRow;
+564:     public ProfileChannelCell.ChannelMessageFetcher profileChannelMessageFetcher;
+565:     private MenuContextBuilder profileMenuContextData;
+566:     boolean profileTransitionInProgress;
+567:     private PhotoViewer.PhotoViewerProvider provider;
+568:     private ActionBarMenuItem qrItem;
+569:     private AnimatorSet qrItemAnimation;
+570:     private int questionRow;
+571:     private boolean recreateMenuAfterAnimation;
+572:     private Rect rect;
+573:     private int reportDividerRow;
+574:     private long reportReactionFromDialogId;
+575:     private int reportReactionMessageId;
+576:     private int reportReactionRow;
+577:     private int reportRow;
+578:     private boolean reportSpam;
+579:     private Theme.ResourcesProvider resourcesProvider;
+
+[...]
+10467:                         return;
+10468:                     }
+10469:                 }
+10470:                 return;
+10471:             }
+10472:             return;
+10473:         }
+10474:         if (i == NotificationCenter.pluginMenuItemsUpdated) {
+10475:             if (this.profileMenuContextData == null || this.pluginsMenuWrapper == null || this.pluginsMenuItem == null) {
+10476:                 return;
+10477:             }
+10478:             List<MenuItemRecord> menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.PROFILE_ACTION_MENU, this.profileMenuContextData.build());
+10479:             if (!menuItemsForLocation.isEmpty()) {
+10480:                 this.pluginsMenuWrapper.rebuildMenu(menuItemsForLocation);
+10481:                 this.pluginsMenuItem.setVisibility(0);
+10482:                 return;
+10483:             } else {
+10484:                 this.pluginsMenuItem.setVisibility(8);
+10485:                 return;
+10486:             }
+10487:         }
+10488:         if (i == NotificationCenter.privacyRulesUpdated) {
+10489:             if (this.qrItem != null) {
+10490:                 updateQrItemVisibility(true);
+10491:                 return;
+10492:             }
+
+[...]
+15742:             }
+15743:             if (getMessagesController().isChatNoForwards(this.currentChat)) {
+15744:                 this.otherItem.hideSubItem(21);
+15745:             }
+15746:             if (z2 && !this.myProfile) {
+15747:                 this.otherItem.addSubItem(31, R.drawable.msg_leave, LocaleController.getString(R.string.LogOut));
+15748:             }
+15749:             this.profileMenuContextData = MenuContextBuilder.from(this).withChat(getMessagesController().getChat(Long.valueOf(this.chatId))).withUser(getMessagesController().getUser(Long.valueOf(this.userId))).withEncryptedChat(this.currentEncryptedChat).withChatFull(this.chatInfo).withUserFull(this.userInfo).withBotInfo(this.botInfo);
+15750:             menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.PROFILE_ACTION_MENU, this.profileMenuContextData);
+15751:             if (!menuItemsForLocation.isEmpty() && (actionBarMenuItem = this.otherItem) != null) {
+15752:                 this.pluginsMenuWrapper = new PluginsMenuWrapper(this, actionBarMenuItem.getPopupLayout().getSwipeBack(), menuItemsForLocation, PluginsConstants.MenuItemTypes.PROFILE_ACTION_MENU, this.profileMenuContextData.build(), this.resourcesProvider) { // from class: org.telegram.ui.ProfileActivity.50
+15753:                     @Override // com.exteragram.messenger.plugins.ui.components.PluginsMenuWrapper
+15754:                     public void closeMenu() {
+15755:                         ProfileActivity.this.otherItem.toggleSubMenu();
+15756:                     }
+15757:                 };
+15758:                 ActionBarMenuSubItem actionBarMenuSubItemAddSwipeBackItem = this.otherItem.addSwipeBackItem(R.drawable.msg_plugins, null, LocaleController.getString(R.string.Plugins), this.pluginsMenuWrapper.swipeBack);
+15759:                 this.pluginsMenuItem = actionBarMenuSubItemAddSwipeBackItem;
+15760:                 actionBarMenuSubItemAddSwipeBackItem.setOnClickListener(new View.OnClickListener() { // from class: org.telegram.ui.ProfileActivity$$ExternalSyntheticLambda5
+15761:                     /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+15762:                     @Override // android.view.View.OnClickListener
+15763:                     public final void onClick(View view) {
+15764:                         this.f$0.lambda$createActionBarMenu$95(view);
+
+[...]
+15934:         }
+15935:         if (getMessagesController().isChatNoForwards(this.currentChat)) {
+15936:             this.otherItem.hideSubItem(21);
+15937:         }
+15938:         if (z2) {
+15939:             this.otherItem.addSubItem(31, R.drawable.msg_leave, LocaleController.getString(R.string.LogOut));
+15940:         }
+15941:         this.profileMenuContextData = MenuContextBuilder.from(this).withChat(getMessagesController().getChat(Long.valueOf(this.chatId))).withUser(getMessagesController().getUser(Long.valueOf(this.userId))).withEncryptedChat(this.currentEncryptedChat).withChatFull(this.chatInfo).withUserFull(this.userInfo).withBotInfo(this.botInfo);
+15942:         menuItemsForLocation = PluginsController.getInstance().getMenuItemsForLocation(PluginsConstants.MenuItemTypes.PROFILE_ACTION_MENU, this.profileMenuContextData);
+15943:         if (!menuItemsForLocation.isEmpty()) {
+15944:             this.pluginsMenuWrapper = new PluginsMenuWrapper(this, actionBarMenuItem.getPopupLayout().getSwipeBack(), menuItemsForLocation, PluginsConstants.MenuItemTypes.PROFILE_ACTION_MENU, this.profileMenuContextData.build(), this.resourcesProvider) { // from class: org.telegram.ui.ProfileActivity.50
+15945:                 @Override // com.exteragram.messenger.plugins.ui.components.PluginsMenuWrapper
+15946:                 public void closeMenu() {
+15947:                     ProfileActivity.this.otherItem.toggleSubMenu();
+15948:                 }
+15949:             };
+15950:             ActionBarMenuSubItem actionBarMenuSubItemAddSwipeBackItem2 = this.otherItem.addSwipeBackItem(R.drawable.msg_plugins, null, LocaleController.getString(R.string.Plugins), this.pluginsMenuWrapper.swipeBack);
+15951:             this.pluginsMenuItem = actionBarMenuSubItemAddSwipeBackItem2;
+15952:             actionBarMenuSubItemAddSwipeBackItem2.setOnClickListener(new View.OnClickListener() { // from class: org.telegram.ui.ProfileActivity$$ExternalSyntheticLambda5
+15953:                 /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+15954:                 @Override // android.view.View.OnClickListener
+15955:                 public final void onClick(View view) {
+15956:                     this.f$0.lambda$createActionBarMenu$95(view);

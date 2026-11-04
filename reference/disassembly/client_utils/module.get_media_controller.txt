@@ -1,0 +1,6 @@
+args: ()
+consts: [None]
+128           0 LOAD_GLOBAL              0 (MediaController)
+              2 LOAD_METHOD              1 (getInstance)
+              4 CALL_METHOD              0
+              6 RETURN_VALUE

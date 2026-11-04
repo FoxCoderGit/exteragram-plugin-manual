@@ -1,0 +1,136 @@
+args: ()
+consts: [0, ('Callable', 'List', 'Optional', 'Dict'), ('Context', 'DialogInterface'), ('Drawable',), ('View',), ('TextView',), ('log',), ('ExteraConfig',), ('dynamic_proxy', 'Override', 'cast'), ('AlertDialog', 'Theme'), '_ButtonClickListenerProxy', '_ItemsClickListenerProxy', '_DismissListenerProxy', '_CancelListenerProxy', 'AlertDialogBuilder', None]
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('Callable', 'List', 'Optional', 'Dict'))
+              4 IMPORT_NAME              0 (typing)
+              6 IMPORT_FROM              1 (Callable)
+              8 STORE_NAME               1 (Callable)
+             10 IMPORT_FROM              2 (List)
+             12 STORE_NAME               2 (List)
+             14 IMPORT_FROM              3 (Optional)
+             16 STORE_NAME               3 (Optional)
+             18 IMPORT_FROM              4 (Dict)
+             20 STORE_NAME               4 (Dict)
+             22 POP_TOP
+
+  3          24 LOAD_CONST               0 (0)
+             26 LOAD_CONST               2 (('Context', 'DialogInterface'))
+             28 IMPORT_NAME              5 (android.content)
+             30 IMPORT_FROM              6 (Context)
+             32 STORE_NAME               6 (Context)
+             34 IMPORT_FROM              7 (DialogInterface)
+             36 STORE_NAME               7 (DialogInterface)
+             38 POP_TOP
+
+  4          40 LOAD_CONST               0 (0)
+             42 LOAD_CONST               3 (('Drawable',))
+             44 IMPORT_NAME              8 (android.graphics.drawable)
+             46 IMPORT_FROM              9 (Drawable)
+             48 STORE_NAME               9 (Drawable)
+             50 POP_TOP
+
+  5          52 LOAD_CONST               0 (0)
+             54 LOAD_CONST               4 (('View',))
+             56 IMPORT_NAME             10 (android.view)
+             58 IMPORT_FROM             11 (View)
+             60 STORE_NAME              11 (View)
+             62 POP_TOP
+
+  6          64 LOAD_CONST               0 (0)
+             66 LOAD_CONST               5 (('TextView',))
+             68 IMPORT_NAME             12 (android.widget)
+             70 IMPORT_FROM             13 (TextView)
+             72 STORE_NAME              13 (TextView)
+             74 POP_TOP
+
+  7          76 LOAD_CONST               0 (0)
+             78 LOAD_CONST               6 (('log',))
+             80 IMPORT_NAME             14 (android_utils)
+             82 IMPORT_FROM             15 (log)
+             84 STORE_NAME              15 (log)
+             86 POP_TOP
+
+  8          88 LOAD_CONST               0 (0)
+             90 LOAD_CONST               7 (('ExteraConfig',))
+             92 IMPORT_NAME             16 (com.exteragram.messenger)
+             94 IMPORT_FROM             17 (ExteraConfig)
+             96 STORE_NAME              17 (ExteraConfig)
+             98 POP_TOP
+
+  9         100 LOAD_CONST               0 (0)
+            102 LOAD_CONST               8 (('dynamic_proxy', 'Override', 'cast'))
+            104 IMPORT_NAME             18 (java)
+            106 IMPORT_FROM             19 (dynamic_proxy)
+            108 STORE_NAME              19 (dynamic_proxy)
+            110 IMPORT_FROM             20 (Override)
+            112 STORE_NAME              20 (Override)
+            114 IMPORT_FROM             21 (cast)
+            116 STORE_NAME              21 (cast)
+            118 POP_TOP
+
+ 10         120 LOAD_CONST               0 (0)
+            122 LOAD_CONST               9 (('AlertDialog', 'Theme'))
+            124 IMPORT_NAME             22 (org.telegram.ui.ActionBar)
+            126 IMPORT_FROM             23 (AlertDialog)
+            128 STORE_NAME              23 (AlertDialog)
+            130 IMPORT_FROM             24 (Theme)
+            132 STORE_NAME              24 (Theme)
+            134 POP_TOP
+
+ 13         136 LOAD_BUILD_CLASS
+            138 LOAD_CONST              10 (<code object _ButtonClickListenerProxy at 0x000001C8104C7B30, file "alert.py", line 13>)
+            140 LOAD_CONST              11 ('_ButtonClickListenerProxy')
+            142 MAKE_FUNCTION            0
+            144 LOAD_CONST              11 ('_ButtonClickListenerProxy')
+            146 LOAD_NAME               19 (dynamic_proxy)
+            148 LOAD_NAME               23 (AlertDialog)
+            150 LOAD_ATTR               25 (OnButtonClickListener)
+            152 CALL_FUNCTION            1
+            154 CALL_FUNCTION            3
+            156 STORE_NAME              26 (_ButtonClickListenerProxy)
+
+ 28         158 LOAD_BUILD_CLASS
+            160 LOAD_CONST              12 (<code object _ItemsClickListenerProxy at 0x000001C8104C7C90, file "alert.py", line 28>)
+            162 LOAD_CONST              13 ('_ItemsClickListenerProxy')
+            164 MAKE_FUNCTION            0
+            166 LOAD_CONST              13 ('_ItemsClickListenerProxy')
+            168 LOAD_NAME               19 (dynamic_proxy)
+            170 LOAD_NAME                7 (DialogInterface)
+            172 LOAD_ATTR               27 (OnClickListener)
+            174 CALL_FUNCTION            1
+            176 CALL_FUNCTION            3
+            178 STORE_NAME              28 (_ItemsClickListenerProxy)
+
+ 43         180 LOAD_BUILD_CLASS
+            182 LOAD_CONST              14 (<code object _DismissListenerProxy at 0x000001C8104E62F0, file "alert.py", line 43>)
+            184 LOAD_CONST              15 ('_DismissListenerProxy')
+            186 MAKE_FUNCTION            0
+            188 LOAD_CONST              15 ('_DismissListenerProxy')
+            190 LOAD_NAME               19 (dynamic_proxy)
+            192 LOAD_NAME                7 (DialogInterface)
+            194 LOAD_ATTR               29 (OnDismissListener)
+            196 CALL_FUNCTION            1
+            198 CALL_FUNCTION            3
+            200 STORE_NAME              30 (_DismissListenerProxy)
+
+ 57         202 LOAD_BUILD_CLASS
+            204 LOAD_CONST              16 (<code object _CancelListenerProxy at 0x000001C8104E6500, file "alert.py", line 57>)
+            206 LOAD_CONST              17 ('_CancelListenerProxy')
+            208 MAKE_FUNCTION            0
+            210 LOAD_CONST              17 ('_CancelListenerProxy')
+            212 LOAD_NAME               19 (dynamic_proxy)
+            214 LOAD_NAME                7 (DialogInterface)
+            216 LOAD_ATTR               31 (OnCancelListener)
+            218 CALL_FUNCTION            1
+            220 CALL_FUNCTION            3
+            222 STORE_NAME              32 (_CancelListenerProxy)
+
+ 71         224 LOAD_BUILD_CLASS
+            226 LOAD_CONST              18 (<code object AlertDialogBuilder at 0x000001C8104EFA80, file "alert.py", line 71>)
+            228 LOAD_CONST              19 ('AlertDialogBuilder')
+            230 MAKE_FUNCTION            0
+            232 LOAD_CONST              19 ('AlertDialogBuilder')
+            234 CALL_FUNCTION            2
+            236 STORE_NAME              33 (AlertDialogBuilder)
+            238 LOAD_CONST              20 (None)
+            240 RETURN_VALUE

@@ -1,0 +1,220 @@
+JADX source: org/telegram/ui/LaunchActivity.java
+Numbers are JADX output lines, not original source lines.
+
+
+[...]
+62: import com.exteragram.messenger.ExteraConfig;
+63: import com.exteragram.messenger.ExteraResources;
+64: import com.exteragram.messenger.adblock.backend.AdBlockManager;
+65: import com.exteragram.messenger.backup.PreferencesUtils;
+66: import com.exteragram.messenger.components.QRCodeSheet;
+67: import com.exteragram.messenger.components.SupporterBottomSheet;
+68: import com.exteragram.messenger.plugins.PluginsConstants;
+69: import com.exteragram.messenger.plugins.PluginsController;
+70: import com.exteragram.messenger.plugins.ui.PluginsActivity;
+71: import com.exteragram.messenger.preferences.MainPreferencesActivity;
+72: import com.exteragram.messenger.preferences.OtherPreferencesActivity;
+73: import com.exteragram.messenger.updater.UpdaterUtils;
+74: import com.exteragram.messenger.utils.BankingUtils;
+75: import com.exteragram.messenger.utils.ChatUtils;
+76: import com.exteragram.messenger.utils.MonetUtils;
+77: import com.exteragram.messenger.utils.RemoteUtils;
+78: import com.google.android.gms.common.api.Status;
+79: import com.google.common.primitives.Longs;
+80: import com.google.firebase.appindexing.FirebaseUserActions;
+81: import com.google.firebase.appindexing.builders.AssistActionBuilder;
+82: import j$.time.Duration;
+83: import j$.util.Objects;
+
+[...]
+889:                     LaunchActivity.this.getWindowManager().removeCrossWindowBlurEnabledListener(LaunchActivity.this.blurListener);
+890:                 }
+891:             });
+892:         }
+893:         nativeConnect();
+894:         checkAppUpdate(false);
+895:         RemoteUtils.init();
+896:         PluginsController.getInstance().init();
+897:         PluginsController.getInstance().executeScriptsOnAppEvent(PluginsConstants.APP_START);
+898:         ChatUtils.utilsQueue.postRunnable(new Runnable() { // from class: org.telegram.ui.LaunchActivity$$ExternalSyntheticLambda22
+899:             /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+900:             @Override // java.lang.Runnable
+901:             public final void run() {
+902:                 AdBlockManager.initialize();
+903:             }
+904:         });
+905:         BankingUtils.getExchangeRates("usd", new Utilities.Callback() { // from class: org.telegram.ui.LaunchActivity$$ExternalSyntheticLambda15
+906:             /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+907:             @Override // org.telegram.messenger.Utilities.Callback
+908:             public final void run(Object obj) {
+909:                 ExteraConfig.saveExchangeRates((BankingUtils.ExchangeRates) obj);
+910:             }
+911:         });
+
+[...]
+1829:             ConnectionsManager.getInstance(this.currentAccount).setAppPaused(false, false);
+1830:         }
+1831:         if (UserConfig.getInstance(i).unacceptedTermsOfService != null) {
+1832:             showTosActivity(i, UserConfig.getInstance(i).unacceptedTermsOfService);
+1833:         }
+1834:         updateCurrentConnectionState();
+1835:         ApplicationLoader.updateMapsProvider();
+1836:         PluginsController.getInstance().loadPluginSettings();
+1837:         this.switchingAccount = false;
+1838:     }
+1839: 
+1840:     private void switchToAvailableAccountOrLogout() {
+1841:         int i = 0;
+1842:         while (true) {
+1843:             if (i >= 16) {
+1844:                 i = -1;
+1845:                 break;
+1846:             } else if (UserConfig.getInstance(i).isClientActivated()) {
+1847:                 break;
+1848:             } else {
+1849:                 i++;
+1850:             }
+
+[...]
+1950:         NotificationCenter.getInstance(this.currentAccount).addObserver(this, NotificationCenter.groupCallUpdated);
+1951:         NotificationCenter.getInstance(this.currentAccount).addObserver(this, NotificationCenter.stickersImportComplete);
+1952:         NotificationCenter.getInstance(this.currentAccount).addObserver(this, NotificationCenter.newSuggestionsAvailable);
+1953:         NotificationCenter.getInstance(this.currentAccount).addObserver(this, NotificationCenter.currentUserShowLimitReachedDialog);
+1954:         NotificationCenter.getInstance(this.currentAccount).addObserver(this, NotificationCenter.currentUserPremiumStatusChanged);
+1955:         NotificationCenter.getInstance(this.currentAccount).addObserver(this, NotificationCenter.chatSwitchedForum);
+1956:         NotificationCenter.getInstance(this.currentAccount).addObserver(this, NotificationCenter.storiesEnabledUpdate);
+1957:         NotificationCenter.getInstance(this.currentAccount).addObserver(this, NotificationCenter.pluginMenuItemsUpdated);
+1958:     }
+1959: 
+1960:     private void checkLayout() {
+1961:         if (!AndroidUtilities.isTablet() || this.rightActionBarLayout == null) {
+1962:             return;
+1963:         }
+1964:         if (AndroidUtilities.getWasTablet() == null || AndroidUtilities.getWasTablet().booleanValue() == AndroidUtilities.isTabletForce()) {
+1965:             if (!AndroidUtilities.isInMultiwindow && (!AndroidUtilities.isSmallTablet() || getResources().getConfiguration().orientation == 2)) {
+1966:                 this.tabletFullSize = false;
+1967:                 ArrayList arrayList = new ArrayList(this.actionBarLayout.getFragmentStack());
+1968:                 if (arrayList.size() >= 2) {
+1969:                     while (1 < arrayList.size()) {
+1970:                         BaseFragment baseFragment = (BaseFragment) arrayList.get(1);
+1971:                         if (baseFragment instanceof ChatActivity) {
+
+[...]
+19594:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.notificationsCountUpdated);
+19595:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.screenStateChanged);
+19596:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.showBulletin);
+19597:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.appUpdateAvailable);
+19598:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.appUpdateLoading);
+19599:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.requestPermissions);
+19600:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.billingConfirmPurchaseError);
+19601:         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.pluginMenuItemsUpdated);
+19602:         LiteMode.removeOnPowerSaverAppliedListener(new LaunchActivity$$ExternalSyntheticLambda20(this));
+19603:     }
+19604: 
+19605:     /* JADX INFO: Access modifiers changed from: private */
+19606:     public void onPowerSaver(boolean z) {
+19607:         BaseFragment lastFragment;
+19608:         if (this.actionBarLayout == null || !z || LiteMode.getPowerSaverLevel() >= 100 || (lastFragment = this.actionBarLayout.getLastFragment()) == null || (lastFragment instanceof LiteModeSettingsActivity)) {
+19609:             return;
+19610:         }
+19611:         int batteryLevel = LiteMode.getBatteryLevel();
+19612:         BulletinFactory.of(lastFragment).createSimpleBulletin(new BatteryDrawable(batteryLevel / 100.0f, -1, lastFragment.getThemedColor(Theme.key_dialogSwipeRemove), 1.3f), LocaleController.getString(R.string.LowPowerEnabledTitle), LocaleController.formatString("LowPowerEnabledSubtitle", R.string.LowPowerEnabledSubtitle, String.format("%d%%", Integer.valueOf(batteryLevel))), LocaleController.getString(R.string.Disable), new Runnable() { // from class: org.telegram.ui.LaunchActivity$$ExternalSyntheticLambda81
+19613:             /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+19614:             @Override // java.lang.Runnable
+19615:             public final void run() {
+
+[...]
+19770:     }
+19771: 
+19772:     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
+19773:     protected void onPause() {
+19774:         super.onPause();
+19775:         isResumed = false;
+19776:         this.pipActivityHandler.onPause();
+19777:         PluginsController.getInstance().executeScriptsOnAppEvent(PluginsConstants.APP_PAUSE);
+19778:         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.stopAllHeavyOperations, 4096);
+19779:         ApplicationLoader.mainInterfacePaused = true;
+19780:         final int i = this.currentAccount;
+19781:         Utilities.stageQueue.postRunnable(new Runnable() { // from class: org.telegram.ui.LaunchActivity$$ExternalSyntheticLambda34
+19782:             /* JADX DEBUG: Don't trust debug lines info. Lines numbers was adjusted: min line is 0 */
+19783:             @Override // java.lang.Runnable
+19784:             public final void run() {
+19785:                 LaunchActivity.$r8$lambda$VpwVIbuMLzytu1gsjSfBqvml55o(i);
+19786:             }
+19787:         });
+19788:         onPasscodePause();
+19789:         this.actionBarLayout.onPause();
+19790:         if (AndroidUtilities.isTablet()) {
+19791:             ActionBarLayout actionBarLayout = this.rightActionBarLayout;
+
+[...]
+19889: 
+19890:     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
+19891:     protected void onDestroy() {
+19892:         isActive = false;
+19893:         if (Build.VERSION.SDK_INT >= 31) {
+19894:             MonetUtils.unregisterReceiver(this);
+19895:         }
+19896:         PluginsController.getInstance().executeScriptsOnAppEvent(PluginsConstants.APP_STOP);
+19897:         if (PhotoViewer.getPipInstance() != null) {
+19898:             PhotoViewer.getPipInstance().destroyPhotoViewer();
+19899:         }
+19900:         if (PhotoViewer.hasInstance()) {
+19901:             PhotoViewer.getInstance().destroyPhotoViewer();
+19902:         }
+19903:         if (SecretMediaViewer.hasInstance()) {
+19904:             SecretMediaViewer.getInstance().destroyPhotoViewer();
+19905:         }
+19906:         if (ArticleViewer.hasInstance()) {
+19907:             ArticleViewer.getInstance().destroyArticleViewer();
+19908:         }
+19909:         if (ContentPreviewViewer.hasInstance()) {
+19910:             ContentPreviewViewer.getInstance().destroy();
+
+[...]
+20059:         }
+20060:         invalidateTabletMode();
+20061:         SpoilerEffect2.pause(false);
+20062:         ApplicationLoader applicationLoader = ApplicationLoader.applicationLoaderInstance;
+20063:         if (applicationLoader != null) {
+20064:             applicationLoader.onResume();
+20065:         }
+20066:         PluginsController.getInstance().executeScriptsOnAppEvent(PluginsConstants.APP_RESUME);
+20067:         Runnable runnable2 = whenResumed;
+20068:         if (runnable2 != null) {
+20069:             runnable2.run();
+20070:             whenResumed = null;
+20071:         }
+20072:     }
+20073: 
+20074:     /* JADX INFO: renamed from: $r8$lambda$V4sTJRGGQB-Y3-wSfh10S9De9cQ, reason: not valid java name */
+20075:     public static /* synthetic */ void m12053$r8$lambda$V4sTJRGGQBY3wSfh10S9De9cQ() {
+20076:         ApplicationLoader.mainInterfacePausedStageQueue = false;
+20077:         ApplicationLoader.mainInterfacePausedStageQueueTime = System.currentTimeMillis();
+20078:     }
+20079: 
+20080:     private void invalidateTabletMode() {
+
+[...]
+20263:                 }
+20264:                 this.currentConnectionState = connectionState;
+20265:                 updateCurrentConnectionState();
+20266:                 return;
+20267:             }
+20268:             return;
+20269:         }
+20270:         if (i == NotificationCenter.mainUserInfoChanged || i == NotificationCenter.pluginMenuItemsUpdated || i == NotificationCenter.attachMenuBotsDidLoad) {
+20271:             this.drawerLayoutAdapter.notifyDataSetChanged();
+20272:             return;
+20273:         }
+20274:         if (i == NotificationCenter.needShowAlert) {
+20275:             Integer num = (Integer) objArr[0];
+20276:             if (num.intValue() != 6) {
+20277:                 if (num.intValue() != 3 || this.proxyErrorDialog == null) {
+20278:                     if (num.intValue() == 4) {
+20279:                         showTosActivity(i2, (TLRPC.TL_help_termsOfService) objArr[1]);
+20280:                         return;
+20281:                     }
+20282:                     ArrayList arrayList = mainFragmentsStack;
+20283:                     BaseFragment baseFragment = !arrayList.isEmpty() ? this.actionBarLayout.getFragmentStack().get(this.actionBarLayout.getFragmentStack().size() - 1) : null;
+20284:                     AlertDialog.Builder builder = new AlertDialog.Builder((Context) this);

@@ -1,0 +1,44 @@
+args: ('self', '_view')
+consts: [None, True, 'Error in onLongClick listener: ', False]
+ 29           0 SETUP_FINALLY           14 (to 16)
+
+ 30           2 LOAD_FAST                0 (self)
+              4 LOAD_METHOD              0 (_fn)
+              6 CALL_METHOD              0
+              8 POP_TOP
+
+ 31          10 POP_BLOCK
+             12 LOAD_CONST               1 (True)
+             14 RETURN_VALUE
+
+ 32     >>   16 DUP_TOP
+             18 LOAD_GLOBAL              1 (Exception)
+             20 COMPARE_OP              10 (exception match)
+             22 POP_JUMP_IF_FALSE       68
+             24 POP_TOP
+             26 STORE_FAST               2 (e)
+             28 POP_TOP
+             30 SETUP_FINALLY           24 (to 56)
+
+ 33          32 LOAD_GLOBAL              2 (log)
+             34 LOAD_CONST               2 ('Error in onLongClick listener: ')
+             36 LOAD_FAST                2 (e)
+             38 FORMAT_VALUE             0
+             40 BUILD_STRING             2
+             42 CALL_FUNCTION            1
+             44 POP_TOP
+
+ 34          46 POP_BLOCK
+             48 POP_EXCEPT
+             50 CALL_FINALLY             4 (to 56)
+             52 LOAD_CONST               3 (False)
+             54 RETURN_VALUE
+        >>   56 LOAD_CONST               0 (None)
+             58 STORE_FAST               2 (e)
+             60 DELETE_FAST              2 (e)
+             62 END_FINALLY
+             64 POP_EXCEPT
+             66 JUMP_FORWARD             2 (to 70)
+        >>   68 END_FINALLY
+        >>   70 LOAD_CONST               0 (None)
+             72 RETURN_VALUE

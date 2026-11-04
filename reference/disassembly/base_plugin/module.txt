@@ -1,0 +1,195 @@
+args: ()
+consts: [0, ('dataclass',), ('Enum',), ('Any', 'List', 'final', 'Optional', 'Callable', 'Dict'), ('ABC', 'abstractmethod'), ('ExteraConfig',), ('PluginsController', 'PluginsConstants'), ('PyMethodHook', 'PyMethodReplacement'), ('XposedBridge', 'XC_MethodHook'), ('Member',), ('log',), 'PluginMetadata', 'HookStrategy', 'HookResult', 'PluginError', 'XposedHook', 'MethodReplacement', 'MethodHook', 'AppEvent', 'MenuItemType', 'MenuItemData', 'BasePlugin', None]
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('dataclass',))
+              4 IMPORT_NAME              0 (dataclasses)
+              6 IMPORT_FROM              1 (dataclass)
+              8 STORE_NAME               1 (dataclass)
+             10 POP_TOP
+
+  2          12 LOAD_CONST               0 (0)
+             14 LOAD_CONST               2 (('Enum',))
+             16 IMPORT_NAME              2 (enum)
+             18 IMPORT_FROM              3 (Enum)
+             20 STORE_NAME               3 (Enum)
+             22 POP_TOP
+
+  3          24 LOAD_CONST               0 (0)
+             26 LOAD_CONST               3 (('Any', 'List', 'final', 'Optional', 'Callable', 'Dict'))
+             28 IMPORT_NAME              4 (typing)
+             30 IMPORT_FROM              5 (Any)
+             32 STORE_NAME               5 (Any)
+             34 IMPORT_FROM              6 (List)
+             36 STORE_NAME               6 (List)
+             38 IMPORT_FROM              7 (final)
+             40 STORE_NAME               7 (final)
+             42 IMPORT_FROM              8 (Optional)
+             44 STORE_NAME               8 (Optional)
+             46 IMPORT_FROM              9 (Callable)
+             48 STORE_NAME               9 (Callable)
+             50 IMPORT_FROM             10 (Dict)
+             52 STORE_NAME              10 (Dict)
+             54 POP_TOP
+
+  4          56 LOAD_CONST               0 (0)
+             58 LOAD_CONST               4 (('ABC', 'abstractmethod'))
+             60 IMPORT_NAME             11 (abc)
+             62 IMPORT_FROM             12 (ABC)
+             64 STORE_NAME              12 (ABC)
+             66 IMPORT_FROM             13 (abstractmethod)
+             68 STORE_NAME              13 (abstractmethod)
+             70 POP_TOP
+
+  6          72 LOAD_CONST               0 (0)
+             74 LOAD_CONST               5 (('ExteraConfig',))
+             76 IMPORT_NAME             14 (com.exteragram.messenger)
+             78 IMPORT_FROM             15 (ExteraConfig)
+             80 STORE_NAME              15 (ExteraConfig)
+             82 POP_TOP
+
+  7          84 LOAD_CONST               0 (0)
+             86 LOAD_CONST               6 (('PluginsController', 'PluginsConstants'))
+             88 IMPORT_NAME             16 (com.exteragram.messenger.plugins)
+             90 IMPORT_FROM             17 (PluginsController)
+             92 STORE_NAME              17 (PluginsController)
+             94 IMPORT_FROM             18 (PluginsConstants)
+             96 STORE_NAME              18 (PluginsConstants)
+             98 POP_TOP
+
+  8         100 LOAD_CONST               0 (0)
+            102 LOAD_CONST               7 (('PyMethodHook', 'PyMethodReplacement'))
+            104 IMPORT_NAME             19 (com.exteragram.messenger.plugins.xposed)
+            106 IMPORT_FROM             20 (PyMethodHook)
+            108 STORE_NAME              20 (PyMethodHook)
+            110 IMPORT_FROM             21 (PyMethodReplacement)
+            112 STORE_NAME              21 (PyMethodReplacement)
+            114 POP_TOP
+
+  9         116 LOAD_CONST               0 (0)
+            118 LOAD_CONST               8 (('XposedBridge', 'XC_MethodHook'))
+            120 IMPORT_NAME             22 (de.robv.android.xposed)
+            122 IMPORT_FROM             23 (XposedBridge)
+            124 STORE_NAME              23 (XposedBridge)
+            126 IMPORT_FROM             24 (XC_MethodHook)
+            128 STORE_NAME              24 (XC_MethodHook)
+            130 POP_TOP
+
+ 10         132 LOAD_CONST               0 (0)
+            134 LOAD_CONST               9 (('Member',))
+            136 IMPORT_NAME             25 (java.lang.reflect)
+            138 IMPORT_FROM             26 (Member)
+            140 STORE_NAME              26 (Member)
+            142 POP_TOP
+
+ 12         144 LOAD_CONST               0 (0)
+            146 LOAD_CONST              10 (('log',))
+            148 IMPORT_NAME             27 (android_utils)
+            150 IMPORT_FROM             28 (log)
+            152 STORE_NAME              28 (log)
+            154 POP_TOP
+
+ 15         156 LOAD_NAME                1 (dataclass)
+
+ 16         158 LOAD_BUILD_CLASS
+            160 LOAD_CONST              11 (<code object PluginMetadata at 0x000001C810361B30, file "base_plugin.py", line 15>)
+            162 LOAD_CONST              12 ('PluginMetadata')
+            164 MAKE_FUNCTION            0
+            166 LOAD_CONST              12 ('PluginMetadata')
+            168 CALL_FUNCTION            2
+            170 CALL_FUNCTION            1
+            172 STORE_NAME              29 (PluginMetadata)
+
+ 26         174 LOAD_BUILD_CLASS
+            176 LOAD_CONST              13 (<code object HookStrategy at 0x000001C8104C7660, file "base_plugin.py", line 26>)
+            178 LOAD_CONST              14 ('HookStrategy')
+            180 MAKE_FUNCTION            0
+            182 LOAD_CONST              14 ('HookStrategy')
+            184 LOAD_NAME                3 (Enum)
+            186 CALL_FUNCTION            3
+            188 STORE_NAME              30 (HookStrategy)
+
+ 33         190 LOAD_NAME                1 (dataclass)
+
+ 34         192 LOAD_BUILD_CLASS
+            194 LOAD_CONST              15 (<code object HookResult at 0x000001C8104C7870, file "base_plugin.py", line 33>)
+            196 LOAD_CONST              16 ('HookResult')
+            198 MAKE_FUNCTION            0
+            200 LOAD_CONST              16 ('HookResult')
+            202 CALL_FUNCTION            2
+            204 CALL_FUNCTION            1
+            206 STORE_NAME              31 (HookResult)
+
+ 44         208 LOAD_BUILD_CLASS
+            210 LOAD_CONST              17 (<code object PluginError at 0x000001C8104C7B30, file "base_plugin.py", line 44>)
+            212 LOAD_CONST              18 ('PluginError')
+            214 MAKE_FUNCTION            0
+            216 LOAD_CONST              18 ('PluginError')
+            218 LOAD_NAME               32 (Exception)
+            220 CALL_FUNCTION            3
+            222 STORE_NAME              33 (PluginError)
+
+ 52         224 LOAD_BUILD_CLASS
+            226 LOAD_CONST              19 (<code object XposedHook at 0x000001C8104C7BE0, file "base_plugin.py", line 52>)
+            228 LOAD_CONST              20 ('XposedHook')
+            230 MAKE_FUNCTION            0
+            232 LOAD_CONST              20 ('XposedHook')
+            234 LOAD_NAME               12 (ABC)
+            236 CALL_FUNCTION            3
+            238 STORE_NAME              34 (XposedHook)
+
+ 56         240 LOAD_BUILD_CLASS
+            242 LOAD_CONST              21 (<code object MethodReplacement at 0x000001C8104C7D40, file "base_plugin.py", line 56>)
+            244 LOAD_CONST              22 ('MethodReplacement')
+            246 MAKE_FUNCTION            0
+            248 LOAD_CONST              22 ('MethodReplacement')
+            250 LOAD_NAME               34 (XposedHook)
+            252 CALL_FUNCTION            3
+            254 STORE_NAME              35 (MethodReplacement)
+
+ 62         256 LOAD_BUILD_CLASS
+            258 LOAD_CONST              23 (<code object MethodHook at 0x000001C8104C7F50, file "base_plugin.py", line 62>)
+            260 LOAD_CONST              24 ('MethodHook')
+            262 MAKE_FUNCTION            0
+            264 LOAD_CONST              24 ('MethodHook')
+            266 LOAD_NAME               34 (XposedHook)
+            268 CALL_FUNCTION            3
+            270 STORE_NAME              36 (MethodHook)
+
+ 70         272 LOAD_BUILD_CLASS
+            274 LOAD_CONST              25 (<code object AppEvent at 0x000001C8104D5030, file "base_plugin.py", line 70>)
+            276 LOAD_CONST              26 ('AppEvent')
+            278 MAKE_FUNCTION            0
+            280 LOAD_CONST              26 ('AppEvent')
+            282 LOAD_NAME                3 (Enum)
+            284 CALL_FUNCTION            3
+            286 STORE_NAME              37 (AppEvent)
+
+ 77         288 LOAD_BUILD_CLASS
+            290 LOAD_CONST              27 (<code object MenuItemType at 0x000001C8104D50E0, file "base_plugin.py", line 77>)
+            292 LOAD_CONST              28 ('MenuItemType')
+            294 MAKE_FUNCTION            0
+            296 LOAD_CONST              28 ('MenuItemType')
+            298 LOAD_NAME                3 (Enum)
+            300 CALL_FUNCTION            3
+            302 STORE_NAME              38 (MenuItemType)
+
+ 84         304 LOAD_NAME                1 (dataclass)
+
+ 85         306 LOAD_BUILD_CLASS
+            308 LOAD_CONST              29 (<code object MenuItemData at 0x000001C8104D52F0, file "base_plugin.py", line 84>)
+            310 LOAD_CONST              30 ('MenuItemData')
+            312 MAKE_FUNCTION            0
+            314 LOAD_CONST              30 ('MenuItemData')
+            316 CALL_FUNCTION            2
+            318 CALL_FUNCTION            1
+            320 STORE_NAME              39 (MenuItemData)
+
+ 96         322 LOAD_BUILD_CLASS
+            324 LOAD_CONST              31 (<code object BasePlugin at 0x000001C8104DD190, file "base_plugin.py", line 96>)
+            326 LOAD_CONST              32 ('BasePlugin')
+            328 MAKE_FUNCTION            0
+            330 LOAD_CONST              32 ('BasePlugin')
+            332 CALL_FUNCTION            2
+            334 STORE_NAME              40 (BasePlugin)
+            336 LOAD_CONST              33 (None)
+            338 RETURN_VALUE

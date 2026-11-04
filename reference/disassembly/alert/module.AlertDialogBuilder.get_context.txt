@@ -1,0 +1,5 @@
+args: ('self',)
+consts: ['Returns the context used by this builder.']
+ 90           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_context)
+              4 RETURN_VALUE

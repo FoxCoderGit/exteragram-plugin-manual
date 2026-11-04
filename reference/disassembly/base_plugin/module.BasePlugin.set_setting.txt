@@ -1,0 +1,47 @@
+args: ('self', 'key', 'value')
+consts: [None, 0, ('PluginsManager',)]
+164           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                1 (key)
+              8 POP_JUMP_IF_FALSE       16
+             10 LOAD_FAST                0 (self)
+             12 LOAD_ATTR                1 (error_message)
+             14 POP_JUMP_IF_FALSE       20
+
+165     >>   16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+166     >>   20 SETUP_FINALLY           32 (to 54)
+
+167          22 LOAD_CONST               1 (0)
+             24 LOAD_CONST               2 (('PluginsManager',))
+             26 IMPORT_NAME              2 (plugins_manager)
+             28 IMPORT_FROM              3 (PluginsManager)
+             30 STORE_FAST               3 (PluginsManager)
+             32 POP_TOP
+
+168          34 LOAD_FAST                3 (PluginsManager)
+             36 LOAD_METHOD              4 (set_plugin_setting)
+             38 LOAD_FAST                0 (self)
+             40 LOAD_ATTR                0 (id)
+             42 LOAD_FAST                1 (key)
+             44 LOAD_FAST                2 (value)
+             46 CALL_METHOD              3
+             48 POP_TOP
+             50 POP_BLOCK
+             52 JUMP_FORWARD            20 (to 74)
+
+169     >>   54 DUP_TOP
+             56 LOAD_GLOBAL              5 (Exception)
+             58 COMPARE_OP              10 (exception match)
+             60 POP_JUMP_IF_FALSE       72
+             62 POP_TOP
+             64 POP_TOP
+             66 POP_TOP
+
+170          68 POP_EXCEPT
+             70 JUMP_FORWARD             2 (to 74)
+        >>   72 END_FINALLY
+        >>   74 LOAD_CONST               0 (None)
+             76 RETURN_VALUE

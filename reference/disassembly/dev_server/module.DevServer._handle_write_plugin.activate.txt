@@ -1,0 +1,59 @@
+args: ()
+consts: [None, True, 'Error activating plugin ', ': ']
+307           0 SETUP_FINALLY           38 (to 40)
+
+308           2 LOAD_GLOBAL              0 (PluginsController)
+              4 LOAD_METHOD              1 (getInstance)
+              6 CALL_METHOD              0
+              8 LOAD_METHOD              2 (loadPluginFromFile)
+
+309          10 LOAD_DEREF               1 (plugin_path)
+             12 LOAD_CONST               0 (None)
+
+308          14 CALL_METHOD              2
+             16 POP_TOP
+
+311          18 LOAD_GLOBAL              0 (PluginsController)
+             20 LOAD_METHOD              1 (getInstance)
+             22 CALL_METHOD              0
+             24 LOAD_METHOD              3 (setPluginEnabled)
+
+312          26 LOAD_DEREF               0 (plugin_id)
+             28 LOAD_CONST               1 (True)
+             30 LOAD_CONST               0 (None)
+
+311          32 CALL_METHOD              3
+             34 POP_TOP
+             36 POP_BLOCK
+             38 JUMP_FORWARD            54 (to 94)
+
+314     >>   40 DUP_TOP
+             42 LOAD_GLOBAL              4 (Exception)
+             44 COMPARE_OP              10 (exception match)
+             46 POP_JUMP_IF_FALSE       92
+             48 POP_TOP
+             50 STORE_FAST               0 (e)
+             52 POP_TOP
+             54 SETUP_FINALLY           24 (to 80)
+
+315          56 LOAD_GLOBAL              5 (log)
+             58 LOAD_CONST               2 ('Error activating plugin ')
+             60 LOAD_DEREF               0 (plugin_id)
+             62 FORMAT_VALUE             0
+             64 LOAD_CONST               3 (': ')
+             66 LOAD_FAST                0 (e)
+             68 FORMAT_VALUE             0
+             70 BUILD_STRING             4
+             72 CALL_FUNCTION            1
+             74 POP_TOP
+             76 POP_BLOCK
+             78 BEGIN_FINALLY
+        >>   80 LOAD_CONST               0 (None)
+             82 STORE_FAST               0 (e)
+             84 DELETE_FAST              0 (e)
+             86 END_FINALLY
+             88 POP_EXCEPT
+             90 JUMP_FORWARD             2 (to 94)
+        >>   92 END_FINALLY
+        >>   94 LOAD_CONST               0 (None)
+             96 RETURN_VALUE

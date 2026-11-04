@@ -1,0 +1,17 @@
+args: ('cls', 'is_private_link_info', 'fragment')
+consts: ['Shows a "Link copied" bulletin.', 'BulletinHelper.show_link_copied.<locals>._task', None]
+182           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (is_private_link_info)
+              6 BUILD_TUPLE              3
+              8 LOAD_CONST               1 (<code object _task at 0x000001C8104D57C0, file "bulletin.py", line 182>)
+             10 LOAD_CONST               2 ('BulletinHelper.show_link_copied.<locals>._task')
+             12 MAKE_FUNCTION            8 (closure)
+             14 STORE_FAST               3 (_task)
+
+188          16 LOAD_GLOBAL              0 (run_on_ui_thread)
+             18 LOAD_FAST                3 (_task)
+             20 CALL_FUNCTION            1
+             22 POP_TOP
+             24 LOAD_CONST               3 (None)
+             26 RETURN_VALUE

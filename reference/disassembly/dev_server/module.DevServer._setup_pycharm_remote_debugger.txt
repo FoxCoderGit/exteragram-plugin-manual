@@ -1,0 +1,102 @@
+args: ('cls', 'host', 'port')
+consts: [None, 0, 'Setting up PyCharm remote debugger on ', ':', True, False, ('port', 'stdoutToServer', 'stderrToServer', 'suspend'), 'PyCharm remote debugger setup complete', 'PyCharm debugger module not found', 'Error setting up PyCharm remote debugger: ']
+480           0 SETUP_FINALLY           76 (to 78)
+
+481           2 LOAD_GLOBAL              0 (sys)
+              4 LOAD_ATTR                1 (path)
+              6 LOAD_METHOD              2 (append)
+              8 LOAD_FAST                0 (cls)
+             10 LOAD_ATTR                3 (PYCHARM_DEBUGGER_DIR)
+             12 CALL_METHOD              1
+             14 POP_TOP
+
+482          16 LOAD_CONST               1 (0)
+             18 LOAD_CONST               0 (None)
+             20 IMPORT_NAME              4 (pydevd_pycharm)
+             22 STORE_FAST               3 (pydevd_pycharm)
+
+484          24 LOAD_GLOBAL              5 (log)
+             26 LOAD_CONST               2 ('Setting up PyCharm remote debugger on ')
+             28 LOAD_FAST                1 (host)
+             30 FORMAT_VALUE             0
+             32 LOAD_CONST               3 (':')
+             34 LOAD_FAST                2 (port)
+             36 FORMAT_VALUE             0
+             38 BUILD_STRING             4
+             40 CALL_FUNCTION            1
+             42 POP_TOP
+
+485          44 LOAD_FAST                3 (pydevd_pycharm)
+             46 LOAD_ATTR                6 (settrace)
+
+486          48 LOAD_FAST                1 (host)
+
+487          50 LOAD_FAST                2 (port)
+
+488          52 LOAD_CONST               4 (True)
+
+489          54 LOAD_CONST               4 (True)
+
+490          56 LOAD_CONST               5 (False)
+
+485          58 LOAD_CONST               6 (('port', 'stdoutToServer', 'stderrToServer', 'suspend'))
+             60 CALL_FUNCTION_KW         5
+             62 POP_TOP
+
+492          64 LOAD_GLOBAL              5 (log)
+             66 LOAD_CONST               7 ('PyCharm remote debugger setup complete')
+             68 CALL_FUNCTION            1
+             70 POP_TOP
+
+493          72 POP_BLOCK
+             74 LOAD_CONST               4 (True)
+             76 RETURN_VALUE
+
+494     >>   78 DUP_TOP
+             80 LOAD_GLOBAL              7 (ImportError)
+             82 COMPARE_OP              10 (exception match)
+             84 POP_JUMP_IF_FALSE      106
+             86 POP_TOP
+             88 POP_TOP
+             90 POP_TOP
+
+495          92 LOAD_GLOBAL              5 (log)
+             94 LOAD_CONST               8 ('PyCharm debugger module not found')
+             96 CALL_FUNCTION            1
+             98 POP_TOP
+
+496         100 POP_EXCEPT
+            102 LOAD_CONST               5 (False)
+            104 RETURN_VALUE
+
+497     >>  106 DUP_TOP
+            108 LOAD_GLOBAL              8 (Exception)
+            110 COMPARE_OP              10 (exception match)
+            112 POP_JUMP_IF_FALSE      158
+            114 POP_TOP
+            116 STORE_FAST               4 (e)
+            118 POP_TOP
+            120 SETUP_FINALLY           24 (to 146)
+
+498         122 LOAD_GLOBAL              5 (log)
+            124 LOAD_CONST               9 ('Error setting up PyCharm remote debugger: ')
+            126 LOAD_FAST                4 (e)
+            128 FORMAT_VALUE             0
+            130 BUILD_STRING             2
+            132 CALL_FUNCTION            1
+            134 POP_TOP
+
+499         136 POP_BLOCK
+            138 POP_EXCEPT
+            140 CALL_FINALLY             4 (to 146)
+            142 LOAD_CONST               5 (False)
+            144 RETURN_VALUE
+        >>  146 LOAD_CONST               0 (None)
+            148 STORE_FAST               4 (e)
+            150 DELETE_FAST              4 (e)
+            152 END_FINALLY
+            154 POP_EXCEPT
+            156 JUMP_FORWARD             2 (to 160)
+        >>  158 END_FINALLY
+        >>  160 LOAD_CONST               0 (None)
+            162 RETURN_VALUE

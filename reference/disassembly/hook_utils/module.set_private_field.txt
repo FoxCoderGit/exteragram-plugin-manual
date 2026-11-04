@@ -1,0 +1,138 @@
+args: ('obj', 'field_name', 'new_value')
+consts: [None, False, True, "Successfully set private field '", "' on object ", "Error setting field '", "' on ", ': ']
+ 51           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (obj)
+              4 LOAD_GLOBAL              1 (JavaObject)
+              6 CALL_FUNCTION            2
+              8 POP_JUMP_IF_FALSE       20
+             10 LOAD_GLOBAL              0 (isinstance)
+             12 LOAD_FAST                1 (field_name)
+             14 LOAD_GLOBAL              2 (str)
+             16 CALL_FUNCTION            2
+             18 POP_JUMP_IF_TRUE        24
+
+ 52     >>   20 LOAD_CONST               1 (False)
+             22 RETURN_VALUE
+
+ 54     >>   24 SETUP_FINALLY          136 (to 162)
+
+ 55          26 LOAD_FAST                0 (obj)
+             28 LOAD_METHOD              3 (getClass)
+             30 CALL_METHOD              0
+             32 STORE_FAST               3 (clazz)
+
+ 56          34 LOAD_CONST               0 (None)
+             36 STORE_FAST               4 (field)
+
+ 57          38 LOAD_FAST                3 (clazz)
+             40 STORE_FAST               5 (current_class)
+
+ 58     >>   42 LOAD_FAST                5 (current_class)
+             44 LOAD_CONST               0 (None)
+             46 COMPARE_OP               9 (is not)
+             48 POP_JUMP_IF_FALSE      100
+
+ 59          50 SETUP_FINALLY           18 (to 70)
+
+ 60          52 LOAD_FAST                5 (current_class)
+             54 LOAD_METHOD              4 (getDeclaredField)
+             56 LOAD_FAST                1 (field_name)
+             58 CALL_METHOD              1
+             60 STORE_FAST               4 (field)
+
+ 61          62 POP_BLOCK
+             64 JUMP_ABSOLUTE          100
+             66 POP_BLOCK
+             68 JUMP_ABSOLUTE           42
+
+ 62     >>   70 DUP_TOP
+             72 LOAD_GLOBAL              5 (Exception)
+             74 COMPARE_OP              10 (exception match)
+             76 POP_JUMP_IF_FALSE       96
+             78 POP_TOP
+             80 POP_TOP
+             82 POP_TOP
+
+ 63          84 LOAD_FAST                5 (current_class)
+             86 LOAD_METHOD              6 (getSuperclass)
+             88 CALL_METHOD              0
+             90 STORE_FAST               5 (current_class)
+             92 POP_EXCEPT
+             94 JUMP_ABSOLUTE           42
+        >>   96 END_FINALLY
+             98 JUMP_ABSOLUTE           42
+
+ 65     >>  100 LOAD_FAST                4 (field)
+            102 LOAD_CONST               0 (None)
+            104 COMPARE_OP               8 (is)
+            106 POP_JUMP_IF_FALSE      114
+
+ 66         108 POP_BLOCK
+            110 LOAD_CONST               1 (False)
+            112 RETURN_VALUE
+
+ 68     >>  114 LOAD_FAST                4 (field)
+            116 LOAD_METHOD              7 (setAccessible)
+            118 LOAD_CONST               2 (True)
+            120 CALL_METHOD              1
+            122 POP_TOP
+
+ 69         124 LOAD_FAST                4 (field)
+            126 LOAD_METHOD              8 (set)
+            128 LOAD_FAST                0 (obj)
+            130 LOAD_FAST                2 (new_value)
+            132 CALL_METHOD              2
+            134 POP_TOP
+
+ 70         136 LOAD_GLOBAL              9 (log)
+            138 LOAD_CONST               3 ("Successfully set private field '")
+            140 LOAD_FAST                1 (field_name)
+            142 FORMAT_VALUE             0
+            144 LOAD_CONST               4 ("' on object ")
+            146 LOAD_FAST                0 (obj)
+            148 FORMAT_VALUE             0
+            150 BUILD_STRING             4
+            152 CALL_FUNCTION            1
+            154 POP_TOP
+
+ 71         156 POP_BLOCK
+            158 LOAD_CONST               2 (True)
+            160 RETURN_VALUE
+
+ 72     >>  162 DUP_TOP
+            164 LOAD_GLOBAL              5 (Exception)
+            166 COMPARE_OP              10 (exception match)
+            168 POP_JUMP_IF_FALSE      226
+            170 POP_TOP
+            172 STORE_FAST               6 (e)
+            174 POP_TOP
+            176 SETUP_FINALLY           36 (to 214)
+
+ 73         178 LOAD_GLOBAL              9 (log)
+            180 LOAD_CONST               5 ("Error setting field '")
+            182 LOAD_FAST                1 (field_name)
+            184 FORMAT_VALUE             0
+            186 LOAD_CONST               6 ("' on ")
+            188 LOAD_FAST                0 (obj)
+            190 FORMAT_VALUE             0
+            192 LOAD_CONST               7 (': ')
+            194 LOAD_FAST                6 (e)
+            196 FORMAT_VALUE             0
+            198 BUILD_STRING             6
+            200 CALL_FUNCTION            1
+            202 POP_TOP
+
+ 74         204 POP_BLOCK
+            206 POP_EXCEPT
+            208 CALL_FINALLY             4 (to 214)
+            210 LOAD_CONST               1 (False)
+            212 RETURN_VALUE
+        >>  214 LOAD_CONST               0 (None)
+            216 STORE_FAST               6 (e)
+            218 DELETE_FAST              6 (e)
+            220 END_FINALLY
+            222 POP_EXCEPT
+            224 JUMP_FORWARD             2 (to 228)
+        >>  226 END_FINALLY
+        >>  228 LOAD_CONST               0 (None)
+            230 RETURN_VALUE

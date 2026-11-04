@@ -1,0 +1,138 @@
+public static class SendMessageParams {
+        public String caption;
+        public TLRPC.PhotoSize cover;
+        public TLRPC.TL_document document;
+        public long effect_id;
+        public ArrayList<TLRPC.MessageEntity> entities;
+        public TLRPC.TL_game game;
+        public boolean hasMediaSpoilers;
+        public boolean invert_media;
+        public TLRPC.TL_messageMediaInvoice invoice;
+        public TLRPC.MessageMedia location;
+        public TLRPC.TL_messageMediaWebPage mediaWebPage;
+        public String message;
+        public long monoForumPeer;
+        public boolean notify;
+        public HashMap<String, String> params;
+        public Object parentObject;
+        public String path;
+        public long payStars;
+        public long peer;
+        public TLRPC.TL_photo photo;
+        public TLRPC.TL_messageMediaPoll poll;
+        public String quick_reply_shortcut;
+        public int quick_reply_shortcut_id;
+        public TLRPC.ReplyMarkup replyMarkup;
+        public ChatActivity.ReplyQuote replyQuote;
+        public MessageObject replyToMsg;
+        public TL_stories.StoryItem replyToStoryItem;
+        public MessageObject replyToTopMsg;
+        public MessageObject retryMessageObject;
+        public int scheduleDate;
+        public boolean searchLinks = true;
+        public MessageObject.SendAnimationData sendAnimationData;
+        public boolean sendingHighQuality;
+        public TL_stories.StoryItem sendingStory;
+        public long stars;
+        public int ttl;
+        public boolean updateStickersOrder;
+        public TLRPC.User user;
+        public VideoEditedInfo videoEditedInfo;
+        public TLRPC.WebPage webPage;
+
+        public static SendMessageParams of(String str, long j) {
+            return of(str, null, null, null, null, null, null, null, null, null, j, null, null, null, null, true, null, null, null, null, false, 0, 0, null, null, false);
+        }
+
+        public static SendMessageParams of(MessageObject messageObject) {
+            long dialogId = messageObject.getDialogId();
+            TLRPC.Message message = messageObject.messageOwner;
+            SendMessageParams sendMessageParamsOf = of(null, null, null, null, null, null, null, null, null, null, dialogId, message.attachPath, null, null, null, true, messageObject, null, message.reply_markup, message.params, !message.silent, messageObject.scheduled ? message.date : 0, 0, null, null, false);
+            TLRPC.Message message2 = messageObject.messageOwner;
+            if (message2 != null) {
+                TLRPC.InputQuickReplyShortcut inputQuickReplyShortcut = message2.quick_reply_shortcut;
+                if (inputQuickReplyShortcut instanceof TLRPC.TL_inputQuickReplyShortcut) {
+                    sendMessageParamsOf.quick_reply_shortcut = ((TLRPC.TL_inputQuickReplyShortcut) inputQuickReplyShortcut).shortcut;
+                }
+                sendMessageParamsOf.quick_reply_shortcut_id = messageObject.getQuickReplyId();
+                sendMessageParamsOf.payStars = messageObject.messageOwner.paid_message_stars;
+            }
+            return sendMessageParamsOf;
+        }
+
+        public static SendMessageParams of(TLRPC.User user, long j, MessageObject messageObject, MessageObject messageObject2, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i) {
+            return of(null, null, null, null, null, user, null, null, null, null, j, null, messageObject, messageObject2, null, true, null, null, replyMarkup, map, z, i, 0, null, null, false);
+        }
+
+        public static SendMessageParams of(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, long j, MessageObject messageObject, MessageObject messageObject2, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i) {
+            return of(null, null, null, null, null, null, null, null, null, tL_messageMediaInvoice, j, null, messageObject, messageObject2, null, true, null, null, replyMarkup, map, z, i, 0, null, null, false);
+        }
+
+        public static SendMessageParams of(TLRPC.TL_document tL_document, VideoEditedInfo videoEditedInfo, String str, long j, MessageObject messageObject, MessageObject messageObject2, String str2, ArrayList<TLRPC.MessageEntity> arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i, int i2, Object obj, MessageObject.SendAnimationData sendAnimationData, boolean z2) {
+            return of(null, str2, null, null, videoEditedInfo, null, tL_document, null, null, null, j, str, messageObject, messageObject2, null, true, null, arrayList, replyMarkup, map, z, i, i2, obj, sendAnimationData, z2);
+        }
+
+        public static SendMessageParams of(TLRPC.TL_document tL_document, VideoEditedInfo videoEditedInfo, String str, long j, MessageObject messageObject, MessageObject messageObject2, String str2, ArrayList<TLRPC.MessageEntity> arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i, int i2, Object obj, MessageObject.SendAnimationData sendAnimationData, boolean z2, boolean z3) {
+            return of(null, str2, null, null, videoEditedInfo, null, tL_document, null, null, null, j, str, messageObject, messageObject2, null, true, null, arrayList, replyMarkup, map, z, i, i2, obj, sendAnimationData, z2, z3);
+        }
+
+        public static SendMessageParams of(String str, long j, MessageObject messageObject, MessageObject messageObject2, TLRPC.WebPage webPage, boolean z, ArrayList<TLRPC.MessageEntity> arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z2, int i, MessageObject.SendAnimationData sendAnimationData, boolean z3) {
+            return of(str, null, null, null, null, null, null, null, null, null, j, null, messageObject, messageObject2, webPage, z, null, arrayList, replyMarkup, map, z2, i, 0, null, sendAnimationData, z3);
+        }
+
+        public static SendMessageParams of(TLRPC.MessageMedia messageMedia, long j, MessageObject messageObject, MessageObject messageObject2, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i) {
+            return of(null, null, messageMedia, null, null, null, null, null, null, null, j, null, messageObject, messageObject2, null, true, null, null, replyMarkup, map, z, i, 0, null, null, false);
+        }
+
+        public static SendMessageParams of(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, long j, MessageObject messageObject, MessageObject messageObject2, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i) {
+            return of(null, null, null, null, null, null, null, null, tL_messageMediaPoll, null, j, null, messageObject, messageObject2, null, true, null, null, replyMarkup, map, z, i, 0, null, null, false);
+        }
+
+        public static SendMessageParams of(TLRPC.TL_game tL_game, long j, MessageObject messageObject, MessageObject messageObject2, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i) {
+            return of(null, null, null, null, null, null, null, tL_game, null, null, j, null, messageObject, messageObject2, null, true, null, null, replyMarkup, map, z, i, 0, null, null, false);
+        }
+
+        public static SendMessageParams of(TLRPC.TL_photo tL_photo, String str, long j, MessageObject messageObject, MessageObject messageObject2, String str2, ArrayList<TLRPC.MessageEntity> arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i, int i2, Object obj, boolean z2, boolean z3) {
+            return of(null, str2, null, tL_photo, null, null, null, null, null, null, j, str, messageObject, messageObject2, null, true, null, arrayList, replyMarkup, map, z, i, i2, obj, null, z2, z3);
+        }
+
+        public static SendMessageParams of(TLRPC.TL_photo tL_photo, String str, long j, MessageObject messageObject, MessageObject messageObject2, String str2, ArrayList<TLRPC.MessageEntity> arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z, int i, int i2, Object obj, boolean z2) {
+            return of(null, str2, null, tL_photo, null, null, null, null, null, null, j, str, messageObject, messageObject2, null, true, null, arrayList, replyMarkup, map, z, i, i2, obj, null, z2);
+        }
+
+        private static SendMessageParams of(String str, String str2, TLRPC.MessageMedia messageMedia, TLRPC.TL_photo tL_photo, VideoEditedInfo videoEditedInfo, TLRPC.User user, TLRPC.TL_document tL_document, TLRPC.TL_game tL_game, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, long j, String str3, MessageObject messageObject, MessageObject messageObject2, TLRPC.WebPage webPage, boolean z, MessageObject messageObject3, ArrayList<TLRPC.MessageEntity> arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z2, int i, int i2, Object obj, MessageObject.SendAnimationData sendAnimationData, boolean z3) {
+            return of(str, str2, messageMedia, tL_photo, videoEditedInfo, user, tL_document, tL_game, tL_messageMediaPoll, tL_messageMediaInvoice, j, str3, messageObject, messageObject2, webPage, z, messageObject3, arrayList, replyMarkup, map, z2, i, i2, obj, sendAnimationData, z3, false);
+        }
+
+        public static SendMessageParams of(String str, String str2, TLRPC.MessageMedia messageMedia, TLRPC.TL_photo tL_photo, VideoEditedInfo videoEditedInfo, TLRPC.User user, TLRPC.TL_document tL_document, TLRPC.TL_game tL_game, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, long j, String str3, MessageObject messageObject, MessageObject messageObject2, TLRPC.WebPage webPage, boolean z, MessageObject messageObject3, ArrayList<TLRPC.MessageEntity> arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> map, boolean z2, int i, int i2, Object obj, MessageObject.SendAnimationData sendAnimationData, boolean z3, boolean z4) {
+            SendMessageParams sendMessageParams = new SendMessageParams();
+            sendMessageParams.message = str;
+            sendMessageParams.caption = str2;
+            sendMessageParams.location = messageMedia;
+            sendMessageParams.photo = tL_photo;
+            sendMessageParams.videoEditedInfo = videoEditedInfo;
+            sendMessageParams.user = user;
+            sendMessageParams.document = tL_document;
+            sendMessageParams.game = tL_game;
+            sendMessageParams.poll = tL_messageMediaPoll;
+            sendMessageParams.invoice = tL_messageMediaInvoice;
+            sendMessageParams.peer = j;
+            sendMessageParams.path = str3;
+            sendMessageParams.replyToMsg = messageObject;
+            sendMessageParams.replyToTopMsg = messageObject2;
+            sendMessageParams.webPage = webPage;
+            sendMessageParams.searchLinks = z;
+            sendMessageParams.retryMessageObject = messageObject3;
+            sendMessageParams.entities = arrayList;
+            sendMessageParams.replyMarkup = replyMarkup;
+            sendMessageParams.params = map;
+            sendMessageParams.notify = z2;
+            sendMessageParams.scheduleDate = i;
+            sendMessageParams.ttl = i2;
+            sendMessageParams.parentObject = obj;
+            sendMessageParams.sendAnimationData = sendAnimationData;
+            sendMessageParams.updateStickersOrder = z3;
+            sendMessageParams.hasMediaSpoilers = z4;
+            return sendMessageParams;
+        }
+    }

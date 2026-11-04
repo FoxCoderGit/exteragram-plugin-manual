@@ -1,0 +1,35 @@
+args: ()
+consts: [None]
+127           0 LOAD_DEREF               1 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               3 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (_)
+
+128          14 LOAD_DEREF               5 (on_click)
+             16 POP_JUMP_IF_FALSE       26
+             18 LOAD_GLOBAL              1 (Runnable)
+             20 LOAD_DEREF               5 (on_click)
+             22 CALL_FUNCTION            1
+             24 JUMP_FORWARD             2 (to 28)
+        >>   26 LOAD_CONST               0 (None)
+        >>   28 STORE_FAST               2 (runnable)
+
+129          30 LOAD_FAST                0 (factory)
+             32 LOAD_METHOD              2 (createSimpleBulletin)
+             34 LOAD_DEREF               4 (icon_res_id)
+             36 LOAD_DEREF               6 (text)
+             38 LOAD_DEREF               0 (button_text)
+             40 LOAD_DEREF               2 (duration)
+             42 LOAD_FAST                2 (runnable)
+             44 CALL_METHOD              5
+             46 STORE_FAST               3 (b)
+
+130          48 LOAD_FAST                3 (b)
+             50 LOAD_METHOD              3 (show)
+             52 CALL_METHOD              0
+             54 POP_TOP
+             56 LOAD_CONST               0 (None)
+             58 RETURN_VALUE

@@ -1,0 +1,87 @@
+args: ('cls', 'host', 'port')
+consts: [None, 0, 'Setting up VS Code remote debugger on ', ':', True, ('in_process_debug_adapter',), 'VS Code remote debugger setup complete', 'VS Code debugger module not found', False, 'Error setting up VS Code remote debugger: ']
+503           0 SETUP_FINALLY           60 (to 62)
+
+504           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               0 (None)
+              6 IMPORT_NAME              0 (debugpy)
+              8 STORE_FAST               3 (debugpy)
+
+506          10 LOAD_GLOBAL              1 (log)
+             12 LOAD_CONST               2 ('Setting up VS Code remote debugger on ')
+             14 LOAD_FAST                1 (host)
+             16 FORMAT_VALUE             0
+             18 LOAD_CONST               3 (':')
+             20 LOAD_FAST                2 (port)
+             22 FORMAT_VALUE             0
+             24 BUILD_STRING             4
+             26 CALL_FUNCTION            1
+             28 POP_TOP
+
+507          30 LOAD_FAST                3 (debugpy)
+             32 LOAD_ATTR                2 (listen)
+             34 LOAD_FAST                1 (host)
+             36 LOAD_FAST                2 (port)
+             38 BUILD_TUPLE              2
+             40 LOAD_CONST               4 (True)
+             42 LOAD_CONST               5 (('in_process_debug_adapter',))
+             44 CALL_FUNCTION_KW         2
+             46 POP_TOP
+
+508          48 LOAD_GLOBAL              1 (log)
+             50 LOAD_CONST               6 ('VS Code remote debugger setup complete')
+             52 CALL_FUNCTION            1
+             54 POP_TOP
+
+509          56 POP_BLOCK
+             58 LOAD_CONST               4 (True)
+             60 RETURN_VALUE
+
+510     >>   62 DUP_TOP
+             64 LOAD_GLOBAL              3 (ImportError)
+             66 COMPARE_OP              10 (exception match)
+             68 POP_JUMP_IF_FALSE       90
+             70 POP_TOP
+             72 POP_TOP
+             74 POP_TOP
+
+511          76 LOAD_GLOBAL              1 (log)
+             78 LOAD_CONST               7 ('VS Code debugger module not found')
+             80 CALL_FUNCTION            1
+             82 POP_TOP
+
+512          84 POP_EXCEPT
+             86 LOAD_CONST               8 (False)
+             88 RETURN_VALUE
+
+513     >>   90 DUP_TOP
+             92 LOAD_GLOBAL              4 (Exception)
+             94 COMPARE_OP              10 (exception match)
+             96 POP_JUMP_IF_FALSE      142
+             98 POP_TOP
+            100 STORE_FAST               4 (e)
+            102 POP_TOP
+            104 SETUP_FINALLY           24 (to 130)
+
+514         106 LOAD_GLOBAL              1 (log)
+            108 LOAD_CONST               9 ('Error setting up VS Code remote debugger: ')
+            110 LOAD_FAST                4 (e)
+            112 FORMAT_VALUE             0
+            114 BUILD_STRING             2
+            116 CALL_FUNCTION            1
+            118 POP_TOP
+
+515         120 POP_BLOCK
+            122 POP_EXCEPT
+            124 CALL_FINALLY             4 (to 130)
+            126 LOAD_CONST               8 (False)
+            128 RETURN_VALUE
+        >>  130 LOAD_CONST               0 (None)
+            132 STORE_FAST               4 (e)
+            134 DELETE_FAST              4 (e)
+            136 END_FINALLY
+            138 POP_EXCEPT
+            140 JUMP_FORWARD             2 (to 144)
+        >>  142 END_FINALLY
+        >>  144 LOAD_CONST               0 (None)
+            146 RETURN_VALUE

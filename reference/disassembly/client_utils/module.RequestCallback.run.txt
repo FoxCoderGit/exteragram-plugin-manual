@@ -1,0 +1,40 @@
+args: ('self', 'response', 'error')
+consts: [None, 'Error in RequestDelegate: ']
+ 57           0 SETUP_FINALLY           16 (to 18)
+
+ 58           2 LOAD_FAST                0 (self)
+              4 LOAD_METHOD              0 (_fn)
+              6 LOAD_FAST                1 (response)
+              8 LOAD_FAST                2 (error)
+             10 CALL_METHOD              2
+             12 POP_TOP
+             14 POP_BLOCK
+             16 JUMP_FORWARD            48 (to 66)
+
+ 59     >>   18 DUP_TOP
+             20 LOAD_GLOBAL              1 (Exception)
+             22 COMPARE_OP              10 (exception match)
+             24 POP_JUMP_IF_FALSE       64
+             26 POP_TOP
+             28 STORE_FAST               3 (e)
+             30 POP_TOP
+             32 SETUP_FINALLY           18 (to 52)
+
+ 60          34 LOAD_GLOBAL              2 (log)
+             36 LOAD_CONST               1 ('Error in RequestDelegate: ')
+             38 LOAD_FAST                3 (e)
+             40 FORMAT_VALUE             0
+             42 BUILD_STRING             2
+             44 CALL_FUNCTION            1
+             46 POP_TOP
+             48 POP_BLOCK
+             50 BEGIN_FINALLY
+        >>   52 LOAD_CONST               0 (None)
+             54 STORE_FAST               3 (e)
+             56 DELETE_FAST              3 (e)
+             58 END_FINALLY
+             60 POP_EXCEPT
+             62 JUMP_FORWARD             2 (to 66)
+        >>   64 END_FINALLY
+        >>   66 LOAD_CONST               0 (None)
+             68 RETURN_VALUE

@@ -1,0 +1,20 @@
+args: ('cls', 'text', 'on_undo', 'on_action', 'subtitle', 'fragment')
+consts: ['\n        Shows an undo-style bulletin.\n        :param text: The main message.\n        :param on_undo: Callable executed if the "Undo" button is pressed.\n        :param on_action: Callable executed after a delay if "Undo" is not pressed.\n        :param subtitle: Optional subtitle for the bulletin.\n        :param fragment: Optional BaseFragment to attach the bulletin to.\n        ', 'BulletinHelper.show_undo.<locals>._task', None]
+150           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (on_action)
+              6 LOAD_CLOSURE             3 (on_undo)
+              8 LOAD_CLOSURE             4 (subtitle)
+             10 LOAD_CLOSURE             5 (text)
+             12 BUILD_TUPLE              6
+             14 LOAD_CONST               1 (<code object _task at 0x000001C8104D5450, file "bulletin.py", line 150>)
+             16 LOAD_CONST               2 ('BulletinHelper.show_undo.<locals>._task')
+             18 MAKE_FUNCTION            8 (closure)
+             20 STORE_FAST               6 (_task)
+
+161          22 LOAD_GLOBAL              0 (run_on_ui_thread)
+             24 LOAD_FAST                6 (_task)
+             26 CALL_FUNCTION            1
+             28 POP_TOP
+             30 LOAD_CONST               3 (None)
+             32 RETURN_VALUE

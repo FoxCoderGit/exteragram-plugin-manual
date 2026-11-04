@@ -1,0 +1,102 @@
+args: ()
+consts: [None, 1, 'S', 2]
+219           0 LOAD_DEREF               1 (cls)
+              2 LOAD_METHOD              0 (_get_factory_and_provider)
+              4 LOAD_DEREF               3 (fragment)
+              6 CALL_METHOD              1
+              8 UNPACK_SEQUENCE          2
+             10 STORE_FAST               0 (factory)
+             12 STORE_FAST               1 (provider)
+
+220          14 SETUP_FINALLY           84 (to 100)
+
+221          16 LOAD_GLOBAL              1 (BulletinFactory)
+             18 LOAD_ATTR                2 (FileType)
+             20 STORE_FAST               2 (file_type_java_class)
+
+222          22 LOAD_GLOBAL              3 (getattr)
+             24 LOAD_FAST                2 (file_type_java_class)
+             26 LOAD_DEREF               2 (file_type_enum_name)
+             28 LOAD_METHOD              4 (upper)
+             30 CALL_METHOD              0
+             32 CALL_FUNCTION            2
+             34 STORE_FAST               3 (file_type_enum)
+
+224          36 LOAD_DEREF               0 (amount)
+             38 LOAD_CONST               1 (1)
+             40 COMPARE_OP               4 (>)
+             42 POP_JUMP_IF_FALSE       96
+
+225          44 LOAD_FAST                3 (file_type_enum)
+             46 LOAD_METHOD              5 (name)
+             48 CALL_METHOD              0
+             50 LOAD_CONST               2 ('S')
+             52 BINARY_ADD
+             54 STORE_FAST               4 (plural_name)
+
+226          56 LOAD_GLOBAL              6 (hasattr)
+             58 LOAD_FAST                2 (file_type_java_class)
+             60 LOAD_FAST                4 (plural_name)
+             62 CALL_FUNCTION            2
+             64 POP_JUMP_IF_FALSE       96
+
+227          66 LOAD_FAST                3 (file_type_enum)
+             68 LOAD_METHOD              7 (getText)
+             70 LOAD_CONST               3 (2)
+             72 CALL_METHOD              1
+             74 LOAD_FAST                3 (file_type_enum)
+             76 LOAD_METHOD              7 (getText)
+             78 LOAD_CONST               1 (1)
+             80 CALL_METHOD              1
+             82 COMPARE_OP               3 (!=)
+
+226          84 POP_JUMP_IF_FALSE       96
+
+228          86 LOAD_GLOBAL              3 (getattr)
+             88 LOAD_FAST                2 (file_type_java_class)
+             90 LOAD_FAST                4 (plural_name)
+             92 CALL_FUNCTION            2
+             94 STORE_FAST               3 (file_type_enum)
+        >>   96 POP_BLOCK
+             98 JUMP_FORWARD            44 (to 144)
+
+230     >>  100 DUP_TOP
+            102 LOAD_GLOBAL              8 (AttributeError)
+            104 COMPARE_OP              10 (exception match)
+            106 POP_JUMP_IF_FALSE      142
+            108 POP_TOP
+            110 POP_TOP
+            112 POP_TOP
+
+231         114 LOAD_GLOBAL              1 (BulletinFactory)
+            116 LOAD_ATTR                2 (FileType)
+            118 LOAD_ATTR                9 (UNKNOWN)
+            120 STORE_FAST               3 (file_type_enum)
+
+232         122 LOAD_DEREF               0 (amount)
+            124 LOAD_CONST               1 (1)
+            126 COMPARE_OP               4 (>)
+            128 POP_JUMP_IF_FALSE      138
+
+233         130 LOAD_GLOBAL              1 (BulletinFactory)
+            132 LOAD_ATTR                2 (FileType)
+            134 LOAD_ATTR               10 (UNKNOWNS)
+            136 STORE_FAST               3 (file_type_enum)
+        >>  138 POP_EXCEPT
+            140 JUMP_FORWARD             2 (to 144)
+        >>  142 END_FINALLY
+
+235     >>  144 LOAD_FAST                0 (factory)
+            146 LOAD_METHOD             11 (createDownloadBulletin)
+            148 LOAD_FAST                3 (file_type_enum)
+            150 LOAD_DEREF               0 (amount)
+            152 LOAD_FAST                1 (provider)
+            154 CALL_METHOD              3
+            156 STORE_FAST               5 (b)
+
+236         158 LOAD_FAST                5 (b)
+            160 LOAD_METHOD             12 (show)
+            162 CALL_METHOD              0
+            164 POP_TOP
+            166 LOAD_CONST               0 (None)
+            168 RETURN_VALUE

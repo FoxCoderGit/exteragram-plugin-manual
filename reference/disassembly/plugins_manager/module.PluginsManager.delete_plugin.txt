@@ -1,0 +1,190 @@
+args: ('cls', 'plugin_id')
+consts: [None, '.py', False, ('keep_entry',), 'Error unloading plugin ', ' during delete:\n', 'Unexpected error unloading plugin ', True, ('message', 'plugin_id')]
+472           0 LOAD_GLOBAL              0 (os)
+              2 LOAD_ATTR                1 (path)
+              4 LOAD_METHOD              2 (join)
+              6 LOAD_FAST                0 (cls)
+              8 LOAD_ATTR                3 (_plugins_dir)
+             10 LOAD_FAST                1 (plugin_id)
+             12 FORMAT_VALUE             0
+             14 LOAD_CONST               1 ('.py')
+             16 BUILD_STRING             2
+             18 CALL_METHOD              2
+             20 STORE_FAST               2 (plugin_path)
+
+474          22 LOAD_FAST                1 (plugin_id)
+             24 LOAD_FAST                0 (cls)
+             26 LOAD_ATTR                4 (_plugins)
+             28 COMPARE_OP               6 (in)
+             30 POP_JUMP_IF_FALSE      228
+
+475          32 SETUP_FINALLY           18 (to 52)
+
+476          34 LOAD_FAST                0 (cls)
+             36 LOAD_ATTR                5 (unload_plugin)
+             38 LOAD_FAST                1 (plugin_id)
+             40 LOAD_CONST               2 (False)
+             42 LOAD_CONST               3 (('keep_entry',))
+             44 CALL_FUNCTION_KW         2
+             46 POP_TOP
+             48 POP_BLOCK
+             50 JUMP_FORWARD           176 (to 228)
+
+477     >>   52 DUP_TOP
+             54 LOAD_GLOBAL              6 (PluginError)
+             56 COMPARE_OP              10 (exception match)
+             58 POP_JUMP_IF_FALSE      106
+             60 POP_TOP
+             62 STORE_FAST               3 (e)
+             64 POP_TOP
+             66 SETUP_FINALLY           26 (to 94)
+
+478          68 LOAD_GLOBAL              7 (android_utils)
+             70 LOAD_METHOD              8 (log)
+             72 LOAD_CONST               4 ('Error unloading plugin ')
+             74 LOAD_FAST                1 (plugin_id)
+             76 FORMAT_VALUE             0
+             78 LOAD_CONST               5 (' during delete:\n')
+             80 LOAD_FAST                3 (e)
+             82 FORMAT_VALUE             0
+             84 BUILD_STRING             4
+             86 CALL_METHOD              1
+             88 POP_TOP
+             90 POP_BLOCK
+             92 BEGIN_FINALLY
+        >>   94 LOAD_CONST               0 (None)
+             96 STORE_FAST               3 (e)
+             98 DELETE_FAST              3 (e)
+            100 END_FINALLY
+            102 POP_EXCEPT
+            104 JUMP_FORWARD           122 (to 228)
+
+479     >>  106 DUP_TOP
+            108 LOAD_GLOBAL              9 (Exception)
+            110 COMPARE_OP              10 (exception match)
+            112 POP_JUMP_IF_FALSE      226
+            114 POP_TOP
+            116 POP_TOP
+            118 POP_TOP
+
+480         120 LOAD_GLOBAL             10 (traceback)
+            122 LOAD_METHOD             11 (format_exc)
+            124 CALL_METHOD              0
+            126 STORE_FAST               4 (tb_unload)
+
+481         128 LOAD_GLOBAL              7 (android_utils)
+            130 LOAD_METHOD              8 (log)
+            132 LOAD_CONST               6 ('Unexpected error unloading plugin ')
+            134 LOAD_FAST                1 (plugin_id)
+            136 FORMAT_VALUE             0
+            138 LOAD_CONST               5 (' during delete:\n')
+            140 LOAD_FAST                4 (tb_unload)
+            142 FORMAT_VALUE             0
+            144 BUILD_STRING             4
+            146 CALL_METHOD              1
+            148 POP_TOP
+
+482         150 LOAD_FAST                0 (cls)
+            152 LOAD_METHOD             12 (cleanup_plugin)
+            154 LOAD_FAST                1 (plugin_id)
+            156 CALL_METHOD              1
+            158 POP_TOP
+
+483         160 LOAD_FAST                1 (plugin_id)
+            162 LOAD_FAST                0 (cls)
+            164 LOAD_ATTR                4 (_plugins)
+            166 COMPARE_OP               6 (in)
+            168 POP_JUMP_IF_FALSE      178
+
+484         170 LOAD_FAST                0 (cls)
+            172 LOAD_ATTR                4 (_plugins)
+            174 LOAD_FAST                1 (plugin_id)
+            176 DELETE_SUBSCR
+
+485     >>  178 LOAD_FAST                1 (plugin_id)
+            180 LOAD_GLOBAL             13 (sys)
+            182 LOAD_ATTR               14 (modules)
+            184 COMPARE_OP               6 (in)
+            186 POP_JUMP_IF_FALSE      222
+
+486         188 SETUP_FINALLY           12 (to 202)
+
+487         190 LOAD_GLOBAL             13 (sys)
+            192 LOAD_ATTR               14 (modules)
+            194 LOAD_FAST                1 (plugin_id)
+            196 DELETE_SUBSCR
+            198 POP_BLOCK
+            200 JUMP_FORWARD            20 (to 222)
+
+488     >>  202 DUP_TOP
+            204 LOAD_GLOBAL             15 (KeyError)
+            206 COMPARE_OP              10 (exception match)
+            208 POP_JUMP_IF_FALSE      220
+            210 POP_TOP
+            212 POP_TOP
+            214 POP_TOP
+
+489         216 POP_EXCEPT
+            218 JUMP_FORWARD             2 (to 222)
+        >>  220 END_FINALLY
+        >>  222 POP_EXCEPT
+            224 JUMP_FORWARD             2 (to 228)
+        >>  226 END_FINALLY
+
+491     >>  228 SETUP_FINALLY           42 (to 272)
+
+492         230 LOAD_GLOBAL              0 (os)
+            232 LOAD_ATTR                1 (path)
+            234 LOAD_METHOD             16 (exists)
+            236 LOAD_FAST                2 (plugin_path)
+            238 CALL_METHOD              1
+            240 POP_JUMP_IF_FALSE      252
+
+493         242 LOAD_GLOBAL              0 (os)
+            244 LOAD_METHOD             17 (remove)
+            246 LOAD_FAST                2 (plugin_path)
+            248 CALL_METHOD              1
+            250 POP_TOP
+
+495     >>  252 LOAD_GLOBAL             18 (PluginsController)
+            254 LOAD_METHOD             19 (getInstance)
+            256 CALL_METHOD              0
+            258 LOAD_METHOD             20 (clearPluginSettingsPreferences)
+            260 LOAD_FAST                1 (plugin_id)
+            262 CALL_METHOD              1
+            264 POP_TOP
+
+497         266 POP_BLOCK
+            268 LOAD_CONST               7 (True)
+            270 RETURN_VALUE
+
+498     >>  272 DUP_TOP
+            274 LOAD_GLOBAL             21 (OSError)
+            276 COMPARE_OP              10 (exception match)
+            278 EXTENDED_ARG             1
+            280 POP_JUMP_IF_FALSE      324
+            282 POP_TOP
+            284 STORE_FAST               3 (e)
+            286 POP_TOP
+            288 SETUP_FINALLY           22 (to 312)
+
+499         290 LOAD_GLOBAL              6 (PluginError)
+            292 LOAD_GLOBAL             10 (traceback)
+            294 LOAD_METHOD             11 (format_exc)
+            296 CALL_METHOD              0
+            298 LOAD_FAST                1 (plugin_id)
+            300 LOAD_CONST               8 (('message', 'plugin_id'))
+            302 CALL_FUNCTION_KW         2
+            304 LOAD_FAST                3 (e)
+            306 RAISE_VARARGS            2
+            308 POP_BLOCK
+            310 BEGIN_FINALLY
+        >>  312 LOAD_CONST               0 (None)
+            314 STORE_FAST               3 (e)
+            316 DELETE_FAST              3 (e)
+            318 END_FINALLY
+            320 POP_EXCEPT
+            322 JUMP_FORWARD             2 (to 326)
+        >>  324 END_FINALLY
+        >>  326 LOAD_CONST               0 (None)
+            328 RETURN_VALUE

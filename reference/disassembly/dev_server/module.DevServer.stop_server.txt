@@ -1,0 +1,104 @@
+args: ('cls',)
+consts: [None, 'Server not running', False, 'Stopping development server...', 'Server socket closed', 'Error closing server socket: ', 'debugger_event_listener', 'Development server stopped', True]
+ 86           0 LOAD_FAST                0 (cls)
+              2 LOAD_ATTR                0 (_is_running)
+              4 POP_JUMP_IF_TRUE        18
+
+ 87           6 LOAD_GLOBAL              1 (log)
+              8 LOAD_CONST               1 ('Server not running')
+             10 CALL_FUNCTION            1
+             12 POP_TOP
+
+ 88          14 LOAD_CONST               2 (False)
+             16 RETURN_VALUE
+
+ 90     >>   18 LOAD_GLOBAL              1 (log)
+             20 LOAD_CONST               3 ('Stopping development server...')
+             22 CALL_FUNCTION            1
+             24 POP_TOP
+
+ 92          26 LOAD_FAST                0 (cls)
+             28 LOAD_ATTR                2 (_active_debugging)
+             30 POP_JUMP_IF_FALSE       50
+             32 LOAD_FAST                0 (cls)
+             34 LOAD_ATTR                3 (_active_platform)
+             36 POP_JUMP_IF_FALSE       50
+
+ 93          38 LOAD_FAST                0 (cls)
+             40 LOAD_METHOD              4 (stop_remote_debugging)
+             42 LOAD_FAST                0 (cls)
+             44 LOAD_ATTR                3 (_active_platform)
+             46 CALL_METHOD              1
+             48 POP_TOP
+
+ 95     >>   50 LOAD_FAST                0 (cls)
+             52 LOAD_ATTR                5 (_server_socket)
+             54 POP_JUMP_IF_FALSE      134
+
+ 96          56 SETUP_FINALLY           28 (to 86)
+
+ 97          58 LOAD_FAST                0 (cls)
+             60 LOAD_ATTR                5 (_server_socket)
+             62 LOAD_METHOD              6 (close)
+             64 CALL_METHOD              0
+             66 POP_TOP
+
+ 98          68 LOAD_CONST               0 (None)
+             70 LOAD_FAST                0 (cls)
+             72 STORE_ATTR               5 (_server_socket)
+
+ 99          74 LOAD_GLOBAL              1 (log)
+             76 LOAD_CONST               4 ('Server socket closed')
+             78 CALL_FUNCTION            1
+             80 POP_TOP
+             82 POP_BLOCK
+             84 JUMP_FORWARD            48 (to 134)
+
+100     >>   86 DUP_TOP
+             88 LOAD_GLOBAL              7 (Exception)
+             90 COMPARE_OP              10 (exception match)
+             92 POP_JUMP_IF_FALSE      132
+             94 POP_TOP
+             96 STORE_FAST               1 (e)
+             98 POP_TOP
+            100 SETUP_FINALLY           18 (to 120)
+
+101         102 LOAD_GLOBAL              1 (log)
+            104 LOAD_CONST               5 ('Error closing server socket: ')
+            106 LOAD_FAST                1 (e)
+            108 FORMAT_VALUE             0
+            110 BUILD_STRING             2
+            112 CALL_FUNCTION            1
+            114 POP_TOP
+            116 POP_BLOCK
+            118 BEGIN_FINALLY
+        >>  120 LOAD_CONST               0 (None)
+            122 STORE_FAST               1 (e)
+            124 DELETE_FAST              1 (e)
+            126 END_FINALLY
+            128 POP_EXCEPT
+            130 JUMP_FORWARD             2 (to 134)
+        >>  132 END_FINALLY
+
+103     >>  134 LOAD_CONST               2 (False)
+            136 LOAD_FAST                0 (cls)
+            138 STORE_ATTR               0 (_is_running)
+
+105         140 LOAD_CONST               6 ('debugger_event_listener')
+            142 LOAD_GLOBAL              8 (PluginsManager)
+            144 LOAD_ATTR                9 (_plugins)
+            146 COMPARE_OP               6 (in)
+            148 POP_JUMP_IF_FALSE      158
+
+106         150 LOAD_GLOBAL              8 (PluginsManager)
+            152 LOAD_ATTR                9 (_plugins)
+            154 LOAD_CONST               6 ('debugger_event_listener')
+            156 DELETE_SUBSCR
+
+108     >>  158 LOAD_GLOBAL              1 (log)
+            160 LOAD_CONST               7 ('Development server stopped')
+            162 CALL_FUNCTION            1
+            164 POP_TOP
+
+109         166 LOAD_CONST               8 (True)
+            168 RETURN_VALUE

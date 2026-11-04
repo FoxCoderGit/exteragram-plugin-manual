@@ -1,0 +1,17 @@
+args: ('cls', 'message', 'fragment')
+consts: ['Shows an error bulletin with a default error icon.', 'BulletinHelper.show_error.<locals>._task', None]
+ 57           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (message)
+              6 BUILD_TUPLE              3
+              8 LOAD_CONST               1 (<code object _task at 0x000001C80EC9BDF0, file "bulletin.py", line 57>)
+             10 LOAD_CONST               2 ('BulletinHelper.show_error.<locals>._task')
+             12 MAKE_FUNCTION            8 (closure)
+             14 STORE_FAST               3 (_task)
+
+ 62          16 LOAD_GLOBAL              0 (run_on_ui_thread)
+             18 LOAD_FAST                3 (_task)
+             20 CALL_FUNCTION            1
+             22 POP_TOP
+             24 LOAD_CONST               3 (None)
+             26 RETURN_VALUE

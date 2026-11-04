@@ -1,0 +1,4 @@
+args: ('self',)
+consts: [None]
+116           0 BUILD_LIST               0
+              2 RETURN_VALUE

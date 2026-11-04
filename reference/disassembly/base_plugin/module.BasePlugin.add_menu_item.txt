@@ -1,0 +1,116 @@
+args: ('self', 'menu_item_data')
+consts: [None, 'Error adding menu item: ']
+226           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (id)
+              4 POP_JUMP_IF_FALSE       16
+              6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                1 (error_message)
+             10 POP_JUMP_IF_TRUE        16
+             12 LOAD_FAST                1 (menu_item_data)
+             14 POP_JUMP_IF_TRUE        20
+
+227     >>   16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE
+
+229     >>   20 SETUP_FINALLY          114 (to 136)
+
+230          22 LOAD_GLOBAL              2 (PluginsController)
+             24 LOAD_METHOD              3 (getInstance)
+             26 CALL_METHOD              0
+             28 LOAD_METHOD              4 (addMenuItem)
+             30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                0 (id)
+
+231          34 LOAD_GLOBAL              5 (PluginsConstants)
+             36 LOAD_ATTR                6 (MenuItemProperties)
+             38 LOAD_ATTR                7 (MENU_TYPE)
+             40 LOAD_FAST                1 (menu_item_data)
+             42 LOAD_ATTR                8 (menu_type)
+             44 LOAD_ATTR                9 (value)
+
+232          46 LOAD_GLOBAL              5 (PluginsConstants)
+             48 LOAD_ATTR                6 (MenuItemProperties)
+             50 LOAD_ATTR               10 (TEXT)
+             52 LOAD_FAST                1 (menu_item_data)
+             54 LOAD_ATTR               11 (text)
+
+233          56 LOAD_GLOBAL              5 (PluginsConstants)
+             58 LOAD_ATTR                6 (MenuItemProperties)
+             60 LOAD_ATTR               12 (ON_CLICK)
+             62 LOAD_FAST                1 (menu_item_data)
+             64 LOAD_ATTR               13 (on_click)
+
+234          66 LOAD_GLOBAL              5 (PluginsConstants)
+             68 LOAD_ATTR                6 (MenuItemProperties)
+             70 LOAD_ATTR               14 (ITEM_ID)
+             72 LOAD_FAST                1 (menu_item_data)
+             74 LOAD_ATTR               15 (item_id)
+
+235          76 LOAD_GLOBAL              5 (PluginsConstants)
+             78 LOAD_ATTR                6 (MenuItemProperties)
+             80 LOAD_ATTR               16 (ICON)
+             82 LOAD_FAST                1 (menu_item_data)
+             84 LOAD_ATTR               17 (icon)
+
+236          86 LOAD_GLOBAL              5 (PluginsConstants)
+             88 LOAD_ATTR                6 (MenuItemProperties)
+             90 LOAD_ATTR               18 (SUBTEXT)
+             92 LOAD_FAST                1 (menu_item_data)
+             94 LOAD_ATTR               19 (subtext)
+
+237          96 LOAD_GLOBAL              5 (PluginsConstants)
+             98 LOAD_ATTR                6 (MenuItemProperties)
+            100 LOAD_ATTR               20 (CONDITION)
+            102 LOAD_FAST                1 (menu_item_data)
+            104 LOAD_ATTR               21 (condition)
+
+238         106 LOAD_GLOBAL              5 (PluginsConstants)
+            108 LOAD_ATTR                6 (MenuItemProperties)
+            110 LOAD_ATTR               22 (PRIORITY)
+            112 LOAD_FAST                1 (menu_item_data)
+            114 LOAD_ATTR               23 (priority)
+
+230         116 BUILD_MAP                8
+            118 CALL_METHOD              2
+            120 STORE_FAST               2 (new_item_id)
+
+240         122 LOAD_FAST                2 (new_item_id)
+            124 POP_JUMP_IF_FALSE      130
+            126 LOAD_FAST                2 (new_item_id)
+            128 JUMP_FORWARD             2 (to 132)
+        >>  130 LOAD_CONST               0 (None)
+        >>  132 POP_BLOCK
+            134 RETURN_VALUE
+
+241     >>  136 DUP_TOP
+            138 LOAD_GLOBAL             24 (Exception)
+            140 COMPARE_OP              10 (exception match)
+            142 POP_JUMP_IF_FALSE      190
+            144 POP_TOP
+            146 STORE_FAST               3 (e)
+            148 POP_TOP
+            150 SETUP_FINALLY           26 (to 178)
+
+242         152 LOAD_FAST                0 (self)
+            154 LOAD_METHOD             25 (log)
+            156 LOAD_CONST               1 ('Error adding menu item: ')
+            158 LOAD_FAST                3 (e)
+            160 FORMAT_VALUE             0
+            162 BUILD_STRING             2
+            164 CALL_METHOD              1
+            166 POP_TOP
+
+243         168 POP_BLOCK
+            170 POP_EXCEPT
+            172 CALL_FINALLY             4 (to 178)
+            174 LOAD_CONST               0 (None)
+            176 RETURN_VALUE
+        >>  178 LOAD_CONST               0 (None)
+            180 STORE_FAST               3 (e)
+            182 DELETE_FAST              3 (e)
+            184 END_FINALLY
+            186 POP_EXCEPT
+            188 JUMP_FORWARD             2 (to 192)
+        >>  190 END_FINALLY
+        >>  192 LOAD_CONST               0 (None)
+            194 RETURN_VALUE

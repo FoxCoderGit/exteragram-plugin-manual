@@ -1,0 +1,62 @@
+args: ('cls', 'command')
+consts: [None, 'plugin_id', 'Missing plugin_id in remove_plugin command', 'error', 'Missing plugin_id', 'Plugin ', ' not found', 'Plugin not found', 'Removing plugin ', 'DevServer._handle_remove_plugin.<locals>.<lambda>']
+332           0 LOAD_FAST                1 (command)
+              2 LOAD_METHOD              0 (get)
+              4 LOAD_CONST               1 ('plugin_id')
+              6 CALL_METHOD              1
+              8 STORE_DEREF              0 (plugin_id)
+
+333          10 LOAD_DEREF               0 (plugin_id)
+             12 POP_JUMP_IF_TRUE        30
+
+334          14 LOAD_GLOBAL              1 (log)
+             16 LOAD_CONST               2 ('Missing plugin_id in remove_plugin command')
+             18 CALL_FUNCTION            1
+             20 POP_TOP
+
+335          22 LOAD_CONST               3 ('error')
+             24 LOAD_CONST               4 ('Missing plugin_id')
+             26 BUILD_MAP                1
+             28 RETURN_VALUE
+
+337     >>   30 LOAD_DEREF               0 (plugin_id)
+             32 LOAD_GLOBAL              2 (PluginsManager)
+             34 LOAD_ATTR                3 (_plugins)
+             36 COMPARE_OP               7 (not in)
+             38 POP_JUMP_IF_FALSE       64
+
+338          40 LOAD_GLOBAL              1 (log)
+             42 LOAD_CONST               5 ('Plugin ')
+             44 LOAD_DEREF               0 (plugin_id)
+             46 FORMAT_VALUE             0
+             48 LOAD_CONST               6 (' not found')
+             50 BUILD_STRING             3
+             52 CALL_FUNCTION            1
+             54 POP_TOP
+
+339          56 LOAD_CONST               3 ('error')
+             58 LOAD_CONST               7 ('Plugin not found')
+             60 BUILD_MAP                1
+             62 RETURN_VALUE
+
+341     >>   64 LOAD_GLOBAL              1 (log)
+             66 LOAD_CONST               8 ('Removing plugin ')
+             68 LOAD_DEREF               0 (plugin_id)
+             70 FORMAT_VALUE             0
+             72 BUILD_STRING             2
+             74 CALL_FUNCTION            1
+             76 POP_TOP
+
+342          78 LOAD_GLOBAL              4 (run_on_ui_thread)
+
+343          80 LOAD_CLOSURE             0 (plugin_id)
+             82 BUILD_TUPLE              1
+             84 LOAD_CONST               9 (<code object <lambda> at 0x000001C8104D5710, file "dev_server.py", line 343>)
+             86 LOAD_CONST              10 ('DevServer._handle_remove_plugin.<locals>.<lambda>')
+             88 MAKE_FUNCTION            8 (closure)
+
+342          90 CALL_FUNCTION            1
+             92 POP_TOP
+
+345          94 LOAD_CONST               0 (None)
+             96 RETURN_VALUE

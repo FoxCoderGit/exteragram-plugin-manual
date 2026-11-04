@@ -1,0 +1,12 @@
+args: ('self', 'priority')
+consts: [None, False]
+144           0 LOAD_FAST                0 (self)
+              2 LOAD_METHOD              0 (add_hook)
+              4 LOAD_GLOBAL              1 (PluginsConstants)
+              6 LOAD_ATTR                2 (SEND_MESSAGE_HOOK)
+              8 LOAD_CONST               1 (False)
+             10 LOAD_FAST                1 (priority)
+             12 CALL_METHOD              3
+             14 POP_TOP
+             16 LOAD_CONST               0 (None)
+             18 RETURN_VALUE

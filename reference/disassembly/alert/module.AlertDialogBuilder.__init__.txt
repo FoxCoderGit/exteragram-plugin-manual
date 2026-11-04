@@ -1,0 +1,28 @@
+args: ('self', 'context', 'progress_style', 'resources_provider')
+consts: [None]
+ 82           0 LOAD_FAST                1 (context)
+              2 LOAD_FAST                0 (self)
+              4 STORE_ATTR               0 (_context)
+
+ 83           6 LOAD_GLOBAL              1 (AlertDialog)
+              8 LOAD_METHOD              2 (Builder)
+             10 LOAD_FAST                1 (context)
+             12 LOAD_FAST                2 (progress_style)
+             14 LOAD_FAST                3 (resources_provider)
+             16 CALL_METHOD              3
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               3 (_java_builder)
+
+ 84          22 LOAD_CONST               0 (None)
+             24 LOAD_FAST                0 (self)
+             26 STORE_ATTR               4 (_alert_dialog)
+
+ 85          28 BUILD_LIST               0
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               5 (_red_buttons)
+
+ 86          34 LOAD_FAST                2 (progress_style)
+             36 LOAD_FAST                0 (self)
+             38 STORE_ATTR               6 (_progress_style)
+             40 LOAD_CONST               0 (None)
+             42 RETURN_VALUE

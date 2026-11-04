@@ -1,0 +1,230 @@
+args: ()
+consts: ['BasePlugin', 'BasePlugin.__init__', 'BasePlugin.on_plugin_load', 'BasePlugin.on_plugin_unload', ('return',), 'BasePlugin.create_settings', ('event_type',), 'BasePlugin.on_app_event', ('request_name', 'account', 'request', 'return'), 'BasePlugin.pre_request_hook', ('request_name', 'account', 'response', 'error', 'return'), 'BasePlugin.post_request_hook', ('update_name', 'account', 'update', 'return'), 'BasePlugin.on_update_hook', ('container_name', 'account', 'updates', 'return'), 'BasePlugin.on_updates_hook', ('account', 'params', 'return'), 'BasePlugin.on_send_message_hook', False, 0, ('name', 'match_substring', 'priority'), 'BasePlugin.add_hook', ('priority',), 'BasePlugin.add_on_send_message_hook', ('name',), 'BasePlugin.remove_hook', None, ('key', 'default', 'return'), 'BasePlugin.get_setting', ('key', 'value'), 'BasePlugin.set_setting', ('method_or_constructor', 'xposed_hook', 'priority', 'return'), 'BasePlugin.hook_method', ('unhook',), 'BasePlugin.unhook_method', ('message',), 'BasePlugin.log', ('menu_item_data', 'return'), 'BasePlugin.add_menu_item', ('item_id', 'return'), 'BasePlugin.remove_menu_item', (False, 0), (0,), (None,), (None,)]
+ 96           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('BasePlugin')
+              6 STORE_NAME               2 (__qualname__)
+
+ 97           8 LOAD_CONST               1 (<code object __init__ at 0x000001C8104D53A0, file "base_plugin.py", line 97>)
+             10 LOAD_CONST               2 ('BasePlugin.__init__')
+             12 MAKE_FUNCTION            0
+             14 STORE_NAME               3 (__init__)
+
+109          16 LOAD_CONST               3 (<code object on_plugin_load at 0x000001C8104D5450, file "base_plugin.py", line 109>)
+             18 LOAD_CONST               4 ('BasePlugin.on_plugin_load')
+             20 MAKE_FUNCTION            0
+             22 STORE_NAME               4 (on_plugin_load)
+
+112          24 LOAD_CONST               5 (<code object on_plugin_unload at 0x000001C8104D5500, file "base_plugin.py", line 112>)
+             26 LOAD_CONST               6 ('BasePlugin.on_plugin_unload')
+             28 MAKE_FUNCTION            0
+             30 STORE_NAME               5 (on_plugin_unload)
+
+115          32 LOAD_NAME                6 (List)
+             34 LOAD_NAME                7 (Any)
+             36 BINARY_SUBSCR
+             38 LOAD_CONST               7 (('return',))
+             40 BUILD_CONST_KEY_MAP      1
+             42 LOAD_CONST               8 (<code object create_settings at 0x000001C8104D55B0, file "base_plugin.py", line 115>)
+             44 LOAD_CONST               9 ('BasePlugin.create_settings')
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               8 (create_settings)
+
+118          50 LOAD_NAME                9 (AppEvent)
+             52 LOAD_CONST              10 (('event_type',))
+             54 BUILD_CONST_KEY_MAP      1
+             56 LOAD_CONST              11 (<code object on_app_event at 0x000001C8104D5660, file "base_plugin.py", line 118>)
+             58 LOAD_CONST              12 ('BasePlugin.on_app_event')
+             60 MAKE_FUNCTION            4 (annotations)
+             62 STORE_NAME              10 (on_app_event)
+
+121          64 LOAD_NAME               11 (str)
+             66 LOAD_NAME               12 (int)
+             68 LOAD_NAME                7 (Any)
+             70 LOAD_NAME               13 (HookResult)
+             72 LOAD_CONST              13 (('request_name', 'account', 'request', 'return'))
+             74 BUILD_CONST_KEY_MAP      4
+             76 LOAD_CONST              14 (<code object pre_request_hook at 0x000001C8104D5710, file "base_plugin.py", line 121>)
+             78 LOAD_CONST              15 ('BasePlugin.pre_request_hook')
+             80 MAKE_FUNCTION            4 (annotations)
+             82 STORE_NAME              14 (pre_request_hook)
+
+124          84 LOAD_NAME               11 (str)
+             86 LOAD_NAME               12 (int)
+             88 LOAD_NAME                7 (Any)
+             90 LOAD_NAME                7 (Any)
+             92 LOAD_NAME               13 (HookResult)
+             94 LOAD_CONST              16 (('request_name', 'account', 'response', 'error', 'return'))
+             96 BUILD_CONST_KEY_MAP      5
+             98 LOAD_CONST              17 (<code object post_request_hook at 0x000001C8104D57C0, file "base_plugin.py", line 124>)
+            100 LOAD_CONST              18 ('BasePlugin.post_request_hook')
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              15 (post_request_hook)
+
+127         106 LOAD_NAME               11 (str)
+            108 LOAD_NAME               12 (int)
+            110 LOAD_NAME                7 (Any)
+            112 LOAD_NAME               13 (HookResult)
+            114 LOAD_CONST              19 (('update_name', 'account', 'update', 'return'))
+            116 BUILD_CONST_KEY_MAP      4
+            118 LOAD_CONST              20 (<code object on_update_hook at 0x000001C8104D5870, file "base_plugin.py", line 127>)
+            120 LOAD_CONST              21 ('BasePlugin.on_update_hook')
+            122 MAKE_FUNCTION            4 (annotations)
+            124 STORE_NAME              16 (on_update_hook)
+
+130         126 LOAD_NAME               11 (str)
+            128 LOAD_NAME               12 (int)
+            130 LOAD_NAME                7 (Any)
+            132 LOAD_NAME               13 (HookResult)
+            134 LOAD_CONST              22 (('container_name', 'account', 'updates', 'return'))
+            136 BUILD_CONST_KEY_MAP      4
+            138 LOAD_CONST              23 (<code object on_updates_hook at 0x000001C8104D5920, file "base_plugin.py", line 130>)
+            140 LOAD_CONST              24 ('BasePlugin.on_updates_hook')
+            142 MAKE_FUNCTION            4 (annotations)
+            144 STORE_NAME              17 (on_updates_hook)
+
+133         146 LOAD_NAME               12 (int)
+            148 LOAD_NAME                7 (Any)
+            150 LOAD_NAME               13 (HookResult)
+            152 LOAD_CONST              25 (('account', 'params', 'return'))
+            154 BUILD_CONST_KEY_MAP      3
+            156 LOAD_CONST              26 (<code object on_send_message_hook at 0x000001C8104D59D0, file "base_plugin.py", line 133>)
+            158 LOAD_CONST              27 ('BasePlugin.on_send_message_hook')
+            160 MAKE_FUNCTION            4 (annotations)
+            162 STORE_NAME              18 (on_send_message_hook)
+
+136         164 LOAD_NAME               19 (final)
+
+137         166 LOAD_CONST              61 ((False, 0))
+            168 LOAD_NAME               11 (str)
+            170 LOAD_NAME               20 (bool)
+            172 LOAD_NAME               12 (int)
+            174 LOAD_CONST              30 (('name', 'match_substring', 'priority'))
+            176 BUILD_CONST_KEY_MAP      3
+            178 LOAD_CONST              31 (<code object add_hook at 0x000001C8104D5A80, file "base_plugin.py", line 136>)
+            180 LOAD_CONST              32 ('BasePlugin.add_hook')
+            182 MAKE_FUNCTION            5 (defaults, annotations)
+            184 CALL_FUNCTION            1
+            186 STORE_NAME              21 (add_hook)
+
+142         188 LOAD_NAME               19 (final)
+
+143         190 LOAD_CONST              62 ((0,))
+            192 LOAD_NAME               12 (int)
+            194 LOAD_CONST              33 (('priority',))
+            196 BUILD_CONST_KEY_MAP      1
+            198 LOAD_CONST              34 (<code object add_on_send_message_hook at 0x000001C8104D5B30, file "base_plugin.py", line 142>)
+            200 LOAD_CONST              35 ('BasePlugin.add_on_send_message_hook')
+            202 MAKE_FUNCTION            5 (defaults, annotations)
+            204 CALL_FUNCTION            1
+            206 STORE_NAME              22 (add_on_send_message_hook)
+
+146         208 LOAD_NAME               19 (final)
+
+147         210 LOAD_NAME               11 (str)
+            212 LOAD_CONST              36 (('name',))
+            214 BUILD_CONST_KEY_MAP      1
+            216 LOAD_CONST              37 (<code object remove_hook at 0x000001C8104D5BE0, file "base_plugin.py", line 146>)
+            218 LOAD_CONST              38 ('BasePlugin.remove_hook')
+            220 MAKE_FUNCTION            4 (annotations)
+            222 CALL_FUNCTION            1
+            224 STORE_NAME              23 (remove_hook)
+
+152         226 LOAD_NAME               19 (final)
+
+153         228 LOAD_CONST              63 ((None,))
+            230 LOAD_NAME               11 (str)
+            232 LOAD_NAME                7 (Any)
+            234 LOAD_NAME                7 (Any)
+            236 LOAD_CONST              40 (('key', 'default', 'return'))
+            238 BUILD_CONST_KEY_MAP      3
+            240 LOAD_CONST              41 (<code object get_setting at 0x000001C8104D5C90, file "base_plugin.py", line 152>)
+            242 LOAD_CONST              42 ('BasePlugin.get_setting')
+            244 MAKE_FUNCTION            5 (defaults, annotations)
+            246 CALL_FUNCTION            1
+            248 STORE_NAME              24 (get_setting)
+
+162         250 LOAD_NAME               19 (final)
+
+163         252 LOAD_NAME               11 (str)
+            254 LOAD_NAME                7 (Any)
+            256 LOAD_CONST              43 (('key', 'value'))
+            258 BUILD_CONST_KEY_MAP      2
+            260 LOAD_CONST              44 (<code object set_setting at 0x000001C8104D5D40, file "base_plugin.py", line 162>)
+            262 LOAD_CONST              45 ('BasePlugin.set_setting')
+            264 MAKE_FUNCTION            4 (annotations)
+            266 CALL_FUNCTION            1
+            268 STORE_NAME              25 (set_setting)
+
+172         270 LOAD_NAME               19 (final)
+
+173         272 LOAD_CONST              64 ((None,))
+            274 LOAD_NAME               26 (Member)
+            276 LOAD_NAME               27 (Optional)
+            278 LOAD_NAME                7 (Any)
+            280 BINARY_SUBSCR
+            282 LOAD_NAME               27 (Optional)
+            284 LOAD_NAME               12 (int)
+            286 BINARY_SUBSCR
+            288 LOAD_NAME               27 (Optional)
+            290 LOAD_NAME               28 (XC_MethodHook)
+            292 LOAD_ATTR               29 (Unhook)
+            294 BINARY_SUBSCR
+            296 LOAD_CONST              46 (('method_or_constructor', 'xposed_hook', 'priority', 'return'))
+            298 BUILD_CONST_KEY_MAP      4
+            300 LOAD_CONST              47 (<code object hook_method at 0x000001C8104D5DF0, file "base_plugin.py", line 172>)
+            302 LOAD_CONST              48 ('BasePlugin.hook_method')
+            304 MAKE_FUNCTION            5 (defaults, annotations)
+            306 CALL_FUNCTION            1
+            308 STORE_NAME              30 (hook_method)
+
+216         310 LOAD_NAME               19 (final)
+
+217         312 LOAD_NAME               28 (XC_MethodHook)
+            314 LOAD_ATTR               29 (Unhook)
+            316 LOAD_CONST              49 (('unhook',))
+            318 BUILD_CONST_KEY_MAP      1
+            320 LOAD_CONST              50 (<code object unhook_method at 0x000001C8104D5EA0, file "base_plugin.py", line 216>)
+            322 LOAD_CONST              51 ('BasePlugin.unhook_method')
+            324 MAKE_FUNCTION            4 (annotations)
+            326 CALL_FUNCTION            1
+            328 STORE_NAME              31 (unhook_method)
+
+220         330 LOAD_NAME               19 (final)
+
+221         332 LOAD_NAME               11 (str)
+            334 LOAD_CONST              52 (('message',))
+            336 BUILD_CONST_KEY_MAP      1
+            338 LOAD_CONST              53 (<code object log at 0x000001C8104D5F50, file "base_plugin.py", line 220>)
+            340 LOAD_CONST              54 ('BasePlugin.log')
+            342 MAKE_FUNCTION            4 (annotations)
+            344 CALL_FUNCTION            1
+            346 STORE_NAME              32 (log)
+
+224         348 LOAD_NAME               19 (final)
+
+225         350 LOAD_NAME               33 (MenuItemData)
+            352 LOAD_NAME               27 (Optional)
+            354 LOAD_NAME               11 (str)
+            356 BINARY_SUBSCR
+            358 LOAD_CONST              55 (('menu_item_data', 'return'))
+            360 BUILD_CONST_KEY_MAP      2
+            362 LOAD_CONST              56 (<code object add_menu_item at 0x000001C8104DD030, file "base_plugin.py", line 224>)
+            364 LOAD_CONST              57 ('BasePlugin.add_menu_item')
+            366 MAKE_FUNCTION            4 (annotations)
+            368 CALL_FUNCTION            1
+            370 STORE_NAME              34 (add_menu_item)
+
+245         372 LOAD_NAME               19 (final)
+
+246         374 LOAD_NAME               11 (str)
+            376 LOAD_NAME               20 (bool)
+            378 LOAD_CONST              58 (('item_id', 'return'))
+            380 BUILD_CONST_KEY_MAP      2
+            382 LOAD_CONST              59 (<code object remove_menu_item at 0x000001C8104DD0E0, file "base_plugin.py", line 245>)
+            384 LOAD_CONST              60 ('BasePlugin.remove_menu_item')
+            386 MAKE_FUNCTION            4 (annotations)
+            388 CALL_FUNCTION            1
+            390 STORE_NAME              35 (remove_menu_item)
+            392 LOAD_CONST              39 (None)
+            394 RETURN_VALUE

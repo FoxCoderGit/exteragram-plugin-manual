@@ -1,0 +1,25 @@
+args: ()
+consts: ['OnClickListener', ('fn',), 'OnClickListener.__init__', 'OnClickListener.onClick']
+ 11           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('OnClickListener')
+              6 STORE_NAME               2 (__qualname__)
+
+ 12           8 LOAD_NAME                3 (callable)
+             10 LOAD_CONST               1 (('fn',))
+             12 BUILD_CONST_KEY_MAP      1
+             14 LOAD_CLOSURE             0 (__class__)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object __init__ at 0x000001C80EC9B870, file "android_utils.py", line 12>)
+             20 LOAD_CONST               3 ('OnClickListener.__init__')
+             22 MAKE_FUNCTION           12 (annotations, closure)
+             24 STORE_NAME               4 (__init__)
+
+ 16          26 LOAD_CONST               4 (<code object onClick at 0x000001C80EC9BC90, file "android_utils.py", line 16>)
+             28 LOAD_CONST               5 ('OnClickListener.onClick')
+             30 MAKE_FUNCTION            0
+             32 STORE_NAME               5 (onClick)
+             34 LOAD_CLOSURE             0 (__class__)
+             36 DUP_TOP
+             38 STORE_NAME               6 (__classcell__)
+             40 RETURN_VALUE

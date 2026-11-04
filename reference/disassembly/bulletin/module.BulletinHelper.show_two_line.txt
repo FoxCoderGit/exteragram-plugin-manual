@@ -1,0 +1,19 @@
+args: ('cls', 'title', 'subtitle', 'icon_res_id', 'fragment')
+consts: ['\n        Shows a bulletin with a custom icon, a title, and a subtitle.\n        :param title: The main text (title).\n        :param subtitle: The secondary text (subtitle).\n        :param icon_res_id: The R.raw.xxx resource ID for the Lottie animation.\n        :param fragment: Optional BaseFragment to attach the bulletin to.\n        ', 'BulletinHelper.show_two_line.<locals>._task', None]
+101           0 LOAD_CLOSURE             0 (cls)
+              2 LOAD_CLOSURE             1 (fragment)
+              4 LOAD_CLOSURE             2 (icon_res_id)
+              6 LOAD_CLOSURE             3 (subtitle)
+              8 LOAD_CLOSURE             4 (title)
+             10 BUILD_TUPLE              5
+             12 LOAD_CONST               1 (<code object _task at 0x000001C8104D50E0, file "bulletin.py", line 101>)
+             14 LOAD_CONST               2 ('BulletinHelper.show_two_line.<locals>._task')
+             16 MAKE_FUNCTION            8 (closure)
+             18 STORE_FAST               5 (_task)
+
+106          20 LOAD_GLOBAL              0 (run_on_ui_thread)
+             22 LOAD_FAST                5 (_task)
+             24 CALL_FUNCTION            1
+             26 POP_TOP
+             28 LOAD_CONST               3 (None)
+             30 RETURN_VALUE

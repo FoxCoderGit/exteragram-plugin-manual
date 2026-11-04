@@ -1,0 +1,251 @@
+{
+  "scope": "Original Python 3.8 bytecode, fake Java host; no Android/ART validation",
+  "checks": [
+    {
+      "name": "execute_pre_request_hook:CANCEL",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "execute_pre_request_hook:MODIFY",
+      "actual": "changed",
+      "expected": "changed",
+      "passed": true
+    },
+    {
+      "name": "execute_pre_request_hook:DEFAULT",
+      "actual": "original",
+      "expected": "original",
+      "passed": true
+    },
+    {
+      "name": "execute_pre_request_hook:MODIFY_FINAL",
+      "actual": "changed",
+      "expected": "changed",
+      "passed": true
+    },
+    {
+      "name": "execute_pre_request_hook:MODIFY_FINAL(None) continues",
+      "actual": "later",
+      "expected": "later",
+      "passed": true
+    },
+    {
+      "name": "execute_on_update_hook:CANCEL",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "execute_on_update_hook:MODIFY",
+      "actual": "changed",
+      "expected": "changed",
+      "passed": true
+    },
+    {
+      "name": "execute_on_update_hook:DEFAULT",
+      "actual": "original",
+      "expected": "original",
+      "passed": true
+    },
+    {
+      "name": "execute_on_update_hook:MODIFY_FINAL",
+      "actual": "changed",
+      "expected": "changed",
+      "passed": true
+    },
+    {
+      "name": "execute_on_update_hook:MODIFY_FINAL(None) continues",
+      "actual": "later",
+      "expected": "later",
+      "passed": true
+    },
+    {
+      "name": "execute_on_updates_hook:CANCEL",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "execute_on_updates_hook:MODIFY",
+      "actual": "changed",
+      "expected": "changed",
+      "passed": true
+    },
+    {
+      "name": "execute_on_updates_hook:DEFAULT",
+      "actual": "original",
+      "expected": "original",
+      "passed": true
+    },
+    {
+      "name": "execute_on_updates_hook:MODIFY_FINAL",
+      "actual": "changed",
+      "expected": "changed",
+      "passed": true
+    },
+    {
+      "name": "execute_on_updates_hook:MODIFY_FINAL(None) continues",
+      "actual": "later",
+      "expected": "later",
+      "passed": true
+    },
+    {
+      "name": "execute_on_send_message_hook:CANCEL",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "execute_on_send_message_hook:MODIFY",
+      "actual": "changed",
+      "expected": "changed",
+      "passed": true
+    },
+    {
+      "name": "execute_on_send_message_hook:DEFAULT",
+      "actual": "original",
+      "expected": "original",
+      "passed": true
+    },
+    {
+      "name": "execute_on_send_message_hook:MODIFY_FINAL",
+      "actual": "changed",
+      "expected": "changed",
+      "passed": true
+    },
+    {
+      "name": "execute_on_send_message_hook:MODIFY_FINAL(None) continues",
+      "actual": "later",
+      "expected": "later",
+      "passed": true
+    },
+    {
+      "name": "post CANCEL ignored",
+      "actual": [
+        "original",
+        "old_error"
+      ],
+      "expected": [
+        "original",
+        "old_error"
+      ],
+      "passed": true
+    },
+    {
+      "name": "post None keeps original values",
+      "actual": [
+        "original",
+        "old_error"
+      ],
+      "expected": [
+        "original",
+        "old_error"
+      ],
+      "passed": true
+    },
+    {
+      "name": "post MODIFY_FINAL(None) stops",
+      "actual": "original",
+      "expected": "original",
+      "passed": true
+    },
+    {
+      "name": "computed metadata ignored",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "bundled packaging version comparison",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "metadata validation executes no plugin code",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "disabled install lifecycle counts",
+      "actual": {
+        "module": 2,
+        "constructor": 3,
+        "load": 2,
+        "unload": 2
+      },
+      "expected": {
+        "module": 2,
+        "constructor": 3,
+        "load": 2,
+        "unload": 2
+      },
+      "passed": true
+    },
+    {
+      "name": "new install disabled",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "install preserves original source file",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "enable keeps same instance",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "re-enable keeps same instance",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "install_trace": [
+    [
+      "module",
+      "Probe lifecycle"
+    ],
+    [
+      "constructor",
+      ""
+    ],
+    [
+      "load",
+      "probe_lifecycle_validation_test_8178ea06"
+    ],
+    [
+      "unload",
+      "probe_lifecycle_validation_test_8178ea06"
+    ],
+    [
+      "module",
+      "Probe lifecycle"
+    ],
+    [
+      "constructor",
+      ""
+    ],
+    [
+      "load",
+      "probe_lifecycle_validation_test_55516452"
+    ],
+    [
+      "unload",
+      "probe_lifecycle_validation_test_55516452"
+    ],
+    [
+      "constructor",
+      ""
+    ]
+  ]
+}

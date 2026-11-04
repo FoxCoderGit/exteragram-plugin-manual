@@ -1,0 +1,14 @@
+args: ('self', 'message', 'plugin_id')
+consts: [None]
+ 48           0 LOAD_GLOBAL              0 (super)
+              2 CALL_FUNCTION            0
+              4 LOAD_METHOD              1 (__init__)
+              6 LOAD_FAST                1 (message)
+              8 CALL_METHOD              1
+             10 POP_TOP
+
+ 49          12 LOAD_FAST                2 (plugin_id)
+             14 LOAD_FAST                0 (self)
+             16 STORE_ATTR               2 (plugin_id)
+             18 LOAD_CONST               0 (None)
+             20 RETURN_VALUE

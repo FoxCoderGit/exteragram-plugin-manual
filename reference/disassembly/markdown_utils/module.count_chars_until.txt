@@ -1,0 +1,36 @@
+args: ('string', 'stop_chars', 'start_index')
+consts: ["\n    Returns the number of characters in 'string' (starting at 'start_index')\n    until any character from 'stop_chars' is encountered.\n    ", None, ('start',)]
+ 61           0 LOAD_GLOBAL              0 (enumerate)
+              2 LOAD_FAST                0 (string)
+              4 LOAD_FAST                2 (start_index)
+              6 LOAD_CONST               1 (None)
+              8 BUILD_SLICE              2
+             10 BINARY_SUBSCR
+             12 LOAD_FAST                2 (start_index)
+             14 LOAD_CONST               2 (('start',))
+             16 CALL_FUNCTION_KW         2
+             18 GET_ITER
+        >>   20 FOR_ITER                28 (to 50)
+             22 UNPACK_SEQUENCE          2
+             24 STORE_FAST               3 (index)
+             26 STORE_FAST               4 (char)
+
+ 62          28 LOAD_FAST                4 (char)
+             30 LOAD_FAST                1 (stop_chars)
+             32 COMPARE_OP               6 (in)
+             34 POP_JUMP_IF_FALSE       20
+
+ 63          36 LOAD_FAST                3 (index)
+             38 LOAD_FAST                2 (start_index)
+             40 BINARY_SUBTRACT
+             42 ROT_TWO
+             44 POP_TOP
+             46 RETURN_VALUE
+             48 JUMP_ABSOLUTE           20
+
+ 64     >>   50 LOAD_GLOBAL              1 (len)
+             52 LOAD_FAST                0 (string)
+             54 CALL_FUNCTION            1
+             56 LOAD_FAST                2 (start_index)
+             58 BINARY_SUBTRACT
+             60 RETURN_VALUE

@@ -1,0 +1,59 @@
+args: ()
+consts: ['HookResult', 'strategy', None, 'request', 'response', 'update', 'updates', 'error', 'params']
+ 33           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('HookResult')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 35          10 LOAD_NAME                3 (HookStrategy)
+             12 LOAD_ATTR                4 (DEFAULT)
+             14 STORE_NAME               5 (strategy)
+             16 LOAD_NAME                3 (HookStrategy)
+             18 LOAD_NAME                6 (__annotations__)
+             20 LOAD_CONST               1 ('strategy')
+             22 STORE_SUBSCR
+
+ 36          24 LOAD_CONST               2 (None)
+             26 STORE_NAME               7 (request)
+             28 LOAD_NAME                8 (Any)
+             30 LOAD_NAME                6 (__annotations__)
+             32 LOAD_CONST               3 ('request')
+             34 STORE_SUBSCR
+
+ 37          36 LOAD_CONST               2 (None)
+             38 STORE_NAME               9 (response)
+             40 LOAD_NAME                8 (Any)
+             42 LOAD_NAME                6 (__annotations__)
+             44 LOAD_CONST               4 ('response')
+             46 STORE_SUBSCR
+
+ 38          48 LOAD_CONST               2 (None)
+             50 STORE_NAME              10 (update)
+             52 LOAD_NAME                8 (Any)
+             54 LOAD_NAME                6 (__annotations__)
+             56 LOAD_CONST               5 ('update')
+             58 STORE_SUBSCR
+
+ 39          60 LOAD_CONST               2 (None)
+             62 STORE_NAME              11 (updates)
+             64 LOAD_NAME                8 (Any)
+             66 LOAD_NAME                6 (__annotations__)
+             68 LOAD_CONST               6 ('updates')
+             70 STORE_SUBSCR
+
+ 40          72 LOAD_CONST               2 (None)
+             74 STORE_NAME              12 (error)
+             76 LOAD_NAME                8 (Any)
+             78 LOAD_NAME                6 (__annotations__)
+             80 LOAD_CONST               7 ('error')
+             82 STORE_SUBSCR
+
+ 41          84 LOAD_CONST               2 (None)
+             86 STORE_NAME              13 (params)
+             88 LOAD_NAME                8 (Any)
+             90 LOAD_NAME                6 (__annotations__)
+             92 LOAD_CONST               8 ('params')
+             94 STORE_SUBSCR
+             96 LOAD_CONST               2 (None)
+             98 RETURN_VALUE

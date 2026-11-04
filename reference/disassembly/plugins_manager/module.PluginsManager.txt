@@ -1,0 +1,368 @@
+args: ()
+consts: ['PluginsManager', '_plugins', None, '_plugins_dir', ('BasePlugin', 'AppEvent', 'HookResult', 'HookStrategy', 'PluginError', 'XposedHook', 'MenuItemData', 'MenuItemType'), True, ('handle_exceptions',), ('plugin_instance', 'method_name_or_func', 'args', 'return'), 'PluginsManager._safe_execute', ('content', 'return'), 'PluginsManager._parse_metadata', ('metadata',), 'PluginsManager._check_min_version', ('plugin_id',), 'PluginsManager._test_plugin_initialization', ('file_path', 'return'), 'PluginsManager.validate_plugin_from_file', ('file_name', 'file_path', 'return'), 'PluginsManager.load_plugin', 'PluginsManager.load_plugin_from_file', False, ('plugin_id', 'keep_entry', 'return'), 'PluginsManager.unload_plugin', ('plugin_id', 'return'), 'PluginsManager.delete_plugin', ('plugin_id', 'enabled', 'return'), 'PluginsManager.set_plugin_enabled', ('plugins_directory',), 'PluginsManager.init', 'PluginsManager.shutdown', 'PluginsManager.cleanup_plugin', 'PluginsManager.load_settings', ('plugin_id', 'key', 'default', 'return'), 'PluginsManager.get_plugin_setting', ('plugin_id', 'key', 'value'), 'PluginsManager.set_plugin_setting', ('event_type',), 'PluginsManager.execute_event', ('interested_plugin_ids', 'request_name', 'account', 'request', 'return'), 'PluginsManager.execute_pre_request_hook', ('interested_plugin_ids', 'request_name', 'account', 'response', 'error', 'return'), 'PluginsManager.execute_post_request_hook', ('interested_plugin_ids', 'update_name', 'account', 'update', 'return'), 'PluginsManager.execute_on_update_hook', ('interested_plugin_ids', 'container_name', 'account', 'updates', 'return'), 'PluginsManager.execute_on_updates_hook', ('interested_plugin_ids', 'account', 'params', 'return'), 'PluginsManager.execute_on_send_message_hook', (None,), (False,), (None,)]
+ 19           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('PluginsManager')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 20          10 BUILD_MAP                0
+             12 STORE_NAME               3 (_plugins)
+             14 LOAD_NAME                4 (Dict)
+             16 LOAD_NAME                5 (str)
+             18 LOAD_NAME                6 (BasePlugin)
+             20 BUILD_TUPLE              2
+             22 BINARY_SUBSCR
+             24 LOAD_NAME                7 (__annotations__)
+             26 LOAD_CONST               1 ('_plugins')
+             28 STORE_SUBSCR
+
+ 21          30 LOAD_CONST               2 (None)
+             32 STORE_NAME               8 (_plugins_dir)
+             34 LOAD_NAME                9 (Optional)
+             36 LOAD_NAME                5 (str)
+             38 BINARY_SUBSCR
+             40 LOAD_NAME                7 (__annotations__)
+             42 LOAD_CONST               3 ('_plugins_dir')
+             44 STORE_SUBSCR
+
+ 24          46 LOAD_NAME                6 (BasePlugin)
+
+ 25          48 LOAD_NAME               10 (AppEvent)
+
+ 26          50 LOAD_NAME               11 (HookResult)
+
+ 27          52 LOAD_NAME               12 (HookStrategy)
+
+ 28          54 LOAD_NAME               13 (PluginError)
+
+ 29          56 LOAD_NAME               14 (XposedHook)
+
+ 30          58 LOAD_NAME               15 (MenuItemData)
+
+ 31          60 LOAD_NAME               16 (MenuItemType)
+
+ 23          62 LOAD_CONST               4 (('BasePlugin', 'AppEvent', 'HookResult', 'HookStrategy', 'PluginError', 'XposedHook', 'MenuItemData', 'MenuItemType'))
+             64 BUILD_CONST_KEY_MAP      8
+             66 STORE_NAME              17 (INJECTED_MODULE_DICT)
+
+ 34          68 LOAD_NAME               18 (classmethod)
+
+ 36          70 LOAD_CONST               5 (True)
+
+ 35          72 LOAD_CONST               6 (('handle_exceptions',))
+             74 BUILD_CONST_KEY_MAP      1
+             76 LOAD_NAME                6 (BasePlugin)
+             78 LOAD_NAME               19 (Any)
+             80 LOAD_NAME               19 (Any)
+
+ 36          82 LOAD_NAME               19 (Any)
+
+ 35          84 LOAD_CONST               7 (('plugin_instance', 'method_name_or_func', 'args', 'return'))
+             86 BUILD_CONST_KEY_MAP      4
+             88 LOAD_CONST               8 (<code object _safe_execute at 0x000001C80EC9BDF0, file "plugins_manager.py", line 34>)
+             90 LOAD_CONST               9 ('PluginsManager._safe_execute')
+             92 MAKE_FUNCTION            6 (kwdefaults, annotations)
+             94 CALL_FUNCTION            1
+             96 STORE_NAME              20 (_safe_execute)
+
+ 58          98 LOAD_NAME               18 (classmethod)
+
+ 59         100 LOAD_NAME               21 (bytes)
+            102 LOAD_NAME               22 (PluginMetadata)
+            104 LOAD_CONST              10 (('content', 'return'))
+            106 BUILD_CONST_KEY_MAP      2
+            108 LOAD_CONST              11 (<code object _parse_metadata at 0x000001C80EC9E030, file "plugins_manager.py", line 58>)
+            110 LOAD_CONST              12 ('PluginsManager._parse_metadata')
+            112 MAKE_FUNCTION            4 (annotations)
+            114 CALL_FUNCTION            1
+            116 STORE_NAME              23 (_parse_metadata)
+
+ 96         118 LOAD_NAME               18 (classmethod)
+
+ 97         120 LOAD_NAME               22 (PluginMetadata)
+            122 LOAD_CONST              13 (('metadata',))
+            124 BUILD_CONST_KEY_MAP      1
+            126 LOAD_CONST              14 (<code object _check_min_version at 0x000001C80EC9E500, file "plugins_manager.py", line 96>)
+            128 LOAD_CONST              15 ('PluginsManager._check_min_version')
+            130 MAKE_FUNCTION            4 (annotations)
+            132 CALL_FUNCTION            1
+            134 STORE_NAME              24 (_check_min_version)
+
+110         136 LOAD_NAME               18 (classmethod)
+
+111         138 LOAD_NAME                5 (str)
+            140 LOAD_CONST              16 (('plugin_id',))
+            142 BUILD_CONST_KEY_MAP      1
+            144 LOAD_CONST              17 (<code object _test_plugin_initialization at 0x000001C8104D5030, file "plugins_manager.py", line 110>)
+            146 LOAD_CONST              18 ('PluginsManager._test_plugin_initialization')
+            148 MAKE_FUNCTION            4 (annotations)
+            150 CALL_FUNCTION            1
+            152 STORE_NAME              25 (_test_plugin_initialization)
+
+143         154 LOAD_NAME               18 (classmethod)
+
+144         156 LOAD_NAME                5 (str)
+            158 LOAD_NAME                4 (Dict)
+            160 LOAD_NAME                5 (str)
+            162 LOAD_NAME                5 (str)
+            164 BUILD_TUPLE              2
+            166 BINARY_SUBSCR
+            168 LOAD_CONST              19 (('file_path', 'return'))
+            170 BUILD_CONST_KEY_MAP      2
+            172 LOAD_CONST              20 (<code object validate_plugin_from_file at 0x000001C8104D52F0, file "plugins_manager.py", line 143>)
+            174 LOAD_CONST              21 ('PluginsManager.validate_plugin_from_file')
+            176 MAKE_FUNCTION            4 (annotations)
+            178 CALL_FUNCTION            1
+            180 STORE_NAME              26 (validate_plugin_from_file)
+
+179         182 LOAD_NAME               18 (classmethod)
+
+180         184 LOAD_CONST              70 ((None,))
+            186 LOAD_NAME                5 (str)
+            188 LOAD_NAME                9 (Optional)
+            190 LOAD_NAME                5 (str)
+            192 BINARY_SUBSCR
+            194 LOAD_NAME                9 (Optional)
+            196 LOAD_NAME                5 (str)
+            198 BINARY_SUBSCR
+            200 LOAD_CONST              22 (('file_name', 'file_path', 'return'))
+            202 BUILD_CONST_KEY_MAP      3
+            204 LOAD_CONST              23 (<code object load_plugin at 0x000001C8104D50E0, file "plugins_manager.py", line 179>)
+            206 LOAD_CONST              24 ('PluginsManager.load_plugin')
+            208 MAKE_FUNCTION            5 (defaults, annotations)
+            210 CALL_FUNCTION            1
+            212 STORE_NAME              27 (load_plugin)
+
+339         214 LOAD_NAME               18 (classmethod)
+
+340         216 LOAD_NAME                5 (str)
+            218 LOAD_NAME                9 (Optional)
+            220 LOAD_NAME                5 (str)
+            222 BINARY_SUBSCR
+            224 LOAD_CONST              19 (('file_path', 'return'))
+            226 BUILD_CONST_KEY_MAP      2
+            228 LOAD_CONST              25 (<code object load_plugin_from_file at 0x000001C8104D53A0, file "plugins_manager.py", line 339>)
+            230 LOAD_CONST              26 ('PluginsManager.load_plugin_from_file')
+            232 MAKE_FUNCTION            4 (annotations)
+            234 CALL_FUNCTION            1
+            236 STORE_NAME              28 (load_plugin_from_file)
+
+441         238 LOAD_NAME               18 (classmethod)
+
+442         240 LOAD_CONST              71 ((False,))
+            242 LOAD_NAME                5 (str)
+            244 LOAD_NAME               29 (bool)
+            246 LOAD_NAME               29 (bool)
+            248 LOAD_CONST              28 (('plugin_id', 'keep_entry', 'return'))
+            250 BUILD_CONST_KEY_MAP      3
+            252 LOAD_CONST              29 (<code object unload_plugin at 0x000001C8104D5190, file "plugins_manager.py", line 441>)
+            254 LOAD_CONST              30 ('PluginsManager.unload_plugin')
+            256 MAKE_FUNCTION            5 (defaults, annotations)
+            258 CALL_FUNCTION            1
+            260 STORE_NAME              30 (unload_plugin)
+
+470         262 LOAD_NAME               18 (classmethod)
+
+471         264 LOAD_NAME                5 (str)
+            266 LOAD_NAME               29 (bool)
+            268 LOAD_CONST              31 (('plugin_id', 'return'))
+            270 BUILD_CONST_KEY_MAP      2
+            272 LOAD_CONST              32 (<code object delete_plugin at 0x000001C8104D5500, file "plugins_manager.py", line 470>)
+            274 LOAD_CONST              33 ('PluginsManager.delete_plugin')
+            276 MAKE_FUNCTION            4 (annotations)
+            278 CALL_FUNCTION            1
+            280 STORE_NAME              31 (delete_plugin)
+
+501         282 LOAD_NAME               18 (classmethod)
+
+502         284 LOAD_NAME                5 (str)
+            286 LOAD_NAME               29 (bool)
+            288 LOAD_NAME               29 (bool)
+            290 LOAD_CONST              34 (('plugin_id', 'enabled', 'return'))
+            292 BUILD_CONST_KEY_MAP      3
+            294 LOAD_CONST              35 (<code object set_plugin_enabled at 0x000001C8104D5450, file "plugins_manager.py", line 501>)
+            296 LOAD_CONST              36 ('PluginsManager.set_plugin_enabled')
+            298 MAKE_FUNCTION            4 (annotations)
+            300 CALL_FUNCTION            1
+            302 STORE_NAME              32 (set_plugin_enabled)
+
+571         304 LOAD_NAME               18 (classmethod)
+
+572         306 LOAD_NAME                5 (str)
+            308 LOAD_CONST              37 (('plugins_directory',))
+            310 BUILD_CONST_KEY_MAP      1
+            312 LOAD_CONST              38 (<code object init at 0x000001C8104D5710, file "plugins_manager.py", line 571>)
+            314 LOAD_CONST              39 ('PluginsManager.init')
+            316 MAKE_FUNCTION            4 (annotations)
+            318 CALL_FUNCTION            1
+            320 STORE_NAME              33 (init)
+
+605         322 LOAD_NAME               18 (classmethod)
+
+606         324 LOAD_CONST              40 (<code object shutdown at 0x000001C8104D5920, file "plugins_manager.py", line 605>)
+            326 LOAD_CONST              41 ('PluginsManager.shutdown')
+            328 MAKE_FUNCTION            0
+            330 CALL_FUNCTION            1
+            332 STORE_NAME              34 (shutdown)
+
+628         334 LOAD_NAME               18 (classmethod)
+
+629         336 LOAD_NAME                5 (str)
+            338 LOAD_CONST              16 (('plugin_id',))
+            340 BUILD_CONST_KEY_MAP      1
+            342 LOAD_CONST              42 (<code object cleanup_plugin at 0x000001C8104D5870, file "plugins_manager.py", line 628>)
+            344 LOAD_CONST              43 ('PluginsManager.cleanup_plugin')
+            346 MAKE_FUNCTION            4 (annotations)
+            348 CALL_FUNCTION            1
+            350 STORE_NAME              35 (cleanup_plugin)
+
+640         352 LOAD_NAME               18 (classmethod)
+
+641         354 LOAD_NAME                5 (str)
+            356 LOAD_NAME                9 (Optional)
+            358 LOAD_NAME               36 (List)
+            360 LOAD_NAME               19 (Any)
+            362 BINARY_SUBSCR
+            364 BINARY_SUBSCR
+            366 LOAD_CONST              31 (('plugin_id', 'return'))
+            368 BUILD_CONST_KEY_MAP      2
+            370 LOAD_CONST              44 (<code object load_settings at 0x000001C8104D5A80, file "plugins_manager.py", line 640>)
+            372 LOAD_CONST              45 ('PluginsManager.load_settings')
+            374 MAKE_FUNCTION            4 (annotations)
+            376 CALL_FUNCTION            1
+            378 STORE_NAME              37 (load_settings)
+
+662         380 LOAD_NAME               18 (classmethod)
+
+663         382 LOAD_CONST              72 ((None,))
+            384 LOAD_NAME                5 (str)
+            386 LOAD_NAME                5 (str)
+            388 LOAD_NAME               19 (Any)
+            390 LOAD_NAME               19 (Any)
+            392 LOAD_CONST              46 (('plugin_id', 'key', 'default', 'return'))
+            394 BUILD_CONST_KEY_MAP      4
+            396 LOAD_CONST              47 (<code object get_plugin_setting at 0x000001C8104D5B30, file "plugins_manager.py", line 662>)
+            398 LOAD_CONST              48 ('PluginsManager.get_plugin_setting')
+            400 MAKE_FUNCTION            5 (defaults, annotations)
+            402 CALL_FUNCTION            1
+            404 STORE_NAME              38 (get_plugin_setting)
+
+677         406 LOAD_NAME               18 (classmethod)
+
+678         408 LOAD_NAME                5 (str)
+            410 LOAD_NAME                5 (str)
+            412 LOAD_NAME               19 (Any)
+            414 LOAD_CONST              49 (('plugin_id', 'key', 'value'))
+            416 BUILD_CONST_KEY_MAP      3
+            418 LOAD_CONST              50 (<code object set_plugin_setting at 0x000001C8104D5BE0, file "plugins_manager.py", line 677>)
+            420 LOAD_CONST              51 ('PluginsManager.set_plugin_setting')
+            422 MAKE_FUNCTION            4 (annotations)
+            424 CALL_FUNCTION            1
+            426 STORE_NAME              39 (set_plugin_setting)
+
+691         428 LOAD_NAME               18 (classmethod)
+
+692         430 LOAD_NAME                5 (str)
+            432 LOAD_CONST              52 (('event_type',))
+            434 BUILD_CONST_KEY_MAP      1
+            436 LOAD_CONST              53 (<code object execute_event at 0x000001C8104D5C90, file "plugins_manager.py", line 691>)
+            438 LOAD_CONST              54 ('PluginsManager.execute_event')
+            440 MAKE_FUNCTION            4 (annotations)
+            442 CALL_FUNCTION            1
+            444 STORE_NAME              40 (execute_event)
+
+698         446 LOAD_NAME               18 (classmethod)
+
+699         448 LOAD_NAME               36 (List)
+            450 LOAD_NAME                5 (str)
+            452 BINARY_SUBSCR
+            454 LOAD_NAME                5 (str)
+            456 LOAD_NAME               41 (int)
+
+700         458 LOAD_NAME               19 (Any)
+            460 LOAD_NAME               11 (HookResult)
+
+699         462 LOAD_CONST              55 (('interested_plugin_ids', 'request_name', 'account', 'request', 'return'))
+            464 BUILD_CONST_KEY_MAP      5
+            466 LOAD_CONST              56 (<code object execute_pre_request_hook at 0x000001C8104D5EA0, file "plugins_manager.py", line 698>)
+            468 LOAD_CONST              57 ('PluginsManager.execute_pre_request_hook')
+            470 MAKE_FUNCTION            4 (annotations)
+            472 CALL_FUNCTION            1
+            474 STORE_NAME              42 (execute_pre_request_hook)
+
+725         476 LOAD_NAME               18 (classmethod)
+
+726         478 LOAD_NAME               36 (List)
+            480 LOAD_NAME                5 (str)
+            482 BINARY_SUBSCR
+            484 LOAD_NAME                5 (str)
+            486 LOAD_NAME               41 (int)
+            488 LOAD_NAME               19 (Any)
+
+727         490 LOAD_NAME               19 (Any)
+            492 LOAD_NAME               11 (HookResult)
+
+726         494 LOAD_CONST              58 (('interested_plugin_ids', 'request_name', 'account', 'response', 'error', 'return'))
+            496 BUILD_CONST_KEY_MAP      6
+            498 LOAD_CONST              59 (<code object execute_post_request_hook at 0x000001C8103617C0, file "plugins_manager.py", line 725>)
+            500 LOAD_CONST              60 ('PluginsManager.execute_post_request_hook')
+            502 MAKE_FUNCTION            4 (annotations)
+            504 CALL_FUNCTION            1
+            506 STORE_NAME              43 (execute_post_request_hook)
+
+756         508 LOAD_NAME               18 (classmethod)
+
+757         510 LOAD_NAME               36 (List)
+            512 LOAD_NAME                5 (str)
+            514 BINARY_SUBSCR
+            516 LOAD_NAME                5 (str)
+            518 LOAD_NAME               41 (int)
+
+758         520 LOAD_NAME               19 (Any)
+            522 LOAD_NAME               11 (HookResult)
+
+757         524 LOAD_CONST              61 (('interested_plugin_ids', 'update_name', 'account', 'update', 'return'))
+            526 BUILD_CONST_KEY_MAP      5
+            528 LOAD_CONST              62 (<code object execute_on_update_hook at 0x000001C810361BE0, file "plugins_manager.py", line 756>)
+            530 LOAD_CONST              63 ('PluginsManager.execute_on_update_hook')
+            532 MAKE_FUNCTION            4 (annotations)
+            534 CALL_FUNCTION            1
+            536 STORE_NAME              44 (execute_on_update_hook)
+
+785         538 LOAD_NAME               18 (classmethod)
+
+786         540 LOAD_NAME               36 (List)
+            542 LOAD_NAME                5 (str)
+            544 BINARY_SUBSCR
+            546 LOAD_NAME                5 (str)
+            548 LOAD_NAME               41 (int)
+
+787         550 LOAD_NAME               19 (Any)
+            552 LOAD_NAME               11 (HookResult)
+
+786         554 LOAD_CONST              64 (('interested_plugin_ids', 'container_name', 'account', 'updates', 'return'))
+            556 BUILD_CONST_KEY_MAP      5
+            558 LOAD_CONST              65 (<code object execute_on_updates_hook at 0x000001C810355660, file "plugins_manager.py", line 785>)
+            560 LOAD_CONST              66 ('PluginsManager.execute_on_updates_hook')
+            562 MAKE_FUNCTION            4 (annotations)
+            564 CALL_FUNCTION            1
+            566 STORE_NAME              45 (execute_on_updates_hook)
+
+814         568 LOAD_NAME               18 (classmethod)
+
+815         570 LOAD_NAME               36 (List)
+            572 LOAD_NAME                5 (str)
+            574 BINARY_SUBSCR
+            576 LOAD_NAME               41 (int)
+            578 LOAD_NAME               19 (Any)
+            580 LOAD_NAME               11 (HookResult)
+            582 LOAD_CONST              67 (('interested_plugin_ids', 'account', 'params', 'return'))
+            584 BUILD_CONST_KEY_MAP      4
+            586 LOAD_CONST              68 (<code object execute_on_send_message_hook at 0x000001C810355710, file "plugins_manager.py", line 814>)
+            588 LOAD_CONST              69 ('PluginsManager.execute_on_send_message_hook')
+            590 MAKE_FUNCTION            4 (annotations)
+            592 CALL_FUNCTION            1
+            594 STORE_NAME              46 (execute_on_send_message_hook)
+            596 LOAD_CONST               2 (None)
+            598 RETURN_VALUE

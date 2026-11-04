@@ -1,0 +1,83 @@
+args: ('queue_name',)
+consts: [None, True, "Error getting queue '", "': "]
+ 24           0 SETUP_FINALLY           74 (to 76)
+
+ 25           2 LOAD_GLOBAL              0 (Utilities)
+              4 LOAD_METHOD              1 (getClass)
+              6 CALL_METHOD              0
+              8 LOAD_METHOD              2 (getField)
+             10 LOAD_FAST                0 (queue_name)
+             12 CALL_METHOD              1
+             14 STORE_FAST               1 (field)
+
+ 26          16 LOAD_FAST                1 (field)
+             18 LOAD_METHOD              3 (setAccessible)
+             20 LOAD_CONST               1 (True)
+             22 CALL_METHOD              1
+             24 POP_TOP
+
+ 27          26 LOAD_FAST                1 (field)
+             28 LOAD_METHOD              4 (get)
+             30 LOAD_CONST               0 (None)
+             32 CALL_METHOD              1
+             34 STORE_FAST               2 (queue_instance)
+
+ 29          36 LOAD_FAST                2 (queue_instance)
+             38 LOAD_CONST               0 (None)
+             40 COMPARE_OP               8 (is)
+             42 POP_JUMP_IF_FALSE       50
+
+ 30          44 POP_BLOCK
+             46 LOAD_CONST               0 (None)
+             48 RETURN_VALUE
+
+ 32     >>   50 LOAD_GLOBAL              5 (isinstance)
+             52 LOAD_FAST                2 (queue_instance)
+             54 LOAD_GLOBAL              6 (DispatchQueue)
+             56 CALL_FUNCTION            2
+             58 POP_JUMP_IF_FALSE       66
+
+ 33          60 LOAD_FAST                2 (queue_instance)
+             62 POP_BLOCK
+             64 RETURN_VALUE
+
+ 35     >>   66 POP_BLOCK
+             68 LOAD_CONST               0 (None)
+             70 RETURN_VALUE
+             72 POP_BLOCK
+             74 JUMP_FORWARD            60 (to 136)
+
+ 37     >>   76 DUP_TOP
+             78 LOAD_GLOBAL              7 (Exception)
+             80 COMPARE_OP              10 (exception match)
+             82 POP_JUMP_IF_FALSE      134
+             84 POP_TOP
+             86 STORE_FAST               3 (e)
+             88 POP_TOP
+             90 SETUP_FINALLY           30 (to 122)
+
+ 38          92 LOAD_GLOBAL              8 (log)
+             94 LOAD_CONST               2 ("Error getting queue '")
+             96 LOAD_FAST                0 (queue_name)
+             98 FORMAT_VALUE             0
+            100 LOAD_CONST               3 ("': ")
+            102 LOAD_FAST                3 (e)
+            104 FORMAT_VALUE             0
+            106 BUILD_STRING             4
+            108 CALL_FUNCTION            1
+            110 POP_TOP
+
+ 39         112 POP_BLOCK
+            114 POP_EXCEPT
+            116 CALL_FINALLY             4 (to 122)
+            118 LOAD_CONST               0 (None)
+            120 RETURN_VALUE
+        >>  122 LOAD_CONST               0 (None)
+            124 STORE_FAST               3 (e)
+            126 DELETE_FAST              3 (e)
+            128 END_FINALLY
+            130 POP_EXCEPT
+            132 JUMP_FORWARD             2 (to 136)
+        >>  134 END_FINALLY
+        >>  136 LOAD_CONST               0 (None)
+            138 RETURN_VALUE

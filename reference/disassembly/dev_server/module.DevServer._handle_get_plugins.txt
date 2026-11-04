@@ -1,0 +1,42 @@
+args: ('cls', 'command')
+consts: [None, ('name', 'description', 'author', 'version', 'error', 'enabled')]
+223           0 BUILD_MAP                0
+              2 STORE_FAST               2 (result)
+
+224           4 LOAD_GLOBAL              0 (PluginsManager)
+              6 LOAD_ATTR                1 (_plugins)
+              8 LOAD_METHOD              2 (items)
+             10 CALL_METHOD              0
+             12 GET_ITER
+        >>   14 FOR_ITER                42 (to 58)
+             16 UNPACK_SEQUENCE          2
+             18 STORE_FAST               3 (plugin_id)
+             20 STORE_FAST               4 (plugin)
+
+226          22 LOAD_FAST                4 (plugin)
+             24 LOAD_ATTR                3 (name)
+
+227          26 LOAD_FAST                4 (plugin)
+             28 LOAD_ATTR                4 (description)
+
+228          30 LOAD_FAST                4 (plugin)
+             32 LOAD_ATTR                5 (author)
+
+229          34 LOAD_FAST                4 (plugin)
+             36 LOAD_ATTR                6 (version)
+
+230          38 LOAD_FAST                4 (plugin)
+             40 LOAD_ATTR                7 (error_message)
+
+231          42 LOAD_FAST                4 (plugin)
+             44 LOAD_ATTR                8 (enabled)
+
+225          46 LOAD_CONST               1 (('name', 'description', 'author', 'version', 'error', 'enabled'))
+             48 BUILD_CONST_KEY_MAP      6
+             50 LOAD_FAST                2 (result)
+             52 LOAD_FAST                3 (plugin_id)
+             54 STORE_SUBSCR
+             56 JUMP_ABSOLUTE           14
+
+234     >>   58 LOAD_FAST                2 (result)
+             60 RETURN_VALUE

@@ -1,0 +1,372 @@
+args: ()
+consts: ['DevServer', '127.0.0.1', 42690, 600, 4096, 'debugger', 'pydevd-pycharm.egg', None, '_server_thread', '_server_socket', False, ('host', 'port', 'return'), 'DevServer.start_server', ('return',), 'DevServer.stop_server', ('host', 'port'), 'DevServer._server_thread_function', ('client_socket',), 'DevServer._handle_client', ('buffer', 'client_socket', 'return'), 'DevServer._process_buffer', ('command', 'client_socket'), 'DevServer._process_command', ('command',), 'DevServer._handle_get_plugins', 'DevServer._handle_enable_plugin', 'DevServer._handle_disable_plugin', 'DevServer._handle_reload_plugin', 'DevServer._handle_write_plugin', 'DevServer._handle_remove_plugin', 'DevServer._handle_start_debugger', 'DevServer._handle_stop_debugger', 'DevServer._handle_ping', ('plugin_id_from_command',), 'DevServer._reload_plugin', ('host', 'port', 'platform', 'return'), 'DevServer.setup_remote_debugging', ('platform', 'return'), 'DevServer.stop_remote_debugging', 'DevServer._setup_pycharm_remote_debugger', 'DevServer._setup_vscode_remote_debugger', 'DevServer._stop_pycharm_remote_debugging', 'DevServer._stop_vscode_remote_debugger', (None, None)]
+ 46           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('DevServer')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 47          10 LOAD_CONST               1 ('127.0.0.1')
+             12 STORE_NAME               3 (DEFAULT_HOST)
+
+ 48          14 LOAD_CONST               2 (42690)
+             16 STORE_NAME               4 (DEFAULT_PORT)
+
+ 49          18 LOAD_CONST               3 (600)
+             20 STORE_NAME               5 (SOCKET_TIMEOUT)
+
+ 50          22 LOAD_CONST               4 (4096)
+             24 STORE_NAME               6 (BUFFER_SIZE)
+
+ 52          26 LOAD_NAME                7 (os)
+             28 LOAD_ATTR                8 (path)
+             30 LOAD_METHOD              9 (join)
+
+ 53          32 LOAD_NAME               10 (FileLoader)
+             34 LOAD_METHOD             11 (getDirectory)
+             36 LOAD_NAME               10 (FileLoader)
+             38 LOAD_ATTR               12 (MEDIA_DIR_FILES)
+             40 CALL_METHOD              1
+             42 LOAD_METHOD             13 (getAbsolutePath)
+             44 CALL_METHOD              0
+
+ 54          46 LOAD_CONST               5 ('debugger')
+
+ 55          48 LOAD_CONST               6 ('pydevd-pycharm.egg')
+
+ 52          50 CALL_METHOD              3
+             52 STORE_NAME              14 (PYCHARM_DEBUGGER_DIR)
+
+ 58          54 LOAD_CONST               7 (None)
+             56 STORE_NAME              15 (_server_thread)
+             58 LOAD_NAME               16 (Optional)
+             60 LOAD_NAME               17 (threading)
+             62 LOAD_ATTR               18 (Thread)
+             64 BINARY_SUBSCR
+             66 LOAD_NAME               19 (__annotations__)
+             68 LOAD_CONST               8 ('_server_thread')
+             70 STORE_SUBSCR
+
+ 59          72 LOAD_CONST               7 (None)
+             74 STORE_NAME              20 (_server_socket)
+             76 LOAD_NAME               16 (Optional)
+             78 LOAD_NAME               21 (socket)
+             80 LOAD_ATTR               21 (socket)
+             82 BINARY_SUBSCR
+             84 LOAD_NAME               19 (__annotations__)
+             86 LOAD_CONST               9 ('_server_socket')
+             88 STORE_SUBSCR
+
+ 60          90 LOAD_CONST              10 (False)
+             92 STORE_NAME              22 (_is_running)
+
+ 61          94 LOAD_CONST              10 (False)
+             96 STORE_NAME              23 (_active_debugging)
+
+ 62          98 LOAD_CONST               7 (None)
+            100 STORE_NAME              24 (_active_platform)
+
+ 64         102 LOAD_NAME               25 (classmethod)
+
+ 65         104 LOAD_CONST              65 ((None, None))
+            106 LOAD_NAME               26 (str)
+            108 LOAD_NAME               27 (int)
+            110 LOAD_NAME               17 (threading)
+            112 LOAD_ATTR               18 (Thread)
+            114 LOAD_CONST              11 (('host', 'port', 'return'))
+            116 BUILD_CONST_KEY_MAP      3
+            118 LOAD_CONST              12 (<code object start_server at 0x000001C8104C7A80, file "dev_server.py", line 64>)
+            120 LOAD_CONST              13 ('DevServer.start_server')
+            122 MAKE_FUNCTION            5 (defaults, annotations)
+            124 CALL_FUNCTION            1
+            126 STORE_NAME              28 (start_server)
+
+ 84         128 LOAD_NAME               25 (classmethod)
+
+ 85         130 LOAD_NAME               29 (bool)
+            132 LOAD_CONST              14 (('return',))
+            134 BUILD_CONST_KEY_MAP      1
+            136 LOAD_CONST              15 (<code object stop_server at 0x000001C8104C7BE0, file "dev_server.py", line 84>)
+            138 LOAD_CONST              16 ('DevServer.stop_server')
+            140 MAKE_FUNCTION            4 (annotations)
+            142 CALL_FUNCTION            1
+            144 STORE_NAME              30 (stop_server)
+
+111         146 LOAD_NAME               25 (classmethod)
+
+112         148 LOAD_NAME               26 (str)
+            150 LOAD_NAME               27 (int)
+            152 LOAD_CONST              17 (('host', 'port'))
+            154 BUILD_CONST_KEY_MAP      2
+            156 LOAD_CONST              18 (<code object _server_thread_function at 0x000001C8104C7C90, file "dev_server.py", line 111>)
+            158 LOAD_CONST              19 ('DevServer._server_thread_function')
+            160 MAKE_FUNCTION            4 (annotations)
+            162 CALL_FUNCTION            1
+            164 STORE_NAME              31 (_server_thread_function)
+
+143         166 LOAD_NAME               25 (classmethod)
+
+144         168 LOAD_NAME               21 (socket)
+            170 LOAD_ATTR               21 (socket)
+            172 LOAD_CONST              20 (('client_socket',))
+            174 BUILD_CONST_KEY_MAP      1
+            176 LOAD_CONST              21 (<code object _handle_client at 0x000001C8104C7F50, file "dev_server.py", line 143>)
+            178 LOAD_CONST              22 ('DevServer._handle_client')
+            180 MAKE_FUNCTION            4 (annotations)
+            182 CALL_FUNCTION            1
+            184 STORE_NAME              32 (_handle_client)
+
+166         186 LOAD_NAME               25 (classmethod)
+
+167         188 LOAD_NAME               33 (bytes)
+            190 LOAD_NAME               21 (socket)
+            192 LOAD_ATTR               21 (socket)
+            194 LOAD_NAME               33 (bytes)
+            196 LOAD_CONST              23 (('buffer', 'client_socket', 'return'))
+            198 BUILD_CONST_KEY_MAP      3
+            200 LOAD_CONST              24 (<code object _process_buffer at 0x000001C8104C7DF0, file "dev_server.py", line 166>)
+            202 LOAD_CONST              25 ('DevServer._process_buffer')
+            204 MAKE_FUNCTION            4 (annotations)
+            206 CALL_FUNCTION            1
+            208 STORE_NAME              34 (_process_buffer)
+
+187         210 LOAD_NAME               25 (classmethod)
+
+188         212 LOAD_NAME               35 (Dict)
+            214 LOAD_NAME               26 (str)
+            216 LOAD_NAME               36 (Any)
+            218 BUILD_TUPLE              2
+            220 BINARY_SUBSCR
+            222 LOAD_NAME               21 (socket)
+            224 LOAD_ATTR               21 (socket)
+            226 LOAD_CONST              26 (('command', 'client_socket'))
+            228 BUILD_CONST_KEY_MAP      2
+            230 LOAD_CONST              27 (<code object _process_command at 0x000001C8104C7EA0, file "dev_server.py", line 187>)
+            232 LOAD_CONST              28 ('DevServer._process_command')
+            234 MAKE_FUNCTION            4 (annotations)
+            236 CALL_FUNCTION            1
+            238 STORE_NAME              37 (_process_command)
+
+221         240 LOAD_NAME               25 (classmethod)
+
+222         242 LOAD_NAME               35 (Dict)
+            244 LOAD_NAME               26 (str)
+            246 LOAD_NAME               36 (Any)
+            248 BUILD_TUPLE              2
+            250 BINARY_SUBSCR
+            252 LOAD_CONST              29 (('command',))
+            254 BUILD_CONST_KEY_MAP      1
+            256 LOAD_CONST              30 (<code object _handle_get_plugins at 0x000001C8104D5030, file "dev_server.py", line 221>)
+            258 LOAD_CONST              31 ('DevServer._handle_get_plugins')
+            260 MAKE_FUNCTION            4 (annotations)
+            262 CALL_FUNCTION            1
+            264 STORE_NAME              38 (_handle_get_plugins)
+
+236         266 LOAD_NAME               25 (classmethod)
+
+237         268 LOAD_NAME               35 (Dict)
+            270 LOAD_NAME               26 (str)
+            272 LOAD_NAME               36 (Any)
+            274 BUILD_TUPLE              2
+            276 BINARY_SUBSCR
+            278 LOAD_CONST              29 (('command',))
+            280 BUILD_CONST_KEY_MAP      1
+            282 LOAD_CONST              32 (<code object _handle_enable_plugin at 0x000001C8104D52F0, file "dev_server.py", line 236>)
+            284 LOAD_CONST              33 ('DevServer._handle_enable_plugin')
+            286 MAKE_FUNCTION            4 (annotations)
+            288 CALL_FUNCTION            1
+            290 STORE_NAME              39 (_handle_enable_plugin)
+
+255         292 LOAD_NAME               25 (classmethod)
+
+256         294 LOAD_NAME               35 (Dict)
+            296 LOAD_NAME               26 (str)
+            298 LOAD_NAME               36 (Any)
+            300 BUILD_TUPLE              2
+            302 BINARY_SUBSCR
+            304 LOAD_CONST              29 (('command',))
+            306 BUILD_CONST_KEY_MAP      1
+            308 LOAD_CONST              34 (<code object _handle_disable_plugin at 0x000001C8104D53A0, file "dev_server.py", line 255>)
+            310 LOAD_CONST              35 ('DevServer._handle_disable_plugin')
+            312 MAKE_FUNCTION            4 (annotations)
+            314 CALL_FUNCTION            1
+            316 STORE_NAME              40 (_handle_disable_plugin)
+
+274         318 LOAD_NAME               25 (classmethod)
+
+275         320 LOAD_NAME               35 (Dict)
+            322 LOAD_NAME               26 (str)
+            324 LOAD_NAME               36 (Any)
+            326 BUILD_TUPLE              2
+            328 BINARY_SUBSCR
+            330 LOAD_CONST              29 (('command',))
+            332 BUILD_CONST_KEY_MAP      1
+            334 LOAD_CONST              36 (<code object _handle_reload_plugin at 0x000001C8104D5500, file "dev_server.py", line 274>)
+            336 LOAD_CONST              37 ('DevServer._handle_reload_plugin')
+            338 MAKE_FUNCTION            4 (annotations)
+            340 CALL_FUNCTION            1
+            342 STORE_NAME              41 (_handle_reload_plugin)
+
+289         344 LOAD_NAME               25 (classmethod)
+
+290         346 LOAD_NAME               35 (Dict)
+            348 LOAD_NAME               26 (str)
+            350 LOAD_NAME               36 (Any)
+            352 BUILD_TUPLE              2
+            354 BINARY_SUBSCR
+            356 LOAD_CONST              29 (('command',))
+            358 BUILD_CONST_KEY_MAP      1
+            360 LOAD_CONST              38 (<code object _handle_write_plugin at 0x000001C8104D5660, file "dev_server.py", line 289>)
+            362 LOAD_CONST              39 ('DevServer._handle_write_plugin')
+            364 MAKE_FUNCTION            4 (annotations)
+            366 CALL_FUNCTION            1
+            368 STORE_NAME              42 (_handle_write_plugin)
+
+330         370 LOAD_NAME               25 (classmethod)
+
+331         372 LOAD_NAME               35 (Dict)
+            374 LOAD_NAME               26 (str)
+            376 LOAD_NAME               36 (Any)
+            378 BUILD_TUPLE              2
+            380 BINARY_SUBSCR
+            382 LOAD_CONST              29 (('command',))
+            384 BUILD_CONST_KEY_MAP      1
+            386 LOAD_CONST              40 (<code object _handle_remove_plugin at 0x000001C8104D57C0, file "dev_server.py", line 330>)
+            388 LOAD_CONST              41 ('DevServer._handle_remove_plugin')
+            390 MAKE_FUNCTION            4 (annotations)
+            392 CALL_FUNCTION            1
+            394 STORE_NAME              43 (_handle_remove_plugin)
+
+347         396 LOAD_NAME               25 (classmethod)
+
+348         398 LOAD_NAME               35 (Dict)
+            400 LOAD_NAME               26 (str)
+            402 LOAD_NAME               36 (Any)
+            404 BUILD_TUPLE              2
+            406 BINARY_SUBSCR
+            408 LOAD_CONST              29 (('command',))
+            410 BUILD_CONST_KEY_MAP      1
+            412 LOAD_CONST              42 (<code object _handle_start_debugger at 0x000001C8104D5920, file "dev_server.py", line 347>)
+            414 LOAD_CONST              43 ('DevServer._handle_start_debugger')
+            416 MAKE_FUNCTION            4 (annotations)
+            418 CALL_FUNCTION            1
+            420 STORE_NAME              44 (_handle_start_debugger)
+
+379         422 LOAD_NAME               25 (classmethod)
+
+380         424 LOAD_NAME               35 (Dict)
+            426 LOAD_NAME               26 (str)
+            428 LOAD_NAME               36 (Any)
+            430 BUILD_TUPLE              2
+            432 BINARY_SUBSCR
+            434 LOAD_CONST              29 (('command',))
+            436 BUILD_CONST_KEY_MAP      1
+            438 LOAD_CONST              44 (<code object _handle_stop_debugger at 0x000001C8104D5A80, file "dev_server.py", line 379>)
+            440 LOAD_CONST              45 ('DevServer._handle_stop_debugger')
+            442 MAKE_FUNCTION            4 (annotations)
+            444 CALL_FUNCTION            1
+            446 STORE_NAME              45 (_handle_stop_debugger)
+
+404         448 LOAD_NAME               25 (classmethod)
+
+405         450 LOAD_NAME               35 (Dict)
+            452 LOAD_NAME               26 (str)
+            454 LOAD_NAME               36 (Any)
+            456 BUILD_TUPLE              2
+            458 BINARY_SUBSCR
+            460 LOAD_CONST              29 (('command',))
+            462 BUILD_CONST_KEY_MAP      1
+            464 LOAD_CONST              46 (<code object _handle_ping at 0x000001C8104D5B30, file "dev_server.py", line 404>)
+            466 LOAD_CONST              47 ('DevServer._handle_ping')
+            468 MAKE_FUNCTION            4 (annotations)
+            470 CALL_FUNCTION            1
+            472 STORE_NAME              46 (_handle_ping)
+
+409         474 LOAD_NAME               25 (classmethod)
+
+410         476 LOAD_NAME               26 (str)
+            478 LOAD_CONST              48 (('plugin_id_from_command',))
+            480 BUILD_CONST_KEY_MAP      1
+            482 LOAD_CONST              49 (<code object _reload_plugin at 0x000001C8104D5D40, file "dev_server.py", line 409>)
+            484 LOAD_CONST              50 ('DevServer._reload_plugin')
+            486 MAKE_FUNCTION            4 (annotations)
+            488 CALL_FUNCTION            1
+            490 STORE_NAME              47 (_reload_plugin)
+
+444         492 LOAD_NAME               25 (classmethod)
+
+446         494 LOAD_NAME               26 (str)
+            496 LOAD_NAME               27 (int)
+            498 LOAD_NAME               48 (DebuggerPlatform)
+
+447         500 LOAD_NAME               29 (bool)
+
+445         502 LOAD_CONST              51 (('host', 'port', 'platform', 'return'))
+            504 BUILD_CONST_KEY_MAP      4
+            506 LOAD_CONST              52 (<code object setup_remote_debugging at 0x000001C8104D5DF0, file "dev_server.py", line 444>)
+            508 LOAD_CONST              53 ('DevServer.setup_remote_debugging')
+            510 MAKE_FUNCTION            4 (annotations)
+            512 CALL_FUNCTION            1
+            514 STORE_NAME              49 (setup_remote_debugging)
+
+462         516 LOAD_NAME               25 (classmethod)
+
+463         518 LOAD_NAME               48 (DebuggerPlatform)
+            520 LOAD_NAME               29 (bool)
+            522 LOAD_CONST              54 (('platform', 'return'))
+            524 BUILD_CONST_KEY_MAP      2
+            526 LOAD_CONST              55 (<code object stop_remote_debugging at 0x000001C8104D5EA0, file "dev_server.py", line 462>)
+            528 LOAD_CONST              56 ('DevServer.stop_remote_debugging')
+            530 MAKE_FUNCTION            4 (annotations)
+            532 CALL_FUNCTION            1
+            534 STORE_NAME              50 (stop_remote_debugging)
+
+478         536 LOAD_NAME               25 (classmethod)
+
+479         538 LOAD_NAME               26 (str)
+            540 LOAD_NAME               27 (int)
+            542 LOAD_NAME               29 (bool)
+            544 LOAD_CONST              11 (('host', 'port', 'return'))
+            546 BUILD_CONST_KEY_MAP      3
+            548 LOAD_CONST              57 (<code object _setup_pycharm_remote_debugger at 0x000001C8104D5F50, file "dev_server.py", line 478>)
+            550 LOAD_CONST              58 ('DevServer._setup_pycharm_remote_debugger')
+            552 MAKE_FUNCTION            4 (annotations)
+            554 CALL_FUNCTION            1
+            556 STORE_NAME              51 (_setup_pycharm_remote_debugger)
+
+501         558 LOAD_NAME               25 (classmethod)
+
+502         560 LOAD_NAME               26 (str)
+            562 LOAD_NAME               27 (int)
+            564 LOAD_NAME               29 (bool)
+            566 LOAD_CONST              11 (('host', 'port', 'return'))
+            568 BUILD_CONST_KEY_MAP      3
+            570 LOAD_CONST              59 (<code object _setup_vscode_remote_debugger at 0x000001C8104DD240, file "dev_server.py", line 501>)
+            572 LOAD_CONST              60 ('DevServer._setup_vscode_remote_debugger')
+            574 MAKE_FUNCTION            4 (annotations)
+            576 CALL_FUNCTION            1
+            578 STORE_NAME              52 (_setup_vscode_remote_debugger)
+
+517         580 LOAD_NAME               25 (classmethod)
+
+518         582 LOAD_NAME               29 (bool)
+            584 LOAD_CONST              14 (('return',))
+            586 BUILD_CONST_KEY_MAP      1
+            588 LOAD_CONST              61 (<code object _stop_pycharm_remote_debugging at 0x000001C8104DD190, file "dev_server.py", line 517>)
+            590 LOAD_CONST              62 ('DevServer._stop_pycharm_remote_debugging')
+            592 MAKE_FUNCTION            4 (annotations)
+            594 CALL_FUNCTION            1
+            596 STORE_NAME              53 (_stop_pycharm_remote_debugging)
+
+533         598 LOAD_NAME               25 (classmethod)
+
+534         600 LOAD_NAME               29 (bool)
+            602 LOAD_CONST              14 (('return',))
+            604 BUILD_CONST_KEY_MAP      1
+            606 LOAD_CONST              63 (<code object _stop_vscode_remote_debugger at 0x000001C8104DD0E0, file "dev_server.py", line 533>)
+            608 LOAD_CONST              64 ('DevServer._stop_vscode_remote_debugger')
+            610 MAKE_FUNCTION            4 (annotations)
+            612 CALL_FUNCTION            1
+            614 STORE_NAME              54 (_stop_vscode_remote_debugger)
+            616 LOAD_CONST               7 (None)
+            618 RETURN_VALUE

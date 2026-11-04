@@ -1,0 +1,5 @@
+args: ('self',)
+consts: ['Returns the underlying Java AlertDialog instance, if created.']
+247           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (_alert_dialog)
+              4 RETURN_VALUE

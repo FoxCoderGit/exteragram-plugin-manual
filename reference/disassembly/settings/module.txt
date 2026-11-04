@@ -1,0 +1,103 @@
+args: ()
+consts: [0, ('dataclass', 'field'), ('List', 'Callable', 'Any'), ('View',), ('PluginsConstants',), 'Switch', 'Selector', 'Input', 'Text', 'Header', 'Divider', None]
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('dataclass', 'field'))
+              4 IMPORT_NAME              0 (dataclasses)
+              6 IMPORT_FROM              1 (dataclass)
+              8 STORE_NAME               1 (dataclass)
+             10 IMPORT_FROM              2 (field)
+             12 STORE_NAME               2 (field)
+             14 POP_TOP
+
+  2          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               2 (('List', 'Callable', 'Any'))
+             20 IMPORT_NAME              3 (typing)
+             22 IMPORT_FROM              4 (List)
+             24 STORE_NAME               4 (List)
+             26 IMPORT_FROM              5 (Callable)
+             28 STORE_NAME               5 (Callable)
+             30 IMPORT_FROM              6 (Any)
+             32 STORE_NAME               6 (Any)
+             34 POP_TOP
+
+  4          36 LOAD_CONST               0 (0)
+             38 LOAD_CONST               3 (('View',))
+             40 IMPORT_NAME              7 (android.view)
+             42 IMPORT_FROM              8 (View)
+             44 STORE_NAME               8 (View)
+             46 POP_TOP
+
+  5          48 LOAD_CONST               0 (0)
+             50 LOAD_CONST               4 (('PluginsConstants',))
+             52 IMPORT_NAME              9 (com.exteragram.messenger.plugins)
+             54 IMPORT_FROM             10 (PluginsConstants)
+             56 STORE_NAME              10 (PluginsConstants)
+             58 POP_TOP
+
+  8          60 LOAD_NAME                1 (dataclass)
+
+  9          62 LOAD_BUILD_CLASS
+             64 LOAD_CONST               5 (<code object Switch at 0x000001C8104C7660, file "settings.py", line 8>)
+             66 LOAD_CONST               6 ('Switch')
+             68 MAKE_FUNCTION            0
+             70 LOAD_CONST               6 ('Switch')
+             72 CALL_FUNCTION            2
+             74 CALL_FUNCTION            1
+             76 STORE_NAME              11 (Switch)
+
+ 19          78 LOAD_NAME                1 (dataclass)
+
+ 20          80 LOAD_BUILD_CLASS
+             82 LOAD_CONST               7 (<code object Selector at 0x000001C8104C7870, file "settings.py", line 19>)
+             84 LOAD_CONST               8 ('Selector')
+             86 MAKE_FUNCTION            0
+             88 LOAD_CONST               8 ('Selector')
+             90 CALL_FUNCTION            2
+             92 CALL_FUNCTION            1
+             94 STORE_NAME              12 (Selector)
+
+ 30          96 LOAD_NAME                1 (dataclass)
+
+ 31          98 LOAD_BUILD_CLASS
+            100 LOAD_CONST               9 (<code object Input at 0x000001C8104C7C90, file "settings.py", line 30>)
+            102 LOAD_CONST              10 ('Input')
+            104 MAKE_FUNCTION            0
+            106 LOAD_CONST              10 ('Input')
+            108 CALL_FUNCTION            2
+            110 CALL_FUNCTION            1
+            112 STORE_NAME              13 (Input)
+
+ 41         114 LOAD_NAME                1 (dataclass)
+
+ 42         116 LOAD_BUILD_CLASS
+            118 LOAD_CONST              11 (<code object Text at 0x000001C8104C7A80, file "settings.py", line 41>)
+            120 LOAD_CONST              12 ('Text')
+            122 MAKE_FUNCTION            0
+            124 LOAD_CONST              12 ('Text')
+            126 CALL_FUNCTION            2
+            128 CALL_FUNCTION            1
+            130 STORE_NAME              14 (Text)
+
+ 52         132 LOAD_NAME                1 (dataclass)
+
+ 53         134 LOAD_BUILD_CLASS
+            136 LOAD_CONST              13 (<code object Header at 0x000001C8104C7EA0, file "settings.py", line 52>)
+            138 LOAD_CONST              14 ('Header')
+            140 MAKE_FUNCTION            0
+            142 LOAD_CONST              14 ('Header')
+            144 CALL_FUNCTION            2
+            146 CALL_FUNCTION            1
+            148 STORE_NAME              15 (Header)
+
+ 58         150 LOAD_NAME                1 (dataclass)
+
+ 59         152 LOAD_BUILD_CLASS
+            154 LOAD_CONST              15 (<code object Divider at 0x000001C8104C7F50, file "settings.py", line 58>)
+            156 LOAD_CONST              16 ('Divider')
+            158 MAKE_FUNCTION            0
+            160 LOAD_CONST              16 ('Divider')
+            162 CALL_FUNCTION            2
+            164 CALL_FUNCTION            1
+            166 STORE_NAME              16 (Divider)
+            168 LOAD_CONST              17 (None)
+            170 RETURN_VALUE

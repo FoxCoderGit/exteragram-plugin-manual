@@ -1,0 +1,70 @@
+args: ()
+consts: [0, ('Callable', 'Optional', 'Tuple'), ('R',), ('run_on_ui_thread',), ('get_last_fragment',), ('LocaleController', 'R'), ('BaseFragment', 'Theme'), ('BulletinFactory', 'Bulletin'), 'BulletinHelper', None]
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('Callable', 'Optional', 'Tuple'))
+              4 IMPORT_NAME              0 (typing)
+              6 IMPORT_FROM              1 (Callable)
+              8 STORE_NAME               1 (Callable)
+             10 IMPORT_FROM              2 (Optional)
+             12 STORE_NAME               2 (Optional)
+             14 IMPORT_FROM              3 (Tuple)
+             16 STORE_NAME               3 (Tuple)
+             18 POP_TOP
+
+  3          20 LOAD_CONST               0 (0)
+             22 LOAD_CONST               2 (('R',))
+             24 IMPORT_NAME              4 (android_utils)
+             26 IMPORT_FROM              5 (R)
+             28 STORE_NAME               6 (Runnable)
+             30 POP_TOP
+
+  4          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               3 (('run_on_ui_thread',))
+             36 IMPORT_NAME              4 (android_utils)
+             38 IMPORT_FROM              7 (run_on_ui_thread)
+             40 STORE_NAME               7 (run_on_ui_thread)
+             42 POP_TOP
+
+  5          44 LOAD_CONST               0 (0)
+             46 LOAD_CONST               4 (('get_last_fragment',))
+             48 IMPORT_NAME              8 (client_utils)
+             50 IMPORT_FROM              9 (get_last_fragment)
+             52 STORE_NAME               9 (get_last_fragment)
+             54 POP_TOP
+
+  6          56 LOAD_CONST               0 (0)
+             58 LOAD_CONST               5 (('LocaleController', 'R'))
+             60 IMPORT_NAME             10 (org.telegram.messenger)
+             62 IMPORT_FROM             11 (LocaleController)
+             64 STORE_NAME              11 (LocaleController)
+             66 IMPORT_FROM              5 (R)
+             68 STORE_NAME               5 (R)
+             70 POP_TOP
+
+  7          72 LOAD_CONST               0 (0)
+             74 LOAD_CONST               6 (('BaseFragment', 'Theme'))
+             76 IMPORT_NAME             12 (org.telegram.ui.ActionBar)
+             78 IMPORT_FROM             13 (BaseFragment)
+             80 STORE_NAME              13 (BaseFragment)
+             82 IMPORT_FROM             14 (Theme)
+             84 STORE_NAME              14 (Theme)
+             86 POP_TOP
+
+  8          88 LOAD_CONST               0 (0)
+             90 LOAD_CONST               7 (('BulletinFactory', 'Bulletin'))
+             92 IMPORT_NAME             15 (org.telegram.ui.Components)
+             94 IMPORT_FROM             16 (BulletinFactory)
+             96 STORE_NAME              16 (BulletinFactory)
+             98 IMPORT_FROM             17 (Bulletin)
+            100 STORE_NAME              17 (Bulletin)
+            102 POP_TOP
+
+ 11         104 LOAD_BUILD_CLASS
+            106 LOAD_CONST               8 (<code object BulletinHelper at 0x000001C8104D5BE0, file "bulletin.py", line 11>)
+            108 LOAD_CONST               9 ('BulletinHelper')
+            110 MAKE_FUNCTION            0
+            112 LOAD_CONST               9 ('BulletinHelper')
+            114 CALL_FUNCTION            2
+            116 STORE_NAME              18 (BulletinHelper)
+            118 LOAD_CONST              10 (None)
+            120 RETURN_VALUE
