@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="exteragram-plugin-manual banner" width="100%"></p>
 
+<p align="center">🌐 <a href="README.en.md">English</a> · <a href="README.md">Русский</a></p>
+
 <h1 align="center">Как работают плагины exteraGram</h1>
 
 <p align="center">Независимое руководство по разработке плагинов exteraGram 11.12.1: Python API, хуки, dev server и нативный мост.</p>
